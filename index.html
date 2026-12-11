@@ -206,6 +206,18 @@ footer .legal{font-size:.74rem;color:var(--muted);margin-top:30px;max-width:none
 html,body{overflow-x:clip}
 /* Snow pile: shorter + fainter on phones so it never washes out text scrolling past it */
 @media (max-width:560px){.snow-pile{height:36px;opacity:.75}}
+/* Short mobile version — long sections collapse behind a tap; desktop shows everything */
+.m-more-btn{display:none}
+@media (max-width:860px){
+  .m-more-btn{display:inline-flex;align-items:center;gap:8px;margin:18px 0 4px;padding:11px 20px;border-radius:99px;border:1px solid var(--green-dim);background:rgba(47,211,116,.08);color:var(--green);font:600 .88rem var(--body);cursor:pointer}
+  .m-more-btn::after{content:'▾';font-size:.7rem}
+  .m-more-btn[aria-expanded="true"]::after{content:'▴'}
+  #personality:not(.m-open) .cards4,#personality:not(.m-open) .note{display:none}
+  #features:not(.m-open) .fgrid{display:none}
+  #revolution:not(.m-open) .panel{display:none}
+  .watch:not(.m-open) .watch-links{display:none}
+  #privacy:not(.m-open) .policy-body{display:none}
+}
 /* Discord float hidden for a cleaner corner — the Discord link is still in the footer */
 .discord-float{display:none!important}
 .plan .mp{box-shadow:0 0 16px rgba(47,211,116,.6)}
@@ -544,6 +556,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   <div class="label">Personality</div>
   <h2>Not a clanker. A person.</h2>
   <p class="sub">Blockmate actually feels things — and remembers them. He gets proud when a build turns out sick, grumpy when you leave him waiting, hyped when you win a fight. And he says it in his own words, not like a help page.</p>
+  <button type="button" class="m-more-btn" data-target="personality" data-show="See his moods" data-hide="Hide his moods" aria-expanded="false">See his moods</button>
   <div class="cards4">
     <div class="mood"><span style="color:#2fd374">Proud</span><p>Third tower this week and it’s actually straight. You’re getting good at this!</p><small>after you finish a build</small></div>
     <div class="mood"><span style="color:#f5b942">Hyped</span><p>Wait. Wait! What if the farm goes on the roof? Then we never walk down again!</p><small>mid-build, out of nowhere</small></div>
@@ -557,6 +570,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   <div class="label">What it does</div>
   <h2>A player, not a chatbot</h2>
   <p class="sub">Most AI just talks. Blockmate shows up, grabs a pickaxe, and grinds with you — mining, hauling, building, all of it.</p>
+  <button type="button" class="m-more-btn" data-target="features" data-show="See all 6 things he can do" data-hide="Hide the list" aria-expanded="false">See all 6 things he can do</button>
   <div class="feat">
     <div>
       <div class="panel" style="padding:20px">
@@ -583,6 +597,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   <div class="label">Why it matters</div>
   <h2>How Blockmate changes Minecraft</h2>
   <p class="sub">Minecraft was always about what you build. Now it's about who you build it with.</p>
+  <button type="button" class="m-more-btn" data-target="revolution" data-show="See the comparison" data-hide="Hide the comparison" aria-expanded="false">See the comparison</button>
   <div class="panel">
     <div class="rvseg" role="group" aria-label="Compare"><button type="button" id="rv-a" aria-pressed="true">Minecraft today</button><button type="button" id="rv-b" aria-pressed="false">With Blockmate</button></div>
     <ul class="rows" id="rv-rows" aria-live="polite"></ul>
@@ -664,9 +679,10 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
       </div>
     </div>
   </div>
-  <div class="watch">
+  <div class="watch" id="watch">
     <h3>Watch how to make it cracked</h3>
     <p class="sub">These videos show you how to do it for each host. It is the same thing everywhere — turn Cracked ON, or set online-mode to false, then restart your server.</p>
+    <button type="button" class="m-more-btn" data-target="watch" data-show="See the video guides" data-hide="Hide the video guides" aria-expanded="false">See the video guides</button>
     <div class="watch-links">
       <a href="https://www.youtube.com/watch?v=4Tt1yD319IY" target="_blank" rel="noopener"><span class="play">▶</span>Aternos <small>guide 1</small></a>
       <a href="https://www.youtube.com/watch?v=geF0YvaHD3M" target="_blank" rel="noopener"><span class="play">▶</span>Aternos <small>guide 2</small></a>
@@ -682,6 +698,8 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   <div class="label">Privacy Policy</div>
   <h2>Privacy Policy</h2>
   <p class="sub">When you press Continue to payment, your Minecraft server IP, port, Minecraft username, brain choice and plan choice are sent to our order server so we can start your companion after Stripe confirms your payment.</p>
+  <button type="button" class="m-more-btn" data-target="privacy" data-show="Read the full Privacy Policy" data-hide="Hide the full policy" aria-expanded="false">Read the full Privacy Policy</button>
+  <div class="policy-body">
   <p class="sub">Last updated: December 1, 2026. This policy explains what Blockmate collects, why it is collected, how it is used, how long it is kept, and how you can ask for it to be deleted. Please read it before you order. By ticking the box that says you agree to this Privacy Policy and pressing Start Order, you are telling us that you have read this policy and that you agree to it.</p>
   <h3>1. Who we are</h3>
   <p>Blockmate is a Minecraft survival companion service. You rent Blockmate, an AI companion, to join your Minecraft Java Edition server and play with you for the plan you bought. Blockmate is run by Kinetic, a small independent business. When this policy says &quot;we&quot;, &quot;us&quot; or &quot;Blockmate&quot;, it means the Blockmate service and the people who run it. When it says &quot;you&quot;, it means the person buying or using Blockmate.</p>
@@ -725,6 +743,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   <p>We may update this policy from time to time, for example if we add a new feature, change how orders work, or change which services we use. When we change it, we will update the &quot;Last updated&quot; date at the top of this page. The version of this policy that applies to your order is the version that was shown when you pressed Start Order. If a change is large, we will make it clear on the website before it takes effect.</p>
   <h3>13. Contact</h3>
   <p>If you have any questions about this policy, about what information we hold, or about how to ask for your information to be deleted, contact us through this website using the contact details or links provided here. Please include your Minecraft username and the server IP you used, so we can find your order.</p>
+</div>
 </div></section>
 </main>
 
@@ -1323,6 +1342,39 @@ var BRAINS=[
   },false);
   /* Exposed for verification */
   window.__bmSounds={playFireworkSound:playFireworkSound,playGrassBreakSound:playGrassBreakSound,isOn:function(){return soundOn}};
+})();
+</script>
+<script>
+/* Short mobile version — tap-to-expand buttons; anchor links open a collapsed section */
+(function(){
+  function revealIn(sec){
+    if(window.gsap&&window.ScrollTrigger){try{ScrollTrigger.refresh()}catch(e){}}
+    if(window.gsap){var els=sec.querySelectorAll('.mood,.fgrid>div,.panel');if(els.length)gsap.to(els,{opacity:1,y:0,duration:.6,overwrite:true,clearProps:'transform'});}
+  }
+  function openSection(id){
+    var sec=document.getElementById(id);if(!sec||sec.classList.contains('m-open'))return;
+    sec.classList.add('m-open');
+    var btn=sec.querySelector('.m-more-btn[data-target="'+id+'"]');
+    if(btn){btn.textContent=btn.getAttribute('data-hide');btn.setAttribute('aria-expanded','true');}
+    revealIn(sec);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('.m-more-btn'):null;
+    if(b){
+      var sec=document.getElementById(b.getAttribute('data-target'));if(!sec)return;
+      var open=sec.classList.toggle('m-open');
+      b.textContent=open?b.getAttribute('data-hide'):b.getAttribute('data-show');
+      b.setAttribute('aria-expanded',open?'true':'false');
+      if(open)revealIn(sec);
+      return;
+    }
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(a){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(t){var s=t.closest?t.closest('section'):null;if(s&&s.querySelector('.m-more-btn'))openSection(s.id);}
+    }
+  });
+  if(location.hash){var t0=document.querySelector(location.hash);if(t0){var s0=t0.closest?t0.closest('section'):null;if(s0&&s0.querySelector('.m-more-btn'))openSection(s0.id);}}
 })();
 </script>
 <script>
