@@ -191,14 +191,19 @@ footer .legal{font-size:.74rem;color:var(--muted);margin-top:30px;max-width:none
 .snow-pile svg{display:block;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){.snow-pile{display:none}}
 /* Sale timer — fixed top-right, red, pulsing. Ticks every second. */
-.sale-timer{position:fixed;top:72px;right:14px;z-index:70;display:flex;align-items:center;gap:8px;background:#2a0606;border:1px solid #ff3b30;color:#fff;font:600 .78rem var(--mono);padding:8px 12px;border-radius:99px;box-shadow:0 0 0 0 rgba(255,59,48,.55),0 8px 24px rgba(0,0,0,.5);animation:salePulse 1.4s ease-out infinite;pointer-events:none}
+.sale-timer{position:fixed;top:70px;right:14px;z-index:70;display:flex;align-items:center;gap:7px;background:rgba(42,6,6,.92);border:1px solid #ff3b30;color:#fff;font:600 .7rem var(--mono);padding:6px 10px;border-radius:99px;box-shadow:0 0 0 0 rgba(255,59,48,.45),0 8px 24px rgba(0,0,0,.5);animation:salePulse 1.8s ease-out infinite;pointer-events:none}
 .sale-timer-dot{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:beep 1s ease-in-out infinite}
 .sale-timer-label{letter-spacing:.08em;text-transform:uppercase;font-size:.62rem;color:#ffb3ad}
 .sale-timer-time{font-variant-numeric:tabular-nums;letter-spacing:.04em}
 @keyframes salePulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.5),0 8px 24px rgba(0,0,0,.5)}70%{box-shadow:0 0 0 12px rgba(255,59,48,0),0 8px 24px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0),0 8px 24px rgba(0,0,0,.5)}}
 @keyframes beep{0%,100%{opacity:1}50%{opacity:.2}}
-@media (max-width:860px){.sale-timer{top:66px;right:10px;padding:6px 10px;font-size:.68rem;gap:6px}}
+@media (max-width:860px){.sale-timer{top:66px;right:10px;padding:5px 9px;font-size:.62rem;gap:5px}}
 @media (prefers-reduced-motion:reduce){.sale-timer,.sale-timer-dot{animation:none!important}}
+/* Simpler hero — more breathing room, less clutter */
+.hero{padding:76px 0 56px}
+.hero .lead{max-width:560px;margin-left:auto;margin-right:auto}
+/* Discord float hidden for a cleaner corner — the Discord link is still in the footer */
+.discord-float{display:none!important}
 .plan .mp{box-shadow:0 0 16px rgba(47,211,116,.6)}
 @media (hover:hover){.btn:hover{transform:scale(1.05);box-shadow:0 0 0 1px var(--green),0 0 30px rgba(47,211,116,.55)}.btn.ghost:hover{border-color:var(--green)}.plan:hover{transform:translateY(-12px);border-color:var(--green);box-shadow:0 22px 56px -14px rgba(47,211,116,.5),0 0 0 1px rgba(47,211,116,.55)}.plan.pick:hover{transform:translateY(-20px)}}
 @media (max-width:860px){.plan.pick{transform:none}}
@@ -435,8 +440,8 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   <div class="wordmark" role="img" aria-label="Blockmate"><span style="--i:0">B</span><span style="--i:1">l</span><span style="--i:2">o</span><span style="--i:3">c</span><span style="--i:4">k</span><span style="--i:5">m</span><span style="--i:6">a</span><span style="--i:7">t</span><span style="--i:8">e</span></div>
   <div class="pill">Minecraft Java 26.1 · Offline (Cracked) Servers · Java Edition Only — Not Bedrock</div>
   <h1>More than a bot. <em>A presence in your world.</em></h1>
-  <p class="lead">Your world, but you're never alone in it. Blockmate joins as a real player — spawns right next to you, follows you everywhere, mines, builds, fights beside you, and talks like a genuine friend. Pick one of four brains — Gemini, ChatGPT, Claude or Meta AI — and that's who shows up at your base.</p>
-  <div class="btns"><a class="btn" href="#brains">Choose a brain →</a><a class="btn ghost" href="#setup">&gt;_ How setup works</a><button type="button" class="btn js-checkout" data-plan="honorable">Buy now</button></div>
+  <p class="lead">Your world, but you're never alone in it. Blockmate joins as a real player — spawns next to you, mines, builds, fights beside you, and talks like a genuine friend.</p>
+  <div class="btns"><a class="btn" href="#brains">Choose a brain →</a><button type="button" class="btn js-checkout" data-plan="honorable">Buy now</button></div>
   <div class="game" id="mc-game">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
       <symbol id="mc-heart" viewBox="0 0 9 8"><g fill="#e8232a"><rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/><rect x="0" y="1" width="9" height="2"/><rect x="1" y="3" width="7" height="1"/><rect x="2" y="4" width="5" height="1"/><rect x="3" y="5" width="3" height="1"/><rect x="4" y="6" width="1" height="1"/></g><rect x="1" y="1" width="2" height="1" fill="#ff9a9a"/></symbol>
@@ -1458,8 +1463,8 @@ var BRAINS=[
   var x=cv.getContext('2d'),W,H,flakes=[],i;
   function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
   size();
-  var n=Math.min(150,Math.floor(innerWidth/10));
-  for(i=0;i<n;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:2+Math.random()*5,v:.4+Math.random()*1.1,sw:Math.random()*6.28,sws:.004+Math.random()*.008});
+  var n=Math.min(70,Math.floor(innerWidth/18));
+  for(i=0;i<n;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:2+Math.random()*3,v:.4+Math.random()*1.1,sw:Math.random()*6.28,sws:.004+Math.random()*.008});
   var running=true;
   document.addEventListener('visibilitychange',function(){running=!document.hidden});
   addEventListener('resize',size,{passive:true});
@@ -1467,7 +1472,7 @@ var BRAINS=[
     requestAnimationFrame(loop);
     if(!running)return;
     x.clearRect(0,0,W,H);
-    x.fillStyle='rgba(255,255,255,.85)';
+    x.fillStyle='rgba(255,255,255,.7)';
     for(i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.v;f.sw+=f.sws;f.x+=Math.sin(f.sw)*.35;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}x.fillRect(f.x,f.y,f.s,f.s)}
   })();
 })();
