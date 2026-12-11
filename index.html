@@ -571,11 +571,11 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 <section id="get"><div class="wrap">
   <div class="label">Get the bot</div>
   <h2>Three steps and he&rsquo;s in</h2>
-  <p class="sub">Checkout happens on Stripe &mdash; pick your plan, pay there, then paste your server details in so he knows where to join.</p>
+  <p class="sub">Add your server details, pay on Stripe, and Blockmate joins your world automatically.</p>
   <div class="getsteps">
     <div><span class="n">01</span><h3>Pick a plan</h3><p>Buddy $5 for 24 hours, Honorable Friend $25 for a week, or Best Friend $45 for a month &mdash; and pick your brain: Gemini, ChatGPT, Claude or Meta AI.</p></div>
     <div><span class="n">02</span><h3>Pay on Stripe</h3><p>Tap your plan below and check out on Stripe&rsquo;s secure page. It opens in a new tab &mdash; that page is the checkout.</p></div>
-    <div><span class="n">03</span><h3>Paste your server IP</h3><p>After you pay, paste in your server IP, port and Minecraft username so Blockmate can join your world.</p></div>
+    <div><span class="n">03</span><h3>Pay on Stripe</h3><p>Check out on Stripe&rsquo;s secure page. As soon as your payment lands, Blockmate joins your world by himself.</p></div>
   </div>
   <div class="panel getbox">
     <h3 style="margin-bottom:6px">Good to know before you buy</h3>
@@ -611,8 +611,8 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
     <div>
       <div class="step"><span>01</span><div><h3>Make your server</h3><p>Use Aternos for free, or any paid host — Shockbyte, Apex Hosting, BisectHosting, or PebbleHost. Set it to Java 26.1 and make it cracked: turn Cracked ON, or set online-mode to false in server.properties. Start it and copy your server address. Java Edition only — Blockmate does not work on Bedrock.</p></div></div>
       <div class="step"><span>02</span><div><h3>Pick a plan and pay</h3><p>Choose Buddy $5 for 24 hours, Honorable Friend $25 for a week, or Best Friend $45 for a month, and pick your brain.</p></div></div>
-      <div class="step"><span>03</span><div><h3>Paste your server IP</h3><p>After you pay, paste in your server IP, port (25565), your Minecraft username, and which brain you want.</p></div></div>
-      <div class="step"><span>04</span><div><h3>Blockmate joins you</h3><p>That is it. He joins by himself and spawns next to you. Say hi in chat and tell him what you are working on.</p></div></div>
+      <div class="step"><span>03</span><div><h3>Pay on Stripe</h3><p>Add your server details in the checkout pop-up, then pay on Stripe&rsquo;s secure page.</p></div></div>
+      <div class="step"><span>04</span><div><h3>Blockmate joins you</h3><p>That is it. As soon as your payment lands he joins by himself and spawns next to you. Say hi in chat and tell him what you are working on.</p></div></div>
     </div>
     <div class="term">
       <div class="bar2"><i></i><i></i><i></i>&nbsp;world chat<button type="button" id="copy">Copy</button></div>
@@ -660,7 +660,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 </div></section>
 </main>
 
-<!-- Order email: the checkout Continue flow opens a pre-filled email to linkerdontreply@gmail.com (the order email). The hidden Netlify form below is kept for later and is not submitted. -->
+<!-- Orders go to the Blockmate server (POST /public-order) when the customer clicks Continue; the server returns the Stripe link, and the Stripe webhook starts the bot after payment. The hidden Netlify form below is kept for later and is not submitted. -->
 <form name="blockmate-order" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
   <input type="hidden" name="form-name" value="blockmate-order">
   <p hidden><label>Do not fill this out: <input type="text" name="bot-field"></label></p>
@@ -703,7 +703,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
     <p class="order-status" id="order-status" aria-live="polite" hidden></p>
     <div class="order-steps" id="order-fallback">
       <p class="order-error" id="order-error" role="alert" hidden></p>
-      <p class="order-note">Clicking Continue opens your email app with your order ready &mdash; just hit Send &mdash; then opens Stripe to pay.</p>
+      <p class="order-note">Clicking Continue sends your order to our server, then opens Stripe to pay. After payment, Blockmate joins your world automatically.</p>
       <div class="order-actions">
         <button type="button" class="btn ghost block" id="copy-order" disabled>Copy order details</button>
       </div>
@@ -1075,10 +1075,29 @@ var BRAINS=[
     document.body.removeChild(mailLink);
   }
   // (Netlify auto-submit removed Dec 11 — the order email is the flow now.)
-  // Continue to payment: open the pre-filled order email to
-  // linkerdontreply@gmail.com first (the customer hits Send in their
-  // email app), then open Stripe in a new tab. The email is how the
-  // order reaches us — the Netlify form is not used.
+  // Continue to payment: send the order to the Blockmate server first
+  // (POST /public-order). The server creates the order and returns the
+  // Stripe payment link with the order id attached, so when the payment
+  // lands the Stripe webhook tells the server and Blockmate joins the
+  // world automatically — no email needed.
+  var ORDER_API='https://blockmate-pjvm.onrender.com/public-order';
+  var BRAIN_KEYS={Gemini:'gemini',ChatGPT:'chatgpt',Claude:'claude','Meta AI':'meta'};
+  function submitOrderToServer(){
+    return new Promise(function(resolve){
+      if(!window.fetch){resolve(null);return}
+      var body={server_ip:ip.value.trim(),port:Number(port.value)||25565,minecraft_username:ign.value.trim(),brain:BRAIN_KEYS[selectedBrainName()]||'gemini',plan:selectedPlan(),email:''};
+      var settled=false;
+      function done(v){if(!settled){settled=true;resolve(v)}}
+      var timer=setTimeout(function(){done(null)},15000);
+      try{
+        fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(res){
+          clearTimeout(timer);
+          if(!res||!res.ok){done(null);return}
+          res.json().then(function(data){done(data)}).catch(function(){done(null)});
+        }).catch(function(){clearTimeout(timer);done(null)});
+      }catch(err){clearTimeout(timer);done(null)}
+    });
+  }
   Object.keys(links).forEach(function(k){
     links[k].addEventListener('click',function(e){
       var a=links[k];
@@ -1086,15 +1105,24 @@ var BRAINS=[
       if(a.classList.contains('is-disabled')){return}
       if(a.classList.contains('is-busy')){return}
       if(!validate()){return}
-      var stripeUrl=a.href;
       a.classList.add('is-busy');
       a.setAttribute('aria-disabled','true');
       if(orderError){orderError.hidden=true;orderError.textContent=''}
-      openMailtoFallback();
-      setOrderStatus('Order ready in your email app \u2014 hit Send, then finish payment on Stripe.');
-      a.classList.remove('is-busy');
-      a.setAttribute('aria-disabled','false');
-      window.open(stripeUrl,'_blank','noopener');
+      setOrderStatus('Sending your order\u2026');
+      submitOrderToServer().then(function(data){
+        var link=data&&data.payment_links&&data.payment_links[selectedPlan()];
+        if(!link){
+          if(orderError){orderError.hidden=false;orderError.textContent='Could not reach the order server \u2014 check your connection and try again, or send your details in our Discord and we will help.'}
+          setOrderStatus('');
+          a.classList.remove('is-busy');
+          a.setAttribute('aria-disabled','false');
+          return;
+        }
+        setOrderStatus('Order received \u2014 opening Stripe to finish payment. Blockmate joins your world automatically after you pay.');
+        a.classList.remove('is-busy');
+        a.setAttribute('aria-disabled','false');
+        window.open(link,'_blank','noopener');
+      });
     });
   });
   // Copy order details to clipboard (same summary as the email body)
