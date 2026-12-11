@@ -187,6 +187,9 @@ footer .legal{font-size:.74rem;color:var(--muted);margin-top:30px;max-width:none
 .ny-countdown{margin-top:8px;font:600 .8rem var(--mono);letter-spacing:.08em;color:var(--green);text-transform:uppercase}
 .off-badge{position:absolute;top:-10px;left:14px;background:#d92626;color:#fff;font:700 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .was-price{font-size:.85rem;color:var(--muted);text-decoration:line-through;margin-right:6px}
+.snow-pile{position:fixed;left:0;right:0;bottom:0;height:52px;z-index:-1;pointer-events:none}
+.snow-pile svg{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.snow-pile{display:none}}
 .plan .mp{box-shadow:0 0 16px rgba(47,211,116,.6)}
 @media (hover:hover){.btn:hover{transform:scale(1.05);box-shadow:0 0 0 1px var(--green),0 0 30px rgba(47,211,116,.55)}.btn.ghost:hover{border-color:var(--green)}.plan:hover{transform:translateY(-12px);border-color:var(--green);box-shadow:0 22px 56px -14px rgba(47,211,116,.5),0 0 0 1px rgba(47,211,116,.55)}.plan.pick:hover{transform:translateY(-20px)}}
 @media (max-width:860px){.plan.pick{transform:none}}
@@ -409,6 +412,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
   <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="snow-pile" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 34 Q 120 12 260 26 T 520 22 T 780 28 T 1040 20 T 1200 30 L1200 60 L0 60 Z" fill="rgba(255,255,255,.5)"/><path d="M0 44 Q 150 26 320 38 T 640 36 T 960 40 T 1200 38 L1200 60 L0 60 Z" fill="#f2f8ff"/></svg></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><i>▣</i>Blockmate</a>
   <nav><a href="#brains">Brains</a><a href="#personality">Personality</a><a href="#features">Features</a><a href="#revolution">Why</a><a href="#pricing">Pricing</a><a href="#setup">Setup</a></nav>
@@ -1342,7 +1346,7 @@ var BRAINS=[
     var warm=ctx.createBiquadFilter();warm.type='lowpass';warm.frequency.value=1800;warm.Q.value=0.3;
     master.connect(warm);warm.connect(ctx.destination);
     /* Fade master in very quietly — music should sit under the page */
-    try{master.gain.setValueAtTime(0.0,ctx.currentTime);master.gain.linearRampToValueAtTime(0.13,ctx.currentTime+2.5)}catch(e){master.gain.value=0.13}
+    try{master.gain.setValueAtTime(0.0,ctx.currentTime);master.gain.linearRampToValueAtTime(0.28,ctx.currentTime+2.5)}catch(e){master.gain.value=0.28}
     return ctx;
   }
   function pianoNote(freq,time,dur,vol){
@@ -1362,8 +1366,8 @@ var BRAINS=[
     var osc=ctx.createOscillator();osc.type='sine';osc.frequency.value=freq;
     var g=ctx.createGain();
     g.gain.setValueAtTime(0.0001,time);
-    g.gain.exponentialRampToValueAtTime(0.20,time+0.12);
-    g.gain.exponentialRampToValueAtTime(0.12,time+dur*0.6);
+    g.gain.exponentialRampToValueAtTime(0.30,time+0.12);
+    g.gain.exponentialRampToValueAtTime(0.18,time+dur*0.6);
     g.gain.exponentialRampToValueAtTime(0.0001,time+dur);
     osc.connect(g);g.connect(master);
     osc.start(time);osc.stop(time+dur+0.1);
@@ -1377,7 +1381,7 @@ var BRAINS=[
         barIdx++;
       }
       var n=MELODY[noteIdx%MELODY.length];
-      pianoNote(n[0],nextTime,n[1]*BEAT*0.92,0.10);
+      pianoNote(n[0],nextTime,n[1]*BEAT*0.92,0.18);
       nextTime+=n[1]*BEAT;
       barBeats+=n[1];
       if(barBeats>=4)barBeats-=4;
@@ -1402,7 +1406,7 @@ var BRAINS=[
     }
     /* If the context is actually running, keep the fade-in level */
     if(master&&ctx.state==='running'){
-      try{master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0.13,ctx.currentTime,0.6)}catch(e){}
+      try{master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0.28,ctx.currentTime,0.6)}catch(e){}
     }
   }
   function stopMusic(){
@@ -1472,11 +1476,11 @@ var BRAINS=[
     box.appendChild(s);
   }
 })();
-/* New Year countdown — live timer to Jan 1, 2026 (CST). */
+/* New Year countdown — live timer to Jan 1, 2027 (CST). */
 (function(){
   var el=document.getElementById('ny-countdown');
   if(!el)return;
-  var end=new Date('2026-01-01T00:00:00-06:00').getTime();
+  var end=new Date('2027-01-01T00:00:00-06:00').getTime();
   function tick(){
     var d=end-Date.now();
     if(d<=0){el.textContent='Happy New Year — the sale has ended';return}
