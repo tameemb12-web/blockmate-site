@@ -1349,7 +1349,7 @@ var BRAINS=[
 (function(){
   function revealIn(sec){
     if(window.gsap&&window.ScrollTrigger){try{ScrollTrigger.refresh()}catch(e){}}
-    if(window.gsap){var els=sec.querySelectorAll('.mood,.fgrid>div,.panel');if(els.length)gsap.to(els,{opacity:1,y:0,duration:.6,overwrite:true,clearProps:'transform'});}
+    if(window.gsap){var els=sec.querySelectorAll('.mood,.fgrid>div,.panel,.note');if(els.length)gsap.to(els,{opacity:1,y:0,duration:.6,overwrite:true,clearProps:'transform'});}
   }
   function openSection(id){
     var sec=document.getElementById(id);if(!sec||sec.classList.contains('m-open'))return;
