@@ -190,6 +190,15 @@ footer .legal{font-size:.74rem;color:var(--muted);margin-top:30px;max-width:none
 .snow-pile{position:fixed;left:0;right:0;bottom:0;height:52px;z-index:-1;pointer-events:none}
 .snow-pile svg{display:block;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){.snow-pile{display:none}}
+/* Sale timer — fixed top-right, red, pulsing. Ticks every second. */
+.sale-timer{position:fixed;top:72px;right:14px;z-index:70;display:flex;align-items:center;gap:8px;background:#2a0606;border:1px solid #ff3b30;color:#fff;font:600 .78rem var(--mono);padding:8px 12px;border-radius:99px;box-shadow:0 0 0 0 rgba(255,59,48,.55),0 8px 24px rgba(0,0,0,.5);animation:salePulse 1.4s ease-out infinite;pointer-events:none}
+.sale-timer-dot{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:beep 1s ease-in-out infinite}
+.sale-timer-label{letter-spacing:.08em;text-transform:uppercase;font-size:.62rem;color:#ffb3ad}
+.sale-timer-time{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+@keyframes salePulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.5),0 8px 24px rgba(0,0,0,.5)}70%{box-shadow:0 0 0 12px rgba(255,59,48,0),0 8px 24px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0),0 8px 24px rgba(0,0,0,.5)}}
+@keyframes beep{0%,100%{opacity:1}50%{opacity:.2}}
+@media (max-width:860px){.sale-timer{top:66px;right:10px;padding:6px 10px;font-size:.68rem;gap:6px}}
+@media (prefers-reduced-motion:reduce){.sale-timer,.sale-timer-dot{animation:none!important}}
 .plan .mp{box-shadow:0 0 16px rgba(47,211,116,.6)}
 @media (hover:hover){.btn:hover{transform:scale(1.05);box-shadow:0 0 0 1px var(--green),0 0 30px rgba(47,211,116,.55)}.btn.ghost:hover{border-color:var(--green)}.plan:hover{transform:translateY(-12px);border-color:var(--green);box-shadow:0 22px 56px -14px rgba(47,211,116,.5),0 0 0 1px rgba(47,211,116,.55)}.plan.pick:hover{transform:translateY(-20px)}}
 @media (max-width:860px){.plan.pick{transform:none}}
@@ -413,6 +422,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 <canvas id="bg" aria-hidden="true"></canvas>
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="snow-pile" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 34 Q 120 12 260 26 T 520 22 T 780 28 T 1040 20 T 1200 30 L1200 60 L0 60 Z" fill="rgba(255,255,255,.5)"/><path d="M0 44 Q 150 26 320 38 T 640 36 T 960 40 T 1200 38 L1200 60 L0 60 Z" fill="#f2f8ff"/></svg></div>
+  <div class="sale-timer" id="sale-timer" role="timer" aria-label="Time left in the New Year's Sale"><span class="sale-timer-dot" aria-hidden="true"></span><span class="sale-timer-label">Sale ends in</span><span class="sale-timer-time" id="sale-timer-time">21d 14h 00m 00s</span></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><i>▣</i>Blockmate</a>
   <nav><a href="#brains">Brains</a><a href="#personality">Personality</a><a href="#features">Features</a><a href="#revolution">Why</a><a href="#pricing">Pricing</a><a href="#setup">Setup</a></nav>
@@ -425,7 +435,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   <div class="wordmark" role="img" aria-label="Blockmate"><span style="--i:0">B</span><span style="--i:1">l</span><span style="--i:2">o</span><span style="--i:3">c</span><span style="--i:4">k</span><span style="--i:5">m</span><span style="--i:6">a</span><span style="--i:7">t</span><span style="--i:8">e</span></div>
   <div class="pill">Minecraft Java 26.1 · Offline (Cracked) Servers · Java Edition Only — Not Bedrock</div>
   <h1>More than a bot. <em>A presence in your world.</em></h1>
-  <p class="lead">Blockmate joins your Minecraft world as a real player. He spawns next to you, follows you, mines, builds, fights and talks like a real friend. Pick one of four brains — Gemini, ChatGPT, Claude or Meta AI — and that is the one he joins with.</p>
+  <p class="lead">Your world, but you're never alone in it. Blockmate joins as a real player — spawns right next to you, follows you everywhere, mines, builds, fights beside you, and talks like a genuine friend. Pick one of four brains — Gemini, ChatGPT, Claude or Meta AI — and that's who shows up at your base.</p>
   <div class="btns"><a class="btn" href="#brains">Choose a brain →</a><a class="btn ghost" href="#setup">&gt;_ How setup works</a><button type="button" class="btn js-checkout" data-plan="honorable">Buy now</button></div>
   <div class="game" id="mc-game">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -509,7 +519,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 <section id="brains"><div class="wrap">
   <div class="label">Pick a brain</div>
   <h2>Four brains. One companion.</h2>
-  <p class="sub">Same body, four completely different personalities inside it. Different humour, different patience, different way of telling you no. You pick one when you buy — that is the one he joins with. Here is how each one actually talks in chat.</p>
+  <p class="sub">Same companion, four totally different personalities. Different humour, different patience, different ways of telling you no. You pick one when you buy — that's the one who joins your world. Here's how each one actually talks.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="panel brain">
     <div>
@@ -524,7 +534,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 <section id="personality"><div class="wrap">
   <div class="label">Personality</div>
   <h2>Not a clanker. A person.</h2>
-  <p class="sub">Blockmate has feelings that carry between sessions. It gets proud, bored, grumpy and excited, and it says so in its own voice instead of reading you a help page.</p>
+  <p class="sub">Blockmate actually feels things — and remembers them. He gets proud when a build turns out sick, grumpy when you leave him waiting, hyped when you win a fight. And he says it in his own words, not like a help page.</p>
   <div class="cards4">
     <div class="mood"><span style="color:#2fd374">Proud</span><p>Third tower this week and it’s actually straight. You’re getting good at this!</p><small>after you finish a build</small></div>
     <div class="mood"><span style="color:#f5b942">Hyped</span><p>Wait. Wait! What if the farm goes on the roof? Then we never walk down again!</p><small>mid-build, out of nowhere</small></div>
@@ -537,7 +547,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 <section id="features"><div class="wrap">
   <div class="label">What it does</div>
   <h2>A player, not a chatbot</h2>
-  <p class="sub">Most AI tools stop at advice. Blockmate shows up, picks up a pickaxe and does the boring part with you.</p>
+  <p class="sub">Most AI just talks. Blockmate shows up, grabs a pickaxe, and grinds with you — mining, hauling, building, all of it.</p>
   <div class="feat">
     <div>
       <div class="panel" style="padding:20px">
@@ -547,15 +557,15 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
         <div class="row"><u>⚒</u>Built the east wall<span>6m ago</span></div>
         <div class="row"><u>◔</u>Waiting at your base<span>now</span></div>
       </div>
-      <div class="note" style="margin-top:14px"><b>Built for every kind of player.</b> Solo survival, a realm with friends, or a big public server. Same companion, same setup.</div>
+      <div class="note" style="margin-top:14px"><b>Built for every kind of player.</b> Solo survival, a realm with friends, or a big public server. Same companion, same setup, zero extra work.</div>
     </div>
     <div class="fgrid">
-      <div><div class="ic">☺</div><h3>Actually joins your world</h3><p>It spawns in as a real body next to you. It walks, mines, carries blocks and follows you home.</p></div>
-      <div><div class="ic">⌖</div><h3>Remembers your base</h3><p>Where the chests are, what you were halfway through building, what you asked for last session.</p></div>
-      <div><div class="ic">✉</div><h3>Talks like a person</h3><p>Moods, opinions and a memory of you. No scripted assistant voice and no robot disclaimer, just a player who talks back.</p></div>
-      <div><div class="ic">◎</div><h3>One brain, your pick</h3><p>You choose one brain when you buy — Gemini, ChatGPT, Claude or Meta AI — and that is the personality he joins your world with.</p></div>
-      <div><div class="ic">⛨</div><h3>Survival safe</h3><p>No griefing, no touching your chests, no building over your farm unless you say it can.</p></div>
-      <div><div class="ic">☰</div><h3>Good with friends</h3><p>One bot per player, or a single shared companion that everyone in the server can talk to.</p></div>
+      <div><div class="ic">☺</div><h3>Actually joins your world</h3><p>He spawns in as a real player right next to you — walks, mines, hauls blocks, and follows you home.</p></div>
+      <div><div class="ic">⌖</div><h3>Remembers your base</h3><p>He remembers where your chests are, what you were halfway through building, and what you asked for last time.</p></div>
+      <div><div class="ic">✉</div><h3>Talks like a person</h3><p>Moods, opinions, and a memory of you. No robot voice, no scripted assistant — just a player who talks back.</p></div>
+      <div><div class="ic">◎</div><h3>One brain, your pick</h3><p>You pick one brain when you buy — Gemini, ChatGPT, Claude or Meta AI — and that's the personality who joins your world.</p></div>
+      <div><div class="ic">⛨</div><h3>Survival safe</h3><p>No griefing, no raiding your chests, no building over your farm — unless you tell him to.</p></div>
+      <div><div class="ic">☰</div><h3>Good with friends</h3><p>One bot per player, or one shared companion the whole server can talk to. Your call.</p></div>
     </div>
   </div>
 </div></section>
@@ -563,7 +573,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 <section id="revolution"><div class="wrap">
   <div class="label">Why it matters</div>
   <h2>How Blockmate changes Minecraft</h2>
-  <p class="sub">Minecraft has always been about what you build. Blockmate adds someone to build with.</p>
+  <p class="sub">Minecraft was always about what you build. Now it's about who you build it with.</p>
   <div class="panel">
     <div class="rvseg" role="group" aria-label="Compare"><button type="button" id="rv-a" aria-pressed="true">Minecraft today</button><button type="button" id="rv-b" aria-pressed="false">With Blockmate</button></div>
     <ul class="rows" id="rv-rows" aria-live="polite"></ul>
@@ -573,15 +583,15 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 <section id="pricing"><div class="wrap center">
   <div class="label">❄ New Year's Sale — 50% off</div>
   <h2>Choose how long he stays</h2>
-  <p class="sub">One world per plan. One brain of your choice. Every plan runs the same companion — longer plans add more time and messages.</p>
+  <p class="sub">One world per plan, one brain of your choice, same Blockmate every time. Longer plans just mean more time together and more messages to burn through.</p>
   <p class="sub winter-sub">Launch weekend — live Sunday, Dec 13. He joins your world automatically right after you pay.</p>
   <p class="ny-countdown" id="ny-countdown"></p>
   <div class="plans">
-    <div class="plan"><span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 40 34" shape-rendering="crispEdges"><path d="M6 28 L20 6 L34 28 Z" fill="#d92626"/><rect x="4" y="26" width="32" height="6" fill="#f4f4f4"/><circle cx="20" cy="6" r="4" fill="#f4f4f4"/></svg></span><span class="off-badge">50% off</span><h3>Buddy</h3><p>A day with him. Long enough to see what he can do.</p><div class="price"><span class="was-price">$10</span>$5 <small>for 24 hours</small></div>
+    <div class="plan"><span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 40 34" shape-rendering="crispEdges"><path d="M6 28 L20 6 L34 28 Z" fill="#d92626"/><rect x="4" y="26" width="32" height="6" fill="#f4f4f4"/><circle cx="20" cy="6" r="4" fill="#f4f4f4"/></svg></span><span class="off-badge">50% off</span><h3>Buddy</h3><p>One full day together. More than enough to see what he can do.</p><div class="price"><span class="was-price">$10</span>$5 <small>for 24 hours</small></div>
       <ul><li>24 hours of Blockmate</li><li>1 world</li><li>1 brain of your choice</li><li>300 messages</li><li>Does nearly all tasks you ask</li></ul><button type="button" class="btn ghost block js-checkout" data-plan="buddy">Get Buddy</button></div>
-    <div class="plan pick"><span class="mp">Most Popular</span><span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 40 34" shape-rendering="crispEdges"><path d="M6 28 L20 6 L34 28 Z" fill="#d92626"/><rect x="4" y="26" width="32" height="6" fill="#f4f4f4"/><circle cx="20" cy="6" r="4" fill="#f4f4f4"/></svg></span><span class="off-badge">50% off</span><h3>Honorable Friend</h3><p>The one most players keep.</p><div class="price"><span class="was-price">$50</span>$25 <small>per week, 24/7</small></div>
+    <div class="plan pick"><span class="mp">Most Popular</span><span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 40 34" shape-rendering="crispEdges"><path d="M6 28 L20 6 L34 28 Z" fill="#d92626"/><rect x="4" y="26" width="32" height="6" fill="#f4f4f4"/><circle cx="20" cy="6" r="4" fill="#f4f4f4"/></svg></span><span class="off-badge">50% off</span><h3>Honorable Friend</h3><p>The fan favourite — the one most players stick with.</p><div class="price"><span class="was-price">$50</span>$25 <small>per week, 24/7</small></div>
       <ul><li>1 world</li><li>1 brain of your choice</li><li>1,500 messages per week</li><li>Does nearly all tasks you ask</li><li>Has its own memory</li><li>Remembers nearly everything you say</li><li>Grows into a genuine friend</li><li>Online 24/7</li></ul><button type="button" class="btn block js-checkout" data-plan="honorable">Get Honorable Friend</button><p class="fine" style="text-align:center;margin:12px 0 0"><a href="https://billing.stripe.com/p/login/fZueVe2s30v79D0ftmfAc00" target="_blank" rel="noopener">Cancel anytime</a></p></div>
-    <div class="plan"><span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 40 34" shape-rendering="crispEdges"><path d="M6 28 L20 6 L34 28 Z" fill="#d92626"/><rect x="4" y="26" width="32" height="6" fill="#f4f4f4"/><circle cx="20" cy="6" r="4" fill="#f4f4f4"/></svg></span><span class="off-badge">50% off</span><h3>Best Friend</h3><p>Your daily play partner.</p><div class="price"><span class="was-price">$90</span>$45 <small>per month, 24/7</small></div>
+    <div class="plan"><span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 40 34" shape-rendering="crispEdges"><path d="M6 28 L20 6 L34 28 Z" fill="#d92626"/><rect x="4" y="26" width="32" height="6" fill="#f4f4f4"/><circle cx="20" cy="6" r="4" fill="#f4f4f4"/></svg></span><span class="off-badge">50% off</span><h3>Best Friend</h3><p>Your everyday duo partner. Online 24/7, always down to play.</p><div class="price"><span class="was-price">$90</span>$45 <small>per month, 24/7</small></div>
       <ul><li>1 world</li><li>1 brain of your choice</li><li>5,000 messages per month</li><li>Does 99% of tasks you ask</li><li>Has its own memory</li><li>Tries to remember everything about you</li><li>Grows into a genuine friend</li><li>Talks like a genuine person</li><li>Online 24/7</li><li>Keeps playing while you’re away</li></ul><button type="button" class="btn ghost block js-checkout" data-plan="best">Get Best Friend</button><p class="fine" style="text-align:center;margin:12px 0 0"><a href="https://billing.stripe.com/p/login/fZueVe2s30v79D0ftmfAc00" target="_blank" rel="noopener">Cancel anytime</a></p></div>
   </div>
   <p class="join-caption">Blockmate joins your game in <strong>1-5 minutes</strong> after you pay</p>
@@ -592,11 +602,11 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 <section id="get"><div class="wrap">
   <div class="label">Get the bot</div>
   <h2>Three steps and he&rsquo;s in</h2>
-  <p class="sub">Add your server details, pay on Stripe, and Blockmate joins your world automatically.</p>
+  <p class="sub">Three steps, about a minute, and he's standing next to you in your world. That's it.</p>
   <div class="getsteps">
     <div><span class="n">01</span><h3>Pick a plan</h3><p>Buddy $5 for 24 hours, Honorable Friend $25 for a week, or Best Friend $45 for a month &mdash; and pick your brain: Gemini, ChatGPT, Claude or Meta AI.</p></div>
     <div><span class="n">02</span><h3>Pay on Stripe</h3><p>Tap your plan below and check out on Stripe&rsquo;s secure page. It opens in a new tab &mdash; that page is the checkout.</p></div>
-    <div><span class="n">03</span><h3>Pay on Stripe</h3><p>Check out on Stripe&rsquo;s secure page. As soon as your payment lands, Blockmate joins your world by himself.</p></div>
+    <div><span class="n">03</span><h3>He joins your world</h3><p>Check out on Stripe&rsquo;s secure page. As soon as your payment lands, Blockmate joins your world by himself.</p></div>
   </div>
   <div class="panel getbox">
     <h3 style="margin-bottom:6px">Good to know before you buy</h3>
@@ -627,7 +637,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 <section id="setup"><div class="wrap">
   <div class="label">Setup</div>
   <h2>In your world in about a minute</h2>
-  <p class="sub">No mod folder, no config files, no reading a wiki for an hour. Four steps and your companion is standing next to you.</p>
+  <p class="sub">No mods to install, no config files, no hour-long wiki dive. Four quick steps and your companion is standing next to you, ready to go.</p>
   <div class="setup">
     <div>
       <div class="step"><span>01</span><div><h3>Make your server</h3><p>Use Aternos for free, or any paid host — Shockbyte, Apex Hosting, BisectHosting, or PebbleHost. Set it to Java 26.1 and make it cracked: turn Cracked ON, or set online-mode to false in server.properties. Start it and copy your server address. Java Edition only — Blockmate does not work on Bedrock.</p></div></div>
@@ -1481,11 +1491,13 @@ var BRAINS=[
   var el=document.getElementById('ny-countdown');
   if(!el)return;
   var end=new Date('2027-01-01T00:00:00-06:00').getTime();
+  var timerEl=document.getElementById('sale-timer-time');
   function tick(){
     var d=end-Date.now();
-    if(d<=0){el.textContent='Happy New Year — the sale has ended';return}
+    if(d<=0){el.textContent='Happy New Year — the sale has ended';if(timerEl)timerEl.textContent='Sale ended';return}
     var days=Math.floor(d/86400000),h=Math.floor(d/3600000)%24,m=Math.floor(d/60000)%60,s=Math.floor(d/1000)%60;
     el.textContent='New Year\u2019s Sale ends in '+days+'d '+h+'h '+m+'m '+s+'s';
+    if(timerEl)timerEl.textContent=days+'d '+h+'h '+m+'m '+s+'s';
   }
   tick();setInterval(tick,1000);
 })();
