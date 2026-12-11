@@ -177,6 +177,14 @@ footer .legal{font-size:.74rem;color:var(--muted);margin-top:30px;max-width:none
 @media (prefers-reduced-motion:reduce){#snow{display:none}}
 .santa-hat{position:absolute;top:-18px;right:10px;width:46px;transform:rotate(10deg);z-index:2;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .winter-sub{margin-top:10px;font-size:.82rem;color:var(--muted)}
+.hero{position:relative}
+.xmas-lights{position:absolute;top:0;left:0;right:0;height:48px;pointer-events:none;z-index:3;overflow:hidden}
+.xmas-lights .wire{position:absolute;top:0;left:-2%;right:-2%;height:26px;border-bottom:2px solid rgba(255,255,255,.28);border-radius:0 0 50% 50%/0 0 100% 100%}
+.xmas-lights .bulb{position:absolute;width:9px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;box-shadow:0 0 10px 2px currentColor;animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+.xmas-tree{position:absolute;right:26px;bottom:14px;width:88px;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+@media (max-width:860px){.xmas-tree{display:none}}
+.ny-countdown{margin-top:8px;font:600 .8rem var(--mono);letter-spacing:.08em;color:var(--green);text-transform:uppercase}
 .plan .mp{box-shadow:0 0 16px rgba(47,211,116,.6)}
 @media (hover:hover){.btn:hover{transform:scale(1.05);box-shadow:0 0 0 1px var(--green),0 0 30px rgba(47,211,116,.55)}.btn.ghost:hover{border-color:var(--green)}.plan:hover{transform:translateY(-12px);border-color:var(--green);box-shadow:0 22px 56px -14px rgba(47,211,116,.5),0 0 0 1px rgba(47,211,116,.55)}.plan.pick:hover{transform:translateY(-20px)}}
 @media (max-width:860px){.plan.pick{transform:none}}
@@ -407,7 +415,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 </div></header>
 
 <main id="top">
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="xmas-lights" aria-hidden="true"><span class="wire"></span></div><div class="xmas-tree" aria-hidden="true"><svg viewBox="0 0 80 100" shape-rendering="crispEdges"><path d="M40 2 L43 9 L50 9 L44.5 13.5 L46.5 20 L40 16 L33.5 20 L35.5 13.5 L30 9 L37 9 Z" fill="#ffd94d"/><path d="M40 14 L58 40 L22 40 Z" fill="#2f9e4f"/><path d="M40 32 L64 62 L16 62 Z" fill="#2f9e4f"/><path d="M40 52 L70 84 L10 84 Z" fill="#279147"/><rect x="34" y="84" width="12" height="12" fill="#7a5230"/><circle cx="34" cy="34" r="3" fill="#ff4d4d"/><circle cx="48" cy="48" r="3" fill="#ffd94d"/><circle cx="30" cy="58" r="3" fill="#4dc3ff"/><circle cx="52" cy="68" r="3" fill="#ff4d4d"/><circle cx="40" cy="76" r="3" fill="#ffd94d"/></svg></div><div class="wrap">
   <div class="wordmark" role="img" aria-label="Blockmate"><span style="--i:0">B</span><span style="--i:1">l</span><span style="--i:2">o</span><span style="--i:3">c</span><span style="--i:4">k</span><span style="--i:5">m</span><span style="--i:6">a</span><span style="--i:7">t</span><span style="--i:8">e</span></div>
   <div class="pill">Minecraft Java 26.1 · Offline (Cracked) Servers · Java Edition Only — Not Bedrock</div>
   <h1>More than a bot. <em>A presence in your world.</em></h1>
@@ -557,10 +565,11 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 </div></section>
 
 <section id="pricing"><div class="wrap center">
-  <div class="label">❄ Winter Sale</div>
+  <div class="label">❄ New Year's Sale</div>
   <h2>Choose how long he stays</h2>
   <p class="sub">One world per plan. One brain of your choice. Every plan runs the same companion — longer plans add more time and messages.</p>
   <p class="sub winter-sub">Launch weekend — live Sunday, Dec 13. He joins your world automatically right after you pay.</p>
+  <p class="ny-countdown" id="ny-countdown"></p>
   <div class="plans">
     <div class="plan"><span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 40 34" shape-rendering="crispEdges"><path d="M6 28 L20 6 L34 28 Z" fill="#d92626"/><rect x="4" y="26" width="32" height="6" fill="#f4f4f4"/><circle cx="20" cy="6" r="4" fill="#f4f4f4"/></svg></span><h3>Buddy</h3><p>A day with him. Long enough to see what he can do.</p><div class="price">$5 <small>for 24 hours</small></div>
       <ul><li>24 hours of Blockmate</li><li>1 world</li><li>1 brain of your choice</li><li>300 messages</li><li>Does nearly all tasks you ask</li></ul><button type="button" class="btn ghost block js-checkout" data-plan="buddy">Get Buddy</button></div>
@@ -1433,8 +1442,8 @@ var BRAINS=[
   var x=cv.getContext('2d'),W,H,flakes=[],i;
   function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
   size();
-  var n=Math.min(90,Math.floor(innerWidth/14));
-  for(i=0;i<n;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:2+Math.random()*4,v:.4+Math.random()*1.1,sw:Math.random()*6.28,sws:.004+Math.random()*.008});
+  var n=Math.min(150,Math.floor(innerWidth/10));
+  for(i=0;i<n;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:2+Math.random()*5,v:.4+Math.random()*1.1,sw:Math.random()*6.28,sws:.004+Math.random()*.008});
   var running=true;
   document.addEventListener('visibilitychange',function(){running=!document.hidden});
   addEventListener('resize',size,{passive:true});
@@ -1445,6 +1454,34 @@ var BRAINS=[
     x.fillStyle='rgba(255,255,255,.85)';
     for(i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.v;f.sw+=f.sws;f.x+=Math.sin(f.sw)*.35;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}x.fillRect(f.x,f.y,f.s,f.s)}
   })();
+})();
+/* Christmas lights — bulbs along a sagging wire, generated in code. */
+(function(){
+  var box=document.querySelector('.xmas-lights');
+  if(!box)return;
+  var colors=['#ff4d4d','#4dff6a','#ffd94d','#4dc3ff','#ff8ad8'],n=28,i,s;
+  for(i=0;i<n;i++){
+    s=document.createElement('span');s.className='bulb';
+    s.style.left=(i/(n-1)*100)+'%';
+    s.style.top=(18+Math.sin(i/(n-1)*Math.PI)*10)+'px';
+    s.style.color=colors[i%colors.length];
+    s.style.background=colors[i%colors.length];
+    s.style.animationDelay=(i*0.13)+'s';
+    box.appendChild(s);
+  }
+})();
+/* New Year countdown — live timer to Jan 1, 2026 (CST). */
+(function(){
+  var el=document.getElementById('ny-countdown');
+  if(!el)return;
+  var end=new Date('2026-01-01T00:00:00-06:00').getTime();
+  function tick(){
+    var d=end-Date.now();
+    if(d<=0){el.textContent='Happy New Year — the sale has ended';return}
+    var days=Math.floor(d/86400000),h=Math.floor(d/3600000)%24,m=Math.floor(d/60000)%60,s=Math.floor(d/1000)%60;
+    el.textContent='New Year\u2019s Sale ends in '+days+'d '+h+'h '+m+'m '+s+'s';
+  }
+  tick();setInterval(tick,1000);
 })();
 </script>
 <script>
@@ -1465,8 +1502,8 @@ var BRAINS=[
       return 'Short version: Blockmate only collects your server IP, port, Minecraft username, brain choice and plan choice — just to join your server and run your companion. Nothing gets sold or shared, and card details go to Stripe, not Blockmate. Full policy is in the Privacy Policy section at the bottom of the page.';
     if(has('cancel','refund','unsubscribe','manage subscription','billing'))
       return 'You can cancel anytime, no need to message anyone. Use the Stripe billing portal — enter the email you paid with, get a code, and cancel right there: <a href="'+BILLING+'" target="_blank" rel="noopener">Open the billing portal</a>';
-    if(has('winter sale','deal','discount','sale'))
-      return 'Winter Sale is on — same prices: Buddy $5 for 24 hours, Honorable Friend $25 per week, Best Friend $45 per month. Launch weekend, live Sunday, Dec 13.';
+    if(has('winter sale','new year','deal','discount','sale'))
+      return 'New Year\u2019s Sale is on: Buddy $5 for 24 hours, Honorable Friend $25 per week, Best Friend $45 per month. Launch weekend, live Sunday, Dec 13.';
     if(has('price','cost','much','plan','messages','message limit','cheap','expensive'))
       return 'Three plans:\n• Buddy — $5 for 24 hours, 300 messages\n• Honorable Friend — $25 per week, 1,500 messages\n• Best Friend — $45 per month, 5,000 messages\nEvery plan is 1 world + 1 brain of your choice.';
     if(has('buy','purchase','pay','checkout','check out','stripe','get it','order'))
