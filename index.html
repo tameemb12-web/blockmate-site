@@ -198,6 +198,7 @@ footer .legal{font-size:.74rem;color:var(--muted);margin-top:30px;max-width:none
 @keyframes salePulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.5),0 8px 24px rgba(0,0,0,.5)}70%{box-shadow:0 0 0 12px rgba(255,59,48,0),0 8px 24px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0),0 8px 24px rgba(0,0,0,.5)}}
 @keyframes beep{0%,100%{opacity:1}50%{opacity:.2}}
 @media (max-width:860px){.sale-timer{top:66px;right:10px;padding:5px 9px;font-size:.62rem;gap:5px}}
+@media (max-width:560px){.sale-timer{padding:5px 8px;font-size:.6rem;gap:5px}.sale-timer-label{display:none}}
 @media (prefers-reduced-motion:reduce){.sale-timer,.sale-timer-dot{animation:none!important}}
 /* Simpler hero — more breathing room, less clutter */
 .hero{padding:76px 0 56px}
@@ -865,7 +866,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
       <button type="button" class="btn" id="consent-accept">Accept cookies</button>
       <button type="button" class="btn ghost" id="consent-decline">Decline</button>
     </div>
-    <p class="consent-note">Tap &ldquo;Accept cookies&rdquo; and we&rsquo;ll save that on this device so this won&rsquo;t pop up again. Close it or decline and it&rsquo;ll pop back in 10 seconds — we do need a yes to continue. You can re-open it anytime from the footer.</p>
+    <p class="consent-note">Tap &ldquo;Accept cookies&rdquo; and we&rsquo;ll save that on this device so this won&rsquo;t pop up again. Close it or decline and it stays closed for this visit. You can re-open it anytime from the footer.</p>
   </div>
 </div>
 
@@ -1769,16 +1770,11 @@ var BRAINS=[
    Shows on the first visit until the visitor clicks "Accept cookies";
    accepting is remembered in localStorage on this device so it does
    not pop up again on later visits. Closing it with the X, pressing
-   Escape, clicking Decline, or clicking the Privacy Policy link does
-   NOT count as accepting: the popup hides (the Privacy Policy link
-   still scrolls to the Privacy Policy section), then re-shows after
-   10 seconds, again and again, until
-   "Accept cookies" is clicked. The footer "Cookies & agreements"
-   link re-opens it anytime (if already accepted, closing it again
-   just closes it — no re-show loop). */
+   Escape, clicking Decline, or clicking the Privacy Policy link just
+   closes it for this visit — it does NOT nag or pop back. The footer
+   "Cookies & agreements" link re-opens it anytime. */
 (function(){
   var KEY='blockmate-consent-v1';
-  var RESHOW_MS=10000;
   var popup=document.getElementById('consent-popup');
   if(!popup)return;
   var acceptBtn=document.getElementById('consent-accept');
@@ -1787,21 +1783,10 @@ var BRAINS=[
   var reopenBtn=document.getElementById('consent-reopen');
   var privacyLink=document.getElementById('consent-privacy-link');
   var lastFocus=null;
-  var nagTimer=null;
   function getChoice(){try{return localStorage.getItem(KEY)}catch(e){return null}}
   function isAccepted(){return getChoice()==='accepted'}
   function saveAccepted(){try{localStorage.setItem(KEY,'accepted')}catch(e){}}
-  function clearNag(){if(nagTimer){clearTimeout(nagTimer);nagTimer=null}}
-  function scheduleReshow(){
-    clearNag();
-    if(isAccepted())return;
-    nagTimer=setTimeout(function(){
-      nagTimer=null;
-      if(!isAccepted()&&popup.hidden)open();
-    },RESHOW_MS);
-  }
   function open(){
-    clearNag();
     lastFocus=document.activeElement;
     popup.hidden=false;
     /* No body scroll-lock here: locking body overflow made the page's
@@ -1813,14 +1798,12 @@ var BRAINS=[
     popup.hidden=true;
     if(lastFocus&&lastFocus.focus&&lastFocus!==document.body){try{lastFocus.focus()}catch(e){}}
   }
-  /* X / Decline / Escape / Privacy Policy link: hide for now, but keep asking every 10s until accepted */
+  /* X / Decline / Escape / Privacy Policy link: just close it for this visit — no nag loop */
   function dismissWithoutAccepting(){
     close();
-    scheduleReshow();
   }
   function accept(){
     saveAccepted();
-    clearNag();
     close();
   }
   if(acceptBtn)acceptBtn.addEventListener('click',accept);
@@ -1834,7 +1817,7 @@ var BRAINS=[
     setTimeout(open,600);
   }
   /* Exposed for verification */
-  window.__bmConsent={open:open,close:close,dismiss:dismissWithoutAccepting,accept:accept,getChoice:getChoice,isAccepted:isAccepted,hasPendingReshow:function(){return nagTimer!==null},reshowMs:RESHOW_MS,key:KEY};
+  window.__bmConsent={open:open,close:close,dismiss:dismissWithoutAccepting,accept:accept,getChoice:getChoice,isAccepted:isAccepted,key:KEY};
 })();
 </script>
 </body>
