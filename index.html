@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blockmate: an AI companion that joins your Minecraft world</title>
+<meta name="description" content="Blockmate is an AI companion that joins your Minecraft world. Pick Gemini, ChatGPT, Claude or Meta AI. Java 26.1, Java Edition only, cracked servers.">
+<script>document.documentElement.className+=' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap">
+<style>
+/* EDIT COLORS AND FONTS HERE */
+:root{color-scheme:dark;--bg:#040604;--card:#0a120c;--line:rgba(190,242,205,.13);--ink:#f0f7f1;--muted:#a3b8a7;--green:#4ade80;--green-dim:#123a25;--on-green:#04140b;--gold:#c9a86a;--gold-hi:#e8cf9a;
+--head:'Inter',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.1}
+h1{font-size:clamp(2.4rem,6.5vw,4rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.01em}
+h3{font-size:1rem}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.label{font:600 .68rem var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(7,17,13,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font:700 1rem var(--head);text-decoration:none;margin-right:auto}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--green);display:grid;place-items:center;color:var(--on-green);font-style:normal;font-size:.9rem}
+header nav{display:flex;gap:26px;font-size:.88rem;color:var(--muted)}
+header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--on-green);font:600 .88rem var(--body);padding:10px 18px;border-radius:8px;text-decoration:none;border:1px solid var(--green);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.block{width:100%;justify-content:center}
+a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.hero{text-align:center;padding:64px 0 48px;background:radial-gradient(ellipse 60% 40% at 50% 0,rgba(47,211,116,.16),transparent)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--green-dim);background:rgba(47,211,116,.07);color:var(--green);font:600 .62rem var(--mono);letter-spacing:.15em;text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:26px}
+.pill:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green)}
+h1 em{font-style:normal;color:var(--green);display:block}
+.hero .lead{max-width:540px;margin:24px auto 28px;color:var(--muted)}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.game{--mc-font:'Press Start 2P',monospace;margin:52px auto 14px;height:400px;border:1px solid rgba(190,242,205,.25);border-radius:6px;position:relative;overflow:hidden;text-align:left;box-shadow:0 24px 60px -24px rgba(0,0,0,.65);background:#5f9cf5}
+.mc-slide{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;transition:opacity .55s ease}
+.mc-slide.active{opacity:1;z-index:1;pointer-events:auto}
+.mc-slide.slide-snow{background:linear-gradient(180deg,#5f9cf5 0%,#8fbcf7 30%,#c3e0fb 52%,#e2f1fd 62%,#a9d78c 80%,#7cbd53 100%)}
+.mc-slide.slide-snow::before{content:"";position:absolute;left:0;right:0;top:5%;height:68%;z-index:0;background:linear-gradient(180deg,#ffffff 0%,#e9f2fc 34%,#c6d7ea 62%,#95abc6 100%);clip-path:polygon(0 100%,0 66%,7% 66%,7% 57%,14% 57%,14% 47%,21% 47%,21% 38%,27% 38%,27% 29%,33% 29%,33% 20%,40% 20%,40% 31%,47% 31%,47% 41%,53% 41%,53% 27%,59% 27%,59% 17%,66% 17%,66% 27%,73% 27%,73% 37%,80% 37%,80% 47%,87% 47%,87% 56%,94% 56%,94% 63%,100% 63%,100% 100%)}
+.mc-slide.slide-snow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:21%;z-index:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 16px),linear-gradient(180deg,#67b845 0 12px,#8a6136 12px,#75512c 100%)}
+.mc-slide.slide-desert{background:linear-gradient(180deg,#4aa8e8 0%,#8ec9f5 30%,#fde68a 62%,#f5c65c 82%,#e0aa3e 100%)}
+.mc-slide.slide-desert::before{content:"";position:absolute;left:0;right:0;top:28%;height:52%;z-index:0;background:linear-gradient(180deg,#f9e08e 0%,#eec25e 55%,#dfa83e 100%);clip-path:polygon(0 100%,0 58%,10% 58%,10% 44%,24% 44%,24% 60%,38% 60%,38% 40%,54% 40%,54% 54%,68% 54%,68% 42%,82% 42%,82% 58%,100% 58%,100% 100%)}
+.mc-slide.slide-desert::after{content:"";position:absolute;left:0;right:0;bottom:0;height:21%;z-index:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 16px),linear-gradient(180deg,#eec964 0 12px,#c99b3f 12px,#b8892f 100%)}
+.mc-slide.slide-jungle{background:linear-gradient(180deg,#3f9db8 0%,#6fc3a0 30%,#8fd07a 55%,#4e9a3f 80%,#35702b 100%)}
+.mc-slide.slide-jungle::before{content:"";position:absolute;left:0;right:0;top:6%;height:58%;z-index:0;background:linear-gradient(180deg,#256b2a 0%,#3f8f3a 55%,#57a84a 100%);clip-path:polygon(0 100%,0 42%,8% 42%,8% 30%,17% 30%,17% 46%,26% 46%,26% 24%,36% 24%,36% 40%,46% 40%,46% 28%,56% 28%,56% 44%,66% 44%,66% 26%,76% 26%,76% 40%,86% 40%,86% 32%,100% 32%,100% 100%)}
+.mc-slide.slide-jungle::after{content:"";position:absolute;left:0;right:0;bottom:0;height:21%;z-index:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 16px),linear-gradient(180deg,#3f7d2e 0 12px,#5a4028 12px,#4a331f 100%)}
+.mc-sun{position:absolute;right:11%;top:9%;width:44px;height:44px;z-index:0;background:#fde047;box-shadow:0 0 0 4px rgba(253,224,71,.35),0 0 34px rgba(253,224,71,.65)}
+.mc-cactus{position:absolute;z-index:0;width:14px;background:#3d9e4d;box-shadow:inset -4px 0 0 rgba(0,0,0,.18)}
+.mc-cactus:before{content:"";position:absolute;left:-10px;top:14px;width:10px;height:16px;background:#3d9e4d;box-shadow:inset -3px 0 0 rgba(0,0,0,.18)}
+.mc-cactus:after{content:"";position:absolute;right:-10px;top:8px;width:10px;height:20px;background:#3d9e4d;box-shadow:inset -3px 0 0 rgba(0,0,0,.18)}
+.mc-temple{position:absolute;z-index:0;background:linear-gradient(180deg,#e8c87a,#c9a24e);clip-path:polygon(18% 100%,18% 62%,34% 62%,34% 34%,50% 0,66% 34%,66% 62%,82% 62%,82% 100%)}
+.mc-tree{position:absolute;z-index:0;width:16px;background:#5b3a1e}
+.mc-tree:before{content:"";position:absolute;left:50%;top:-38px;transform:translateX(-50%);width:64px;height:44px;background:#2f7d32;box-shadow:inset 0 -8px 0 rgba(0,0,0,.18)}
+.mc-vine{position:absolute;z-index:0;width:5px;background:repeating-linear-gradient(180deg,#57a84a 0 8px,#3f8f3a 8px 16px)}
+.mc-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:38px;height:38px;display:grid;place-items:center;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.75);color:#fff;font-family:var(--mc-font);font-size:.85rem;line-height:1;cursor:pointer;text-shadow:2px 2px 0 rgba(0,0,0,.5);transition:background .2s,border-color .2s}
+.mc-arrow:hover{background:rgba(22,101,52,.85);border-color:#4ade80}
+.mc-arrow.prev{left:10px}.mc-arrow.next{right:10px}
+.mc-dots{display:flex;align-items:center;justify-content:center;gap:9px;margin:2px auto 16px;opacity:1!important;animation:none!important}
+.game svg{pointer-events:none}
+.mc-dot{width:11px;height:11px;padding:0;border-radius:2px;border:2px solid rgba(190,242,205,.55);background:transparent;cursor:pointer;transition:background .25s,border-color .25s}
+.mc-dot.active{background:var(--green);border-color:var(--green);box-shadow:0 0 10px rgba(74,222,128,.6)}
+.mc-biome-name{font:600 .68rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+@media (prefers-reduced-motion:reduce){.mc-slide{transition:none}}
+.mc-ridge{position:absolute;left:0;right:0;top:36%;height:46%;z-index:0;background:linear-gradient(180deg,#8fae7e,#5d8150);clip-path:polygon(0 100%,0 74%,10% 74%,10% 65%,22% 65%,22% 72%,34% 72%,34% 63%,48% 63%,48% 70%,62% 70%,62% 61%,74% 61%,74% 68%,88% 68%,88% 75%,100% 75%,100% 100%)}
+.mc-cloud{position:absolute;z-index:0;background:rgba(255,255,255,.92);clip-path:polygon(6% 100%,6% 48%,28% 48%,28% 16%,60% 16%,60% 38%,94% 38%,94% 100%)}
+.mc-cloud.c1{left:9%;top:7%;width:120px;height:26px}
+.mc-cloud.c2{right:12%;top:15%;width:84px;height:19px;opacity:.85}
+.game .tag{position:absolute;top:12px;z-index:3;font-family:var(--mc-font);font-size:.5rem;color:#fff;background:rgba(0,0,0,.45);padding:6px 8px;border-radius:2px;text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.mc-cross{position:absolute;left:50%;top:42%;width:18px;height:18px;transform:translate(-50%,-50%);z-index:1;opacity:.85}
+.mc-cross:before,.mc-cross:after{content:"";position:absolute;background:#e8e8e8;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.mc-cross:before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
+.mc-cross:after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%)}
+.mc-chat{position:absolute;left:12px;bottom:98px;z-index:2;max-width:min(610px,calc(100% - 24px));background:rgba(0,0,0,.48);padding:13px 14px;font-family:var(--mc-font);font-size:.57rem;line-height:1.7;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.55);display:flex;flex-direction:column;gap:11px}
+.mc-chat p{margin:0;line-height:1.7}
+.mc-chat .mc-you{color:#a5f3fc}
+.mc-chat .mc-bot{color:#4dff6a}
+.mc-chat .hl{color:#fde047}
+.mc-chat .hl-pink{color:#f9a8d4}
+.mc-chat .hl-orange{color:#fdba74}
+.mc-chat .hl-lime{color:#bef264}
+.mc-chat .hl-cyan{color:#67e8f9}
+.mc-hud{position:absolute;left:50%;transform:translateX(-50%);bottom:60px;width:min(344px,94%);display:flex;justify-content:space-between;z-index:2}
+.mc-hearts,.mc-hunger{display:flex;gap:1px}
+.mc-hearts svg,.mc-hunger svg{width:17px;height:17px;image-rendering:pixelated;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.45))}
+.hotbar{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:2;display:flex;gap:2px;background:rgba(20,20,20,.55);border:2px solid #0b0b0b;outline:1px solid rgba(255,255,255,.35);padding:2px}
+.hotbar .slot{width:36px;height:36px;border:2px solid #9a9a9a;box-shadow:inset 0 0 0 2px #373737;background:rgba(0,0,0,.25);display:grid;place-items:center}
+.hotbar .slot.sel{border-color:#fff;box-shadow:inset 0 0 0 2px #d6d6d6,0 0 0 1px rgba(0,0,0,.6);position:relative;z-index:1}
+.hotbar .slot svg{width:24px;height:24px;image-rendering:pixelated}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:left}
+.stats div{padding:16px 20px;border-left:1px solid var(--line)}.stats div:first-child{border:0}
+.stats b{display:block;font:700 1.05rem var(--head)}.stats span{font-size:.82rem;color:var(--muted)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sub{color:var(--muted);max-width:560px;margin-top:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px}
+.tabs button{display:flex;align-items:center;gap:8px;font:500 .8rem var(--body);padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:var(--green);background:rgba(47,211,116,.08);color:var(--ink)}
+.tabs i{width:7px;height:7px;border-radius:50%}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
+.brain{display:grid;grid-template-columns:1.2fr 1fr;gap:34px}
+.bname{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bname h3{font-size:1.2rem}.bname i{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.bname small{border:1px solid var(--line);border-radius:99px;padding:1px 10px;font-size:.68rem;color:var(--muted)}
+.mini{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:14px 16px;margin-top:18px;font:.78rem/1.6 var(--mono)}
+.mini .label{font-size:.6rem;color:var(--muted);margin-bottom:8px}
+.mini .y{color:var(--muted)}.mini .b{color:var(--ink)}.mini .b:before{content:"blockmate: ";color:var(--green)}
+.bars{display:grid;gap:20px;align-content:center}
+.bars small{font-size:.72rem;color:var(--muted)}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}
+.bar i{height:4px;border-radius:2px;background:var(--line)}.bar i.on{background:var(--green)}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 14px}
+.mood{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.mood span{align-self:flex-start;font-size:.68rem;border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+.mood p{margin:0;font-size:.9rem;flex:1}.mood small{color:var(--muted);font-size:.72rem}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:.84rem;color:var(--muted)}.note b{color:var(--ink)}
+.feat{display:grid;grid-template-columns:.9fr 1.3fr;gap:36px;margin-top:30px;align-items:start}
+.me{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.me i{width:40px;height:40px;border-radius:10px;background:#16231d;border:1px solid var(--line);display:grid;place-items:center;color:var(--green);font-style:normal}
+.me small{display:block;color:var(--muted);font-size:.72rem}
+.row{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:.82rem}
+.row u{width:26px;height:26px;border-radius:7px;background:#16231d;display:grid;place-items:center;text-decoration:none;color:var(--muted);font-size:.8rem}
+.row span{margin-left:auto;color:var(--muted);font-size:.74rem}
+.brainrow{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:.74rem;color:var(--muted);margin-bottom:8px}
+.brainrow b{color:var(--ink);font-weight:500}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 36px}
+.fgrid .ic{width:34px;height:34px;border-radius:9px;background:#16231d;border:1px solid var(--line);display:grid;place-items:center;color:var(--green);margin-bottom:12px}
+.fgrid p{color:var(--muted);font-size:.84rem;margin-top:6px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;text-align:left}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;position:relative;display:flex;flex-direction:column}
+.plan.pick{border-color:var(--green)}
+.plan .mp{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--on-green);font:600 .55rem var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:2px 10px;border-radius:99px}
+.plan h3{margin-bottom:4px}.plan>p{font-size:.84rem;color:var(--muted)}
+.price{font:700 2.1rem var(--head);margin:14px 0}.price small{font:400 .8rem var(--body);color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:0 0 22px;font-size:.84rem;display:grid;gap:9px;flex:1;align-content:start}
+.plan li{display:flex;gap:10px}
+.plan li:before{content:"✓";color:var(--green)}
+.fine{font-size:.78rem;color:var(--muted);text-align:center;margin-top:22px}
+.join-caption{text-align:center;margin:20px auto 0;font-size:.95rem;font-weight:500;color:var(--ink);letter-spacing:-.01em}
+.join-caption strong{color:var(--green);font-weight:600}
+.setup{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;margin-top:34px;align-items:start}
+.step{display:grid;grid-template-columns:34px 1fr;gap:6px;margin-bottom:26px}
+.step span{font:.7rem var(--mono);color:var(--muted);padding-top:3px}.step p{color:var(--muted);font-size:.84rem;margin-top:4px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font:.76rem/1.9 var(--mono)}
+.term .bar2{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.7rem}
+.term .bar2 i{width:9px;height:9px;border-radius:50%;background:#f97316}.term .bar2 i:nth-child(2){background:#eab308}.term .bar2 i:nth-child(3){background:var(--green)}
+.term .bar2 button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;font:inherit;padding:1px 10px;cursor:pointer}
+.term .body{padding:14px 18px}.term .ok{color:var(--green)}.term .am{color:#f5b942}
+footer{border-top:1px solid var(--line);padding:40px 0 50px}
+footer .top2{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-start}
+footer nav{display:flex;gap:22px;font-size:.86rem;color:var(--muted)}footer nav a{text-decoration:none}
+footer .legal{font-size:.74rem;color:var(--muted);margin-top:30px;max-width:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.wordmark{display:flex;justify-content:center;font:700 clamp(3.2rem,14vw,9rem)/1 var(--head);letter-spacing:-.03em;margin:0 0 26px;filter:drop-shadow(0 0 32px rgba(47,211,116,.35));user-select:none}
+.wordmark span{display:inline-block;background:linear-gradient(180deg,#fff 25%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(70px) scale(.85);animation:letterIn 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*80ms + 150ms)}
+@keyframes letterIn{to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.js .hero .wrap>*:not(.wordmark){opacity:0;animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--n,0)*120ms + 1100ms)}
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.btn{transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease}
+.btn:active{transform:scale(.97)}
+.plan{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease}
+.plan.pick{transform:translateY(-10px);background:linear-gradient(180deg,rgba(47,211,116,.09),var(--card));box-shadow:0 0 44px -10px rgba(47,211,116,.4)}
+.plan .mp{box-shadow:0 0 16px rgba(47,211,116,.6)}
+@media (hover:hover){.btn:hover{transform:scale(1.05);box-shadow:0 0 0 1px var(--green),0 0 30px rgba(47,211,116,.55)}.btn.ghost:hover{border-color:var(--green)}.plan:hover{transform:translateY(-12px);border-color:var(--green);box-shadow:0 22px 56px -14px rgba(47,211,116,.5),0 0 0 1px rgba(47,211,116,.55)}.plan.pick:hover{transform:translateY(-20px)}}
+@media (max-width:860px){.plan.pick{transform:none}}
+@media (prefers-reduced-motion:reduce){.wordmark span,.js .hero .wrap>*:not(.wordmark){animation:none!important;opacity:1!important;transform:none!important;filter:none!important}#bg{display:none}}
+@media (max-width:860px){.js .hero .wrap>*:not(.wordmark){opacity:1!important;animation:none!important;transform:none!important;filter:none!important}}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.w>span{display:inline-block;will-change:transform}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--green);transform-origin:0 50%;transform:scaleX(0);z-index:20;box-shadow:0 0 12px var(--green)}
+.wash{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 80% 55% at 50% 0,var(--wash,rgba(47,211,116,.14)),transparent 70%)}
+.plan:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(47,211,116,.18),transparent 62%)}
+.plan:hover:before{opacity:1}
+
+.mc-chat p{animation:mcLine 12s infinite both}
+.mc-chat p:nth-child(2){animation-delay:.9s}.mc-chat p:nth-child(3){animation-delay:1.8s}.mc-chat p:nth-child(4){animation-delay:2.7s}
+@keyframes mcLine{0%{opacity:0}4%{opacity:1}88%{opacity:1}95%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mc-chat p{animation:none!important}}
+.brain.flip>div{animation:pop .45s cubic-bezier(.2,.9,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.bar i.on{transform-origin:left center;animation:grow .6s cubic-bezier(.2,.9,.2,1) both}
+.bar i.on:nth-child(2){animation-delay:.07s}.bar i.on:nth-child(3){animation-delay:.14s}.bar i.on:nth-child(4){animation-delay:.21s}.bar i.on:nth-child(5){animation-delay:.28s}
+@keyframes grow{from{transform:scaleX(0)}}
+.plan.pick:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);background-size:250% 100%;animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{from{background-position:150% 0}to{background-position:-50% 0}}
+.rvseg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:18px}
+.rvseg button{font:600 .85rem var(--body);padding:8px 18px;border:0;border-radius:99px;background:transparent;color:var(--muted);cursor:pointer;transition:background .25s,color .25s}
+.rvseg button[aria-pressed="true"]{background:var(--green);color:var(--on-green)}
+.rows{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.rows li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);animation:rowIn .5s cubic-bezier(.2,.9,.2,1) both}
+.rows li:nth-child(2){animation-delay:.08s}.rows li:nth-child(3){animation-delay:.16s}.rows li:nth-child(4){animation-delay:.24s}
+.rows li:before{content:"\2715";color:#ff8b7b;font-weight:700}
+.rows.after li{border-color:rgba(47,211,116,.45);background:rgba(47,211,116,.06)}
+.rows.after li:before{content:"\2713";color:var(--green)}
+@keyframes rowIn{from{opacity:0;transform:translateX(-16px)}}
+.mus{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:30;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:7px 14px;font:500 .78rem var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:7px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.mus:hover{border-color:var(--green);color:var(--ink)}
+.mus .mus-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:0 0 7px}
+.mus[aria-pressed="false"]{opacity:.6}.mus[aria-pressed="false"] .mus-dot{background:var(--muted)}
+@media (max-width:560px){.mus{max-width:calc(100vw - 28px);padding:6px 11px;font-size:.72rem;white-space:nowrap}}
+/* ===== Site assistant chat ===== */
+.chat-btn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 48px);z-index:31;background:var(--green);border:1px solid var(--green);color:var(--on-green);border-radius:99px;padding:10px 18px;font:600 .84rem var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 22px -6px rgba(74,222,128,.55)}
+.chat-btn:hover{color:var(--on-green)}
+.chat-btn svg{width:16px;height:16px;flex:0 0 16px;pointer-events:none}
+.chat-win{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 160px);z-index:60;width:min(360px,calc(100vw - 28px));height:min(500px,calc(100dvh - 196px));display:flex;flex-direction:column;background:#0a120c;border:1px solid rgba(74,222,128,.3);border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 44px -12px rgba(74,222,128,.35);overflow:hidden;animation:modalPop .4s cubic-bezier(.2,.9,.25,1.15) both}
+.chat-win[hidden]{display:none}
+.chat-head{display:flex;align-items:flex-start;gap:10px;padding:15px 16px 12px;border-bottom:1px solid var(--line);background:rgba(74,222,128,.06)}
+.chat-head h3{font-size:1.02rem;font-weight:600}
+.chat-head p{margin:2px 0 0;font-size:.76rem;color:var(--muted)}
+.chat-close{margin-left:auto;width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1rem;cursor:pointer;display:grid;place-items:center;line-height:1}
+.chat-close:hover{border-color:var(--green);color:var(--green)}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px}
+.chat-msg{max-width:86%;padding:9px 13px;border-radius:13px;font-size:.86rem;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.chat-msg.bot{align-self:flex-start;background:#16231d;border:1px solid var(--line);border-bottom-left-radius:5px;color:var(--ink)}
+.chat-msg.user{align-self:flex-end;background:var(--green);color:var(--on-green);border-bottom-right-radius:5px;font-weight:500}
+.chat-msg a{color:var(--green);text-decoration:underline}
+.chat-msg.user a{color:var(--on-green)}
+.chat-msg.typing{color:var(--muted);letter-spacing:2px}
+.chat-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 11px}
+.chat-chips button{font:500 .74rem var(--body);padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.chat-chips button:hover{border-color:var(--green);color:var(--ink)}
+.chat-form{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:99px;color:var(--ink);padding:10px 15px;font:500 .88rem var(--body)}
+.chat-form input:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.chat-form button{background:var(--green);border:1px solid var(--green);color:var(--on-green);border-radius:99px;padding:10px 17px;font:600 .86rem var(--body);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.chat-win{animation:none!important}}
+@media (max-width:860px){header nav{display:none}.brain,.feat,.setup,.cards4,.plans,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stats div{border-left:0;border-top:1px solid var(--line)}.stats div:first-child{border:0}.game{height:360px}}
+@media (max-width:560px){.mc-chat{font-size:.45rem;line-height:1.65;bottom:88px;padding:10px 11px;gap:8px}.mc-arrow{width:32px;height:32px;font-size:.7rem;top:auto;bottom:70px;transform:none}.mc-arrow.prev{left:calc(50% - 40px)}.mc-arrow.next{right:auto;left:calc(50% + 8px)}.mc-hud{bottom:52px;width:min(292px,94%)}.mc-hearts svg,.mc-hunger svg{width:14px;height:14px}.hotbar .slot{width:29px;height:29px}.hotbar .slot svg{width:19px;height:19px}.mc-cloud.c1{width:84px;height:19px}.game .tag{font-size:.42rem}}
+
+.getbox{margin-top:34px;text-align:left}
+.getsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px;text-align:left}
+.getsteps .n{font:.7rem var(--mono);color:var(--green);display:block;margin-bottom:8px}
+.getsteps p{color:var(--muted);font-size:.88rem;margin:0}
+.getpay{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.infogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
+.infogrid h4{font:600 .95rem var(--head);margin:0 0 8px;letter-spacing:-.01em}
+.infogrid p{color:var(--muted);font-size:.88rem;margin:0}
+.infogrid a{color:var(--green);text-decoration:underline}
+.infogrid .rev{grid-column:1/-1}
+@media (max-width:860px){.getsteps,.infogrid{grid-template-columns:1fr}}
+/* ===== Luxury finish (Muse) ===== */
+body{background:var(--bg);-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+h1{font-weight:300;font-size:clamp(2.9rem,7.5vw,5.6rem);letter-spacing:-.04em;line-height:1.04}
+h1 em{font-weight:600}
+h2{font-weight:300;font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.03em}
+h3{font-weight:500;letter-spacing:-.01em}
+section{padding:110px 0}
+.hero{padding:96px 0 64px;background:radial-gradient(1100px 620px at 50% -8%,rgba(74,222,128,.09),transparent 62%)}
+.wordmark{font-family:var(--head);font-weight:800;letter-spacing:-.03em}
+.label{letter-spacing:.3em;color:var(--green)}
+.btn{border-radius:999px;padding:13px 26px;font-weight:600;letter-spacing:.03em}
+.plan{border-radius:6px;padding:30px 26px}
+.plan.pick{border-color:rgba(74,222,128,.55)}
+.bf-line{text-align:center;color:var(--gold-hi);font-size:.78rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin:26px auto 0}
+.bf-line span{color:var(--ink)}
+.bf-badge{display:inline-flex;align-self:flex-start;border:1px solid rgba(201,168,106,.55);color:var(--gold-hi);font-size:.64rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding:6px 11px;border-radius:999px;margin-bottom:16px}
+.old-price{display:flex;align-items:center;gap:9px;margin-top:12px;color:#8da396;font-size:.72rem;font-weight:600;letter-spacing:.18em}
+.old-price s{color:#b49b6b;font-size:1.2rem;letter-spacing:0;text-decoration-color:#e0655f;text-decoration-thickness:2px}
+.old-price .save{border:1px solid rgba(74,222,128,.4);color:var(--green);font-size:.68rem;letter-spacing:.12em;padding:3px 8px;border-radius:999px}
+.watch{margin-top:56px;border-top:1px solid var(--line);padding-top:40px;text-align:center}
+.watch h3{font-size:1.4rem;font-weight:300;margin-bottom:8px}
+.watch .sub{margin-inline:auto}
+.watch-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.watch-links a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;border:1px solid var(--line);background:rgba(4,8,5,.6);color:var(--ink);border-radius:999px;padding:11px 18px;font-size:.92rem;font-weight:500}
+.watch-links a:hover{border-color:var(--green)}
+.watch-links .play{color:#f87171;font-size:.78rem}
+.watch-links small{color:var(--muted)}
+header.top{background:rgba(4,6,4,.8)}
+.panel,.note,.mood,.term{border-radius:6px}
+html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
+/* ===== Checkout modal ===== */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px}
+.modal[hidden]{display:none}
+.modal-backdrop{position:absolute;inset:0;background:rgba(2,6,3,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:modalFade .35s ease both}
+.modal-card{position:relative;width:min(580px,100%);max-height:min(92vh,860px);overflow:auto;background:#0a120c;border:1px solid rgba(74,222,128,.28);border-radius:14px;padding:28px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 50px -12px rgba(74,222,128,.35);animation:modalPop .5s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes modalFade{from{opacity:0}}
+@keyframes modalPop{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.1rem;cursor:pointer;display:grid;place-items:center;line-height:1}
+.modal-close:hover{border-color:var(--green);color:var(--green)}
+.modal-card h3{font-size:1.45rem;font-weight:400;letter-spacing:-.02em;margin-bottom:6px;padding-right:36px}
+.modal-sub{color:var(--muted);font-size:.88rem;margin-bottom:20px}
+.m-fields{display:grid;grid-template-columns:1fr 120px;gap:12px}
+.m-fields .full{grid-column:1/-1}
+.m-fields label,.m-group>span{display:block;font:600 .76rem var(--body);color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+.m-fields input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:11px 13px;font:500 .94rem var(--mono)}
+.m-fields input:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.m-group{margin-top:18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative;cursor:pointer;margin:0}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills label span{display:inline-flex;padding:8px 15px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font:500 .84rem var(--body);transition:all .2s}
+.pills input:checked+span{border-color:var(--green);background:rgba(74,222,128,.12);color:var(--ink)}
+.pills input:focus-visible+span{outline:2px solid var(--green);outline-offset:2px}
+.pills label span b{color:var(--green);font-weight:600;margin-left:5px}
+.privacy-box{margin-top:20px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:14px 16px;max-height:150px;overflow:auto;font-size:.8rem;color:var(--muted);line-height:1.55}
+.privacy-box b{color:var(--ink)}
+.privacy-box p{margin:0 0 8px}.privacy-box p:last-child{margin:0}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.88rem;cursor:pointer;line-height:1.45}
+.agree input{width:18px;height:18px;flex:0 0 18px;margin-top:2px;accent-color:var(--green);cursor:pointer}
+.agree a{color:var(--green);text-decoration:underline}
+.pay-link{margin-top:20px;text-align:center;justify-content:center;width:100%}
+.pay-link.is-disabled{opacity:.42;pointer-events:none;filter:grayscale(.3)}
+.pay-link[hidden]{display:none}
+.modal-note{text-align:center;font-size:.76rem;color:var(--muted);margin:12px 0 0}
+.order-steps{margin-top:22px;border:1px solid rgba(74,222,128,.28);border-radius:10px;background:rgba(74,222,128,.05);padding:16px}
+.order-note{text-align:center;font-size:.88rem;color:var(--ink);margin:0 0 14px;line-height:1.5}
+.order-actions{display:grid;grid-template-columns:1fr;gap:10px}
+.order-actions .btn{margin:0;text-align:center;justify-content:center}
+#copy-order:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.3)}
+.order-alt{text-align:center;font-size:.8rem;color:var(--muted);margin:12px 0 0;line-height:1.55}
+.order-alt a{color:var(--green);text-decoration:underline}
+.copy-status{text-align:center;font-size:.8rem;color:var(--green);margin:10px 0 0}
+.order-error{text-align:center;font-size:.88rem;color:#fca5a5;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.35);border-radius:8px;padding:10px 12px;margin:0 0 14px;line-height:1.5}
+.order-status{text-align:center;font-size:.84rem;color:var(--muted);margin:16px 0 0;line-height:1.5}
+.order-status[hidden],#order-fallback[hidden],.order-error[hidden]{display:none}
+.pay-link.is-busy{opacity:.65;pointer-events:none}
+@media (max-width:560px){.order-actions{grid-template-columns:1fr}}
+.privacy-sec p,.privacy-sec li{color:var(--muted);font-size:.92rem}
+.privacy-sec ul{padding-left:20px;display:grid;gap:6px;margin:0 0 14px}
+.privacy-sec h3{margin:22px 0 8px;font-size:1.05rem}
+@media (max-width:560px){.m-fields{grid-template-columns:1fr}.modal-card{padding:24px 18px 20px}}
+@media (prefers-reduced-motion:reduce){.modal-card,.modal-backdrop{animation:none!important}}
+/* ===== Discord community button ===== */
+.discord-float{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 102px);z-index:32;width:44px;height:44px;background:#5865F2;border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;border-radius:50%;padding:0;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 22px -6px rgba(88,101,242,.65)}
+.discord-float svg{width:24px;height:24px;flex:0 0 24px;pointer-events:none}
+.discord-float:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+.foot-discord{display:inline-flex;align-items:center;gap:9px;text-decoration:none;border:1px solid var(--line);background:rgba(4,8,5,.6);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:.86rem;font-weight:500;margin-top:14px}
+.foot-discord svg{width:19px;height:19px;flex:0 0 19px;color:#8b9cf5}
+.foot-discord:hover{border-color:#5865F2}
+@keyframes bloop{0%{transform:scale(1,1)}35%{transform:scale(1.16,.8)}60%{transform:scale(.9,1.12)}80%{transform:scale(1.05,.97)}100%{transform:scale(1,1)}}
+.discord-float.blooping,.foot-discord.blooping{animation:bloop .32s ease-out}
+.discord-float.blooping svg{animation:bloop .32s ease-out}
+@media (prefers-reduced-motion:reduce){.discord-float.blooping,.foot-discord.blooping,.discord-float.blooping svg{animation:none!important}}
+@media (max-width:560px){.discord-float{width:42px;height:42px}.discord-float svg{width:23px;height:23px;flex-basis:23px}}
+/* ===== First-visit cookies & agreements popup ===== */
+.consent{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px}
+.consent[hidden]{display:none}
+.consent-backdrop{position:absolute;inset:0;background:rgba(1,4,2,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:modalFade .35s ease both}
+.consent-card{position:relative;width:100%;max-width:560px;min-width:0;max-height:min(92vh,860px);overflow:auto;background:radial-gradient(420px 220px at 85% -10%,rgba(74,222,128,.18),transparent 65%),linear-gradient(165deg,#0e2414 0%,#071009 48%,#030604 100%);border:1px solid rgba(74,222,128,.45);border-radius:18px;padding:28px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px -10px rgba(74,222,128,.45),inset 0 1px 0 rgba(190,242,205,.12);animation:modalPop .5s cubic-bezier(.2,.9,.25,1.2) both}
+.consent-card h3{font-size:1.5rem;font-weight:500;letter-spacing:-.02em;margin-bottom:6px;padding-right:10px}
+.consent-sub{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.consent-sec{margin-bottom:16px;position:relative;z-index:1}
+.consent-sec h4{font:600 .82rem var(--head);letter-spacing:.02em;margin:0 0 6px;color:var(--green)}
+.consent-sec p{color:var(--muted);font-size:.86rem;line-height:1.55;margin:0}
+.consent-sec ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.consent-sec li{display:flex;gap:10px;color:var(--muted);font-size:.86rem;line-height:1.5}
+.consent-sec li:before{content:"✓";color:var(--green);flex:0 0 auto}
+.consent-sec li b,.consent-sec p b{color:var(--ink);font-weight:600}
+.consent-sec a{color:var(--green);text-decoration:underline}
+.consent-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.consent-actions .btn{flex:1 1 140px;justify-content:center;min-width:0}
+.consent-hero>div{min-width:0}
+.consent-sec li span{min-width:0;overflow-wrap:break-word}
+.consent{overscroll-behavior:contain}
+.consent-note{text-align:center;font-size:.76rem;color:var(--muted);margin:12px 0 0;position:relative;z-index:1}
+.consent-card{z-index:2}
+.consent-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(3,6,4,.55);color:var(--ink);font-size:1.15rem;cursor:pointer;display:grid;place-items:center;line-height:1;z-index:3}
+.consent-close:hover{border-color:var(--green);color:var(--green)}
+.foot-consent{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:none}
+.foot-consent:hover{color:var(--ink)}
+/* Floating cute cookies + crumbs */
+.cookie-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.cookie-field .ck{position:absolute;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));animation:cookieFloat var(--dur,6s) ease-in-out var(--delay,0s) infinite;will-change:transform}
+.cookie-field .ck svg{display:block;width:100%;height:100%}
+.cookie-field .crumb{position:absolute;display:block;border-radius:50%;background:#c68a4a;box-shadow:inset -1px -1px 0 rgba(90,50,15,.55);opacity:.9;animation:cookieFloat var(--dur,7s) ease-in-out var(--delay,0s) infinite}
+.cookie-field .crumb.dark{background:#7a4a20}
+.cookie-field .crumb.light{background:#e0aa63}
+@keyframes cookieFloat{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-16px) rotate(9deg)}}
+.consent-hero{display:flex;align-items:center;gap:16px;margin-bottom:16px;position:relative;z-index:1}
+.consent-hero .hero-cookie{width:76px;height:76px;flex:0 0 76px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5));animation:cookieFloat 5.5s ease-in-out infinite}
+.consent-hero .hero-cookie svg{display:block;width:100%;height:100%}
+.consent-hero .hero-crumbs{position:absolute;left:84px;bottom:-4px;display:flex;gap:6px;align-items:flex-end}
+.consent-hero .hero-crumbs i{display:block;border-radius:50%;background:#c68a4a;box-shadow:inset -1px -1px 0 rgba(90,50,15,.55)}
+.consent-card .in-crumbs{position:absolute;pointer-events:none;z-index:0}
+.consent-card .in-crumbs i{position:absolute;border-radius:50%;background:#c68a4a;box-shadow:inset -1px -1px 0 rgba(90,50,15,.55);opacity:.85}
+@media (max-width:560px){.consent{padding:12px;place-items:end center}.consent-card{padding:24px 18px 20px}.cookie-field .ck.hide-sm{display:none}.consent-hero .hero-cookie{width:62px;height:62px;flex-basis:62px}.consent-hero .hero-crumbs{left:70px}}
+@media (prefers-reduced-motion:reduce){.consent-card,.consent-backdrop,.cookie-field .ck,.cookie-field .crumb,.consent-hero .hero-cookie{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><i>▣</i>Blockmate</a>
+  <nav><a href="#brains">Brains</a><a href="#personality">Personality</a><a href="#features">Features</a><a href="#revolution">Why</a><a href="#pricing">Pricing</a><a href="#setup">Setup</a></nav>
+  <!-- EDIT: replace # with your real download / sign-up link -->
+  <a class="btn" href="#get">Get the bot</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div class="wordmark" role="img" aria-label="Blockmate"><span style="--i:0">B</span><span style="--i:1">l</span><span style="--i:2">o</span><span style="--i:3">c</span><span style="--i:4">k</span><span style="--i:5">m</span><span style="--i:6">a</span><span style="--i:7">t</span><span style="--i:8">e</span></div>
+  <div class="pill">Minecraft Java 26.1 · Offline (Cracked) Servers · Java Edition Only — Not Bedrock</div>
+  <h1>More than a bot. <em>A presence in your world.</em></h1>
+  <p class="lead">Blockmate joins your Minecraft world as a real player. He spawns next to you, follows you, mines, builds, fights and talks like a real friend. Pick one of four brains — Gemini, ChatGPT, Claude or Meta AI — and that is the one he joins with.</p>
+  <div class="btns"><a class="btn" href="#brains">Choose a brain →</a><a class="btn ghost" href="#setup">&gt;_ How setup works</a><button type="button" class="btn js-checkout" data-plan="honorable">Buy now</button></div>
+  <div class="game" id="mc-game">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <symbol id="mc-heart" viewBox="0 0 9 8"><g fill="#e8232a"><rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/><rect x="0" y="1" width="9" height="2"/><rect x="1" y="3" width="7" height="1"/><rect x="2" y="4" width="5" height="1"/><rect x="3" y="5" width="3" height="1"/><rect x="4" y="6" width="1" height="1"/></g><rect x="1" y="1" width="2" height="1" fill="#ff9a9a"/></symbol>
+      <symbol id="mc-drum" viewBox="0 0 10 10"><g fill="#c1621f"><rect x="4" y="0" width="4" height="2"/><rect x="3" y="2" width="6" height="3"/><rect x="4" y="5" width="3" height="2"/></g><rect x="4" y="2" width="2" height="1" fill="#e08a3c"/><g fill="#e8e4da"><rect x="2" y="6" width="2" height="2"/><rect x="1" y="7" width="2" height="2"/><rect x="0" y="8" width="2" height="2"/></g></symbol>
+    </defs></svg>
+    <div class="mc-slide slide-snow active" data-biome="Snowy Mountains">
+      <div class="mc-ridge" aria-hidden="true"></div>
+      <div class="mc-cloud c1" aria-hidden="true"></div>
+      <div class="mc-cloud c2" aria-hidden="true"></div>
+      <span class="tag" style="right:14px">128 / 64 / -40</span>
+      <span class="tag" style="left:14px;top:40px">Snowy Mountains</span>
+      <div class="mc-chat">
+        <p><span class="mc-you">&lt;you&gt;</span> yo build me a starter base?? oak, by the river</p>
+        <p><span class="mc-bot">&lt;blockmate&gt;</span> BET. 9x9 oak, stone floor, door facing the water. the <span class="hl">dirt-house era</span> is OVER</p>
+        <p><span class="mc-you">&lt;you&gt;</span> and a wheat farm out back lol</p>
+        <p><span class="mc-bot">&lt;blockmate&gt;</span> say less, I'm a <span class="hl-lime">FARMER</span> now. 5x5 farm, water trench, full drama. just need <span class="hl">12 seeds</span> bestie</p>
+      </div>
+    </div>
+    <div class="mc-slide slide-desert" data-biome="Desert">
+      <div class="mc-sun" aria-hidden="true"></div>
+      <div class="mc-temple" style="right:15%;top:36%;width:132px;height:92px" aria-hidden="true"></div>
+      <div class="mc-cactus" style="left:11%;bottom:21%;height:52px" aria-hidden="true"></div>
+      <div class="mc-cactus" style="right:8%;bottom:21%;height:38px" aria-hidden="true"></div>
+      <span class="tag" style="right:14px">-214 / 68 / 312</span>
+      <span class="tag" style="left:14px;top:40px">Desert</span>
+      <div class="mc-chat">
+        <p><span class="mc-you">&lt;you&gt;</span> blockmate where ARE u??</p>
+        <p><span class="mc-bot">&lt;blockmate&gt;</span> building a <span class="hl">SANDCASTLE</span> next to a desert temple. it's got a moat. I'm an <span class="hl-orange">architect</span> now</p>
+        <p><span class="mc-you">&lt;you&gt;</span> bro ur lost in the sand again aren't u</p>
+        <p><span class="mc-bot">&lt;blockmate&gt;</span> I'm not lost, I'm <span class="hl-orange">MELTING</span> dramatically. a cactus just judged me. bring <span class="hl-cyan">water</span>. hurry</p>
+      </div>
+    </div>
+    <div class="mc-slide slide-jungle" data-biome="Jungle">
+      <div class="mc-tree" style="left:10%;bottom:21%;height:118px" aria-hidden="true"></div>
+      <div class="mc-tree" style="right:11%;bottom:21%;height:94px" aria-hidden="true"></div>
+      <div class="mc-vine" style="left:27%;top:12%;height:72px" aria-hidden="true"></div>
+      <div class="mc-vine" style="right:29%;top:10%;height:54px" aria-hidden="true"></div>
+      <span class="tag" style="right:14px">87 / 71 / -189</span>
+      <span class="tag" style="left:14px;top:40px">Jungle</span>
+      <div class="mc-chat">
+        <p><span class="mc-you">&lt;you&gt;</span> dude I lost u in the leaves AGAIN</p>
+        <p><span class="mc-bot">&lt;blockmate&gt;</span> a <span class="hl-pink">PARROT</span> just screamed at me. I screamed back. we're BOTH traumatized</p>
+        <p><span class="mc-you">&lt;you&gt;</span> climb down from the tree pls</p>
+        <p><span class="mc-bot">&lt;blockmate&gt;</span> can't, I'm <span class="hl-lime">TREE ROYALTY</span> now. also somehow I have <span class="hl">47 leaves</span> in my inventory??</p>
+      </div>
+    </div>
+    <span class="tag" style="left:14px">survival-01</span>
+    <div class="mc-cross" aria-hidden="true"></div>
+    <button type="button" class="mc-arrow prev" id="mc-prev" aria-label="Previous biome">&#8249;</button>
+    <button type="button" class="mc-arrow next" id="mc-next" aria-label="Next biome">&#8250;</button>
+    <div class="mc-hud" aria-hidden="true">
+      <div class="mc-hearts"><svg><use href="#mc-heart"/></svg><svg><use href="#mc-heart"/></svg><svg><use href="#mc-heart"/></svg><svg><use href="#mc-heart"/></svg><svg><use href="#mc-heart"/></svg><svg><use href="#mc-heart"/></svg><svg><use href="#mc-heart"/></svg><svg><use href="#mc-heart"/></svg><svg><use href="#mc-heart"/></svg><svg><use href="#mc-heart"/></svg></div>
+      <div class="mc-hunger"><svg><use href="#mc-drum"/></svg><svg><use href="#mc-drum"/></svg><svg><use href="#mc-drum"/></svg><svg><use href="#mc-drum"/></svg><svg><use href="#mc-drum"/></svg><svg><use href="#mc-drum"/></svg><svg><use href="#mc-drum"/></svg><svg><use href="#mc-drum"/></svg><svg><use href="#mc-drum"/></svg><svg><use href="#mc-drum"/></svg></div>
+    </div>
+    <div class="hotbar" aria-hidden="true">
+      <div class="slot sel"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 1l2 2-7.5 7.5-2-2z" fill="#5ff2e0"/><path d="M4 9l3 3-1.6 1.6-3-3z" fill="#8a5a2b"/><path d="M2 11l3 3-1.6 1.6-3-3z" fill="#5b3a1a"/></svg></div>
+      <div class="slot"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 3c3-2 9-2 12 1l-1.6 1.6C10 3.6 6.4 3.6 3.6 5.2z" fill="#9aa5ad"/><path d="M7.2 5.6l1.6 1.6L5 14.4 3.2 13z" fill="#7a5230"/></svg></div>
+      <div class="slot"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#7a5230"/><rect x="2" y="2" width="12" height="5" fill="#58a83c"/><rect x="4" y="9" width="2" height="2" fill="#5f3d20"/><rect x="10" y="11" width="2" height="2" fill="#5f3d20"/></svg></div>
+      <div class="slot"></div>
+      <div class="slot"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#b08d57"/><rect x="2" y="6" width="12" height="1" fill="#8a6a3c"/><rect x="2" y="10" width="12" height="1" fill="#8a6a3c"/><rect x="7" y="2" width="1" height="4" fill="#8a6a3c"/><rect x="11" y="11" width="1" height="3" fill="#8a6a3c"/></svg></div>
+      <div class="slot"></div>
+      <div class="slot"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="2" height="3" fill="#6b4423"/><rect x="9" y="2" width="3" height="1" fill="#4caf50"/><g fill="#d92b20"><rect x="5" y="4" width="6" height="2"/><rect x="4" y="6" width="8" height="5"/><rect x="5" y="11" width="6" height="2"/><rect x="6" y="13" width="4" height="1"/></g><rect x="5" y="6" width="2" height="2" fill="#ff7a6e"/></svg></div>
+      <div class="slot"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="8" width="2" height="7" fill="#7a5230"/><rect x="6" y="3" width="4" height="5" fill="#ffd23e"/><rect x="7" y="4" width="2" height="3" fill="#ff9d2e"/></svg></div>
+      <div class="slot"></div>
+    </div>
+  </div>
+  <div class="mc-dots" aria-label="Choose a biome">
+    <button type="button" class="mc-dot active" data-slide="0" aria-label="Show Snowy Mountains"></button>
+    <button type="button" class="mc-dot" data-slide="1" aria-label="Show Desert"></button>
+    <button type="button" class="mc-dot" data-slide="2" aria-label="Show Jungle"></button>
+    <span class="mc-biome-name" id="mc-biome-name">Snowy Mountains</span>
+  </div>
+  <div class="stats">
+    <div><b>4</b><span>brains to choose from</span></div>
+    <div><b>Java 26.1</b><span>the only version we run on</span></div>
+    <div><b>0</b><span>mods to install</span></div>
+  </div>
+</div></div>
+
+<section id="brains"><div class="wrap">
+  <div class="label">Pick a brain</div>
+  <h2>Four brains. One companion.</h2>
+  <p class="sub">Same body, four completely different personalities inside it. Different humour, different patience, different way of telling you no. You pick one when you buy — that is the one he joins with. Here is how each one actually talks in chat.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="panel brain">
+    <div>
+      <div class="bname"><i id="b-dot"></i><h3 id="b-name"></h3><small id="b-tag"></small></div>
+      <p class="muted" id="b-text"></p>
+      <div class="mini"><div class="label">In-game chat</div><div class="y" id="b-you"></div><div class="b" id="b-bot"></div></div>
+    </div>
+    <div class="bars" id="b-bars"></div>
+  </div>
+</div></section>
+
+<section id="personality"><div class="wrap">
+  <div class="label">Personality</div>
+  <h2>Not a clanker. A person.</h2>
+  <p class="sub">Blockmate has feelings that carry between sessions. It gets proud, bored, grumpy and excited, and it says so in its own voice instead of reading you a help page.</p>
+  <div class="cards4">
+    <div class="mood"><span style="color:#2fd374">Proud</span><p>Third tower this week and it’s actually straight. You’re getting good at this!</p><small>after you finish a build</small></div>
+    <div class="mood"><span style="color:#f5b942">Hyped</span><p>Wait. Wait! What if the farm goes on the roof? Then we never walk down again!</p><small>mid-build, out of nowhere</small></div>
+    <div class="mood"><span style="color:#fb923c">Grumpy</span><p>You left me standing in a cave for two days. I’m not mad... I’m just saying I noticed.</p><small>when you log back in</small></div>
+    <div class="mood"><span style="color:#ef4444">Betrayed</span><p>You killed me. Not cool! I was literally helping you carry the cobblestone!</p><small>when you hit it by accident</small></div>
+  </div>
+  <div class="note"><b>It remembers what happened.</b> Break your fourth pickaxe and it will have something to say about it. Build something good and it notices that too. It panics when you fall in lava, complains when you hit it, and does a little victory lap when you finally finish that roof. The mood is real, and it changes because of what you do together.</div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="label">What it does</div>
+  <h2>A player, not a chatbot</h2>
+  <p class="sub">Most AI tools stop at advice. Blockmate shows up, picks up a pickaxe and does the boring part with you.</p>
+  <div class="feat">
+    <div>
+      <div class="panel" style="padding:20px">
+        <div class="me"><i>◉◉</i><div><b>Blockmate</b><small style="color:var(--green)">● In your world</small></div></div>
+        <div class="brainrow">Brain <b>● Claude</b></div>
+        <div class="row"><u>▤</u>Placed 64 oak planks<span>2m ago</span></div>
+        <div class="row"><u>⚒</u>Built the east wall<span>6m ago</span></div>
+        <div class="row"><u>◔</u>Waiting at your base<span>now</span></div>
+      </div>
+      <div class="note" style="margin-top:14px"><b>Built for every kind of player.</b> Solo survival, a realm with friends, or a big public server. Same companion, same setup.</div>
+    </div>
+    <div class="fgrid">
+      <div><div class="ic">☺</div><h3>Actually joins your world</h3><p>It spawns in as a real body next to you. It walks, mines, carries blocks and follows you home.</p></div>
+      <div><div class="ic">⌖</div><h3>Remembers your base</h3><p>Where the chests are, what you were halfway through building, what you asked for last session.</p></div>
+      <div><div class="ic">✉</div><h3>Talks like a person</h3><p>Moods, opinions and a memory of you. No scripted assistant voice and no robot disclaimer, just a player who talks back.</p></div>
+      <div><div class="ic">◎</div><h3>One brain, your pick</h3><p>You choose one brain when you buy — Gemini, ChatGPT, Claude or Meta AI — and that is the personality he joins your world with.</p></div>
+      <div><div class="ic">⛨</div><h3>Survival safe</h3><p>No griefing, no touching your chests, no building over your farm unless you say it can.</p></div>
+      <div><div class="ic">☰</div><h3>Good with friends</h3><p>One bot per player, or a single shared companion that everyone in the server can talk to.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="revolution"><div class="wrap">
+  <div class="label">Why it matters</div>
+  <h2>How Blockmate changes Minecraft</h2>
+  <p class="sub">Minecraft has always been about what you build. Blockmate adds someone to build with.</p>
+  <div class="panel">
+    <div class="rvseg" role="group" aria-label="Compare"><button type="button" id="rv-a" aria-pressed="true">Minecraft today</button><button type="button" id="rv-b" aria-pressed="false">With Blockmate</button></div>
+    <ul class="rows" id="rv-rows" aria-live="polite"></ul>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap center">
+  <div class="label">The Collection</div>
+  <h2>Choose how long he stays</h2>
+  <p class="sub">One world per plan. One brain of your choice. Every plan runs the same companion — longer plans add more time and messages.</p>
+  <p class="bf-line"><span>Black Friday Deal</span> — prices slashed on every plan</p>
+  <div class="plans">
+    <div class="plan"><span class="bf-badge">Black Friday Deal</span><h3>Buddy</h3><p>A day with him. Long enough to see what he can do.</p><div class="old-price"><span>WAS</span> <s>$10</s> <span class="save">SAVE $5</span></div><div class="price">$5 <small>for 24 hours</small></div>
+      <ul><li>24 hours of Blockmate</li><li>1 world</li><li>1 brain of your choice</li><li>300 messages</li><li>Does nearly all tasks you ask</li></ul><button type="button" class="btn ghost block js-checkout" data-plan="buddy">Get Buddy</button></div>
+    <div class="plan pick"><span class="mp">Most Popular</span><h3>Honorable Friend</h3><p>The one most players keep.</p><span class="bf-badge">Black Friday Deal</span><div class="old-price"><span>WAS</span> <s>$40</s> <span class="save">SAVE $15</span></div><div class="price">$25 <small>per week, 24/7</small></div>
+      <ul><li>1 world</li><li>1 brain of your choice</li><li>1,500 messages per week</li><li>Does nearly all tasks you ask</li><li>Has its own memory</li><li>Remembers nearly everything you say</li><li>Grows into a genuine friend</li><li>Online 24/7</li></ul><button type="button" class="btn block js-checkout" data-plan="honorable">Get Honorable Friend</button><p class="fine" style="text-align:center;margin:12px 0 0"><a href="https://billing.stripe.com/p/login/fZueVe2s30v79D0ftmfAc00" target="_blank" rel="noopener">Cancel anytime</a></p></div>
+    <div class="plan"><h3>Best Friend</h3><p>Your daily play partner.</p><span class="bf-badge">Black Friday Deal</span><div class="old-price"><span>WAS</span> <s>$70</s> <span class="save">SAVE $25</span></div><div class="price">$45 <small>per month, 24/7</small></div>
+      <ul><li>1 world</li><li>1 brain of your choice</li><li>5,000 messages per month</li><li>Does 99% of tasks you ask</li><li>Has its own memory</li><li>Tries to remember everything about you</li><li>Grows into a genuine friend</li><li>Talks like a genuine person</li><li>Online 24/7</li><li>Keeps playing while you’re away</li></ul><button type="button" class="btn ghost block js-checkout" data-plan="best">Get Best Friend</button><p class="fine" style="text-align:center;margin:12px 0 0"><a href="https://billing.stripe.com/p/login/fZueVe2s30v79D0ftmfAc00" target="_blank" rel="noopener">Cancel anytime</a></p></div>
+  </div>
+  <p class="join-caption">Blockmate joins your game in <strong>1-5 minutes</strong> after you pay</p>
+  <p class="fine">Cancel anytime. Java 26.1 only — Java Edition only, not Bedrock — and it runs on offline (cracked) servers.</p>
+  <div class="note" style="margin:28px auto 0;max-width:560px;text-align:center"><b>Need to cancel?</b> Enter the email you paid with, get a code, and cancel right there. No need to contact us.<br><a class="btn ghost" href="https://billing.stripe.com/p/login/fZueVe2s30v79D0ftmfAc00" target="_blank" rel="noopener" style="margin-top:14px">Cancel or manage subscription</a></div>
+</div></section>
+
+<section id="get"><div class="wrap">
+  <div class="label">Get the bot</div>
+  <h2>Three steps and he&rsquo;s in</h2>
+  <p class="sub">Checkout happens on Stripe &mdash; pick your plan, pay there, then paste your server details in so he knows where to join.</p>
+  <div class="getsteps">
+    <div><span class="n">01</span><h3>Pick a plan</h3><p>Buddy $5 for 24 hours, Honorable Friend $25 for a week, or Best Friend $45 for a month &mdash; and pick your brain: Gemini, ChatGPT, Claude or Meta AI.</p></div>
+    <div><span class="n">02</span><h3>Pay on Stripe</h3><p>Tap your plan below and check out on Stripe&rsquo;s secure page. It opens in a new tab &mdash; that page is the checkout.</p></div>
+    <div><span class="n">03</span><h3>Paste your server IP</h3><p>After you pay, paste in your server IP, port and Minecraft username so Blockmate can join your world.</p></div>
+  </div>
+  <div class="panel getbox">
+    <h3 style="margin-bottom:6px">Good to know before you buy</h3>
+    <p class="muted" style="font-size:.88rem">The essentials — your privacy, the version you need, and why this changes the game.</p>
+    <div class="infogrid">
+      <div>
+        <h4>Privacy Policy</h4>
+        <p>Blockmate only collects your server IP, port, Minecraft username, brain choice and plan choice — and only to join your server and run your companion. It does not sell or share your info, and payments are handled by Stripe, not Blockmate. <a href="#privacy">Read the full Privacy Policy</a></p>
+      </div>
+      <div>
+        <h4>Version &amp; edition</h4>
+        <p><strong style="color:var(--ink)">Java Edition only — not Bedrock.</strong> Blockmate runs on <strong style="color:var(--ink)">Java 26.1 only</strong> — that is the only version he runs on, so your server needs to be set to Java 26.1.</p>
+      </div>
+      <div class="rev">
+        <h4>Revolutionizing Minecraft</h4>
+        <p>Minecraft has always been about what you build alone — Blockmate adds a real AI companion who actually joins your world, builds with you, remembers your base, and plays like a person, so solo survival finally feels like playing with a friend.</p>
+      </div>
+    </div>
+    <div class="getpay">
+      <button type="button" class="btn ghost js-checkout" data-plan="buddy">Get Buddy &mdash; $5</button>
+      <button type="button" class="btn js-checkout" data-plan="honorable">Get Honorable Friend &mdash; $25</button>
+      <button type="button" class="btn ghost js-checkout" data-plan="best">Get Best Friend &mdash; $45</button>
+    </div>
+    <p class="muted" style="font-size:.82rem;margin-top:14px">Tapping a plan opens the checkout pop-up — add your server details and accept the <a href="#privacy" style="color:var(--green)">Privacy Policy</a>, then continue to payment on Stripe.</p>
+  </div>
+</div></section>
+
+<section id="setup"><div class="wrap">
+  <div class="label">Setup</div>
+  <h2>In your world in about a minute</h2>
+  <p class="sub">No mod folder, no config files, no reading a wiki for an hour. Four steps and your companion is standing next to you.</p>
+  <div class="setup">
+    <div>
+      <div class="step"><span>01</span><div><h3>Make your server</h3><p>Use Aternos for free, or any paid host — Shockbyte, Apex Hosting, BisectHosting, or PebbleHost. Set it to Java 26.1 and make it cracked: turn Cracked ON, or set online-mode to false in server.properties. Start it and copy your server address. Java Edition only — Blockmate does not work on Bedrock.</p></div></div>
+      <div class="step"><span>02</span><div><h3>Pick a plan and pay</h3><p>Choose Buddy $5 for 24 hours, Honorable Friend $25 for a week, or Best Friend $45 for a month, and pick your brain.</p></div></div>
+      <div class="step"><span>03</span><div><h3>Paste your server IP</h3><p>After you pay, paste in your server IP, port (25565), your Minecraft username, and which brain you want.</p></div></div>
+      <div class="step"><span>04</span><div><h3>Blockmate joins you</h3><p>That is it. He joins by himself and spawns next to you. Say hi in chat and tell him what you are working on.</p></div></div>
+    </div>
+    <div class="term">
+      <div class="bar2"><i></i><i></i><i></i>&nbsp;world chat<button type="button" id="copy">Copy</button></div>
+      <div class="body">
+        <div class="ok">Blockmate joined the game</div>
+        <div>spawned at 128, 64, -40</div>
+        <div>you: build me a starter base with a wheat farm</div>
+        <div class="am">blockmate: On it. Oak walls, stone floor. Give me ten minutes.</div>
+      </div>
+    </div>
+  </div>
+  <div class="watch">
+    <h3>Watch how to make it cracked</h3>
+    <p class="sub">These videos show you how to do it for each host. It is the same thing everywhere — turn Cracked ON, or set online-mode to false, then restart your server.</p>
+    <div class="watch-links">
+      <a href="https://www.youtube.com/watch?v=4Tt1yD319IY" target="_blank" rel="noopener"><span class="play">▶</span>Aternos <small>guide 1</small></a>
+      <a href="https://www.youtube.com/watch?v=geF0YvaHD3M" target="_blank" rel="noopener"><span class="play">▶</span>Aternos <small>guide 2</small></a>
+      <a href="https://www.youtube.com/watch?v=YLpg9G-bj58" target="_blank" rel="noopener"><span class="play">▶</span>Shockbyte <small>server.properties</small></a>
+      <a href="https://www.youtube.com/watch?v=CL92TZHM1ok" target="_blank" rel="noopener"><span class="play">▶</span>Apex Hosting <small>control panel</small></a>
+      <a href="https://www.youtube.com/watch?v=EU8K-Bzm6RY" target="_blank" rel="noopener"><span class="play">▶</span>BisectHosting <small>server settings</small></a>
+      <a href="https://www.youtube.com/embed/bBMrO4Hnt8o" target="_blank" rel="noopener"><span class="play">▶</span>PebbleHost <small>setup tutorial</small></a>
+    </div>
+  </div>
+</div></section>
+
+<section id="privacy" class="privacy-sec"><div class="wrap">
+  <div class="label">Privacy Policy</div>
+  <h2>Privacy Policy</h2>
+  <p class="sub">Last updated: November 28, 2026. This policy explains what Blockmate collects, why, and how you can ask for it to be deleted.</p>
+  <h3>What we collect</h3>
+  <ul>
+    <li>Your Minecraft server IP and server port</li>
+    <li>Your Minecraft username (IGN)</li>
+    <li>Your AI brain choice (Gemini, ChatGPT, Claude or Meta AI) and your plan choice (Buddy, Honorable Friend or Best Friend)</li>
+    <li>Payment information is handled by Stripe — see below</li>
+  </ul>
+  <h3>How we use it</h3>
+  <p>Blockmate only uses your server IP, port, Minecraft username, brain choice and plan choice to join your server and run your companion for the plan you bought. That is the only reason we need it.</p>
+  <h3>We do not sell or share your info</h3>
+  <p>We do not sell your information, and we do not share it with anyone except where it is needed to run the service — for example, payment processing through Stripe.</p>
+  <h3>Payments go to Stripe, not Blockmate</h3>
+  <p>All payments are handled by Stripe. Your card and payment details go directly to Stripe and are processed under Stripe&rsquo;s own privacy policy. Blockmate does not receive or store your full card details.</p>
+  <h3>How to ask for deletion</h3>
+  <p>To ask for your information to be deleted, contact us via this site — use the contact details or links provided here — and ask for your server IP, port, Minecraft username, brain and plan details to be deleted. We will delete the details we hold for running your companion, except anything we are required to keep for payment records through Stripe.</p>
+</div></section>
+</main>
+
+<!-- Order email: the checkout Continue flow opens a pre-filled email to linkerdontreply@gmail.com (the order email). The hidden Netlify form below is kept for later and is not submitted. -->
+<form name="blockmate-order" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
+  <input type="hidden" name="form-name" value="blockmate-order">
+  <p hidden><label>Do not fill this out: <input type="text" name="bot-field"></label></p>
+  <input type="text" name="plan">
+  <input type="text" name="brain">
+  <input type="text" name="server_ip">
+  <input type="text" name="port">
+  <input type="text" name="minecraft_username">
+  <input type="email" name="email">
+</form>
+
+<div class="modal" id="checkout-modal" hidden>
+  <div class="modal-backdrop" data-close-checkout></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <button type="button" class="modal-close" data-close-checkout aria-label="Close checkout">&times;</button>
+    <h3 id="checkout-title">Almost there — your server details</h3>
+    <p class="modal-sub">Add your details, pick your brain and plan, accept the Privacy Policy, then continue to secure payment on Stripe.</p>
+    <div class="m-fields">
+      <div><label for="modal-ip">Minecraft server IP *</label><input id="modal-ip" type="text" maxlength="100" placeholder="play.yourserver.net" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div><label for="modal-port">Server port *</label><input id="modal-port" type="number" min="1" max="65535" value="25565"></div>
+      <div class="full"><label for="modal-ign">Your Minecraft username / IGN *</label><input id="modal-ign" type="text" maxlength="16" placeholder="Steve" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    </div>
+    <div class="m-group"><span>AI brain *</span><div class="pills" id="modal-brains">
+      <label><input type="radio" name="modal-brain" value="Gemini"><span>Gemini</span></label>
+      <label><input type="radio" name="modal-brain" value="ChatGPT"><span>ChatGPT</span></label>
+      <label><input type="radio" name="modal-brain" value="Claude"><span>Claude</span></label>
+      <label><input type="radio" name="modal-brain" value="Meta AI"><span>Meta AI</span></label>
+    </div></div>
+    <div class="m-group"><span>Plan *</span><div class="pills" id="modal-plans">
+      <label><input type="radio" name="modal-plan" value="buddy"><span>Buddy <b>$5 / 24h</b></span></label>
+      <label><input type="radio" name="modal-plan" value="honorable"><span>Honorable Friend <b>$25 / week</b></span></label>
+      <label><input type="radio" name="modal-plan" value="best"><span>Best Friend <b>$45 / month</b></span></label>
+    </div></div>
+    <div class="privacy-box" id="modal-privacy">
+      <p><b>Privacy Policy — summary.</b> Blockmate collects your server IP, port, Minecraft username, brain choice and plan choice. Payment is handled by Stripe.</p>
+      <p>Blockmate only uses that information to join your server and run your companion. It does not sell or share your info. Your payment details go to Stripe, not Blockmate — Blockmate does not receive or store your full card details.</p>
+      <p>To ask for deletion, contact us via this site and ask for your details to be deleted. Read the full <a href="#privacy" style="color:var(--green)" data-close-checkout>Privacy Policy</a> below.</p>
+    </div>
+    <div class="agree"><input type="checkbox" id="privacy-check"><span><label for="privacy-check" style="display:inline;font-size:.88rem;color:var(--ink);margin:0;cursor:pointer">I agree to the</label> <a href="#privacy" data-close-checkout>Privacy Policy</a></span></div>
+    <p class="order-status" id="order-status" aria-live="polite" hidden></p>
+    <div class="order-steps" id="order-fallback">
+      <p class="order-error" id="order-error" role="alert" hidden></p>
+      <p class="order-note">Clicking Continue opens your email app with your order ready &mdash; just hit Send &mdash; then opens Stripe to pay.</p>
+      <div class="order-actions">
+        <button type="button" class="btn ghost block" id="copy-order" disabled>Copy order details</button>
+      </div>
+      <p class="order-alt">Send your details in our <a href="https://discord.gg/BRxkJWea7" target="_blank" rel="noopener">Discord</a> and we&rsquo;ll help you finish your order.</p>
+      <p class="copy-status" id="copy-status" aria-live="polite" hidden>Copied — now paste it in Discord.</p>
+    </div>
+    <a class="btn block pay-link is-disabled" id="pay-buddy" href="https://buy.stripe.com/fZueVe2s30v79D0ftmfAc00" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Continue to payment on Stripe — Buddy $5 / 24 hours</a>
+    <a class="btn block pay-link is-disabled" id="pay-honorable" href="https://buy.stripe.com/14A9AU4Ab4LndTg6WQfAc01" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" hidden>Continue to payment on Stripe — Honorable Friend $25 / week</a>
+    <a class="btn block pay-link is-disabled" id="pay-best" href="https://buy.stripe.com/cNicN60jV0v7bL8chafAc02" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" hidden>Continue to payment on Stripe — Best Friend $45 / month</a>
+    <p class="modal-note">Payment is handled securely by Stripe in a new tab.</p>
+  </div>
+</div>
+
+<div class="consent" id="consent-popup" hidden>
+  <div class="consent-backdrop"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="cute-cookie" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="42" fill="#d99a4e" stroke="#9c6527" stroke-width="3"/>
+      <circle cx="32" cy="30" r="5" fill="#5b3312"/><circle cx="66" cy="26" r="4" fill="#5b3312"/><circle cx="74" cy="52" r="5" fill="#5b3312"/><circle cx="28" cy="66" r="4" fill="#5b3312"/><circle cx="52" cy="78" r="4.5" fill="#5b3312"/><circle cx="20" cy="46" r="3.5" fill="#5b3312"/>
+      <ellipse cx="29" cy="57" rx="6" ry="3.5" fill="#e88ca0" opacity=".55"/><ellipse cx="71" cy="57" rx="6" ry="3.5" fill="#e88ca0" opacity=".55"/>
+      <circle cx="39" cy="46" r="4.2" fill="#3a2110"/><circle cx="61" cy="46" r="4.2" fill="#3a2110"/>
+      <circle cx="40.5" cy="44.5" r="1.4" fill="#fff"/><circle cx="62.5" cy="44.5" r="1.4" fill="#fff"/>
+      <path d="M39 61 Q50 71 61 61" fill="none" stroke="#3a2110" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+  </defs></svg>
+  <div class="cookie-field" aria-hidden="true">
+    <span class="ck" style="left:4%;top:7%;width:74px;height:74px;--dur:6s"><svg><use href="#cute-cookie"/></svg></span>
+    <span class="ck" style="right:5%;top:11%;width:54px;height:54px;--dur:7s;--delay:.8s"><svg><use href="#cute-cookie"/></svg></span>
+    <span class="ck" style="left:7%;bottom:9%;width:58px;height:58px;--dur:6.5s;--delay:.4s"><svg><use href="#cute-cookie"/></svg></span>
+    <span class="ck" style="right:8%;bottom:12%;width:86px;height:86px;--dur:7.5s;--delay:1.2s"><svg><use href="#cute-cookie"/></svg></span>
+    <span class="ck hide-sm" style="left:40%;top:3%;width:42px;height:42px;--dur:5.5s;--delay:.6s"><svg><use href="#cute-cookie"/></svg></span>
+    <span class="ck hide-sm" style="right:30%;bottom:4%;width:46px;height:46px;--dur:6.8s;--delay:1.6s"><svg><use href="#cute-cookie"/></svg></span>
+    <span class="ck hide-sm" style="left:19%;top:44%;width:36px;height:36px;--dur:5.8s;--delay:2s"><svg><use href="#cute-cookie"/></svg></span>
+    <span class="ck hide-sm" style="right:17%;top:50%;width:38px;height:38px;--dur:6.2s;--delay:.2s"><svg><use href="#cute-cookie"/></svg></span>
+    <span class="crumb" style="left:13%;top:20%;width:9px;height:9px;--delay:.5s"></span>
+    <span class="crumb dark" style="left:16%;top:26%;width:6px;height:6px;--delay:1.1s"></span>
+    <span class="crumb light" style="right:14%;top:26%;width:8px;height:8px;--delay:.9s"></span>
+    <span class="crumb" style="right:19%;top:33%;width:5px;height:5px;--delay:1.8s"></span>
+    <span class="crumb dark" style="left:24%;bottom:18%;width:8px;height:8px;--delay:.3s"></span>
+    <span class="crumb light" style="left:29%;bottom:13%;width:5px;height:5px;--delay:1.4s"></span>
+    <span class="crumb" style="right:24%;bottom:24%;width:7px;height:7px;--delay:2.2s"></span>
+    <span class="crumb dark" style="right:13%;bottom:30%;width:5px;height:5px;--delay:.7s"></span>
+    <span class="crumb light" style="left:48%;top:12%;width:6px;height:6px;--delay:1s"></span>
+    <span class="crumb" style="left:56%;bottom:9%;width:8px;height:8px;--delay:1.9s"></span>
+  </div>
+  <div class="consent-card" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+    <button type="button" class="consent-close" id="consent-close" aria-label="Close cookies and agreements popup">&times;</button>
+    <span class="in-crumbs" aria-hidden="true"><i style="right:64px;top:22px;width:7px;height:7px"></i><i style="right:84px;top:38px;width:5px;height:5px"></i><i style="right:52px;top:52px;width:5px;height:5px"></i><i style="left:18px;bottom:74px;width:6px;height:6px"></i><i style="right:22px;bottom:96px;width:7px;height:7px"></i><i style="right:40px;bottom:82px;width:4px;height:4px"></i></span>
+    <div class="consent-hero">
+      <span class="hero-cookie" aria-hidden="true"><svg><use href="#cute-cookie"/></svg></span>
+      <span class="hero-crumbs" aria-hidden="true"><i style="width:8px;height:8px"></i><i style="width:5px;height:5px"></i><i style="width:6px;height:6px"></i></span>
+      <div>
+        <h3 id="consent-title">Cookies? Only the good kind.</h3>
+        <p class="consent-sub" style="margin:0">Don&rsquo;t worry — these aren&rsquo;t the creepy kind. Here&rsquo;s the quick, friendly version before you look around.</p>
+      </div>
+    </div>
+    <div class="consent-sec">
+      <h4>The good kind of cookies</h4>
+      <p>Promise, these cookies are <b>friendly</b>. We only use <b>the basics — essential cookies and local storage</b> that the site needs to work and to remember your choice, like not showing you this popup over and over. <b>No creepy tracking, no following you around the internet, no ads, and we never sell your data.</b> Just the simple stuff, nothing sneaky.</p>
+    </div>
+    <div class="consent-sec">
+      <h4>The quick agreements</h4>
+      <ul>
+        <li><span><b>Java Edition only</b> — not Bedrock.</span></li>
+        <li><span><b>Java 26.1 only</b> — the only version he runs on.</span></li>
+        <li><span><b>Cracked / offline servers</b> — Cracked ON, or online-mode set to false.</span></li>
+        <li><span><b>Privacy</b> — your server IP, port, Minecraft username, brain and plan choice are used <b>only to join your server</b>. Payment is handled by Stripe.</span></li>
+      </ul>
+    </div>
+    <div class="consent-sec" style="margin-bottom:0"><p>Read the full details in our <a href="#privacy" id="consent-privacy-link">Privacy Policy</a>.</p></div>
+    <div class="consent-actions">
+      <button type="button" class="btn" id="consent-accept">Accept cookies</button>
+      <button type="button" class="btn ghost" id="consent-decline">Decline</button>
+    </div>
+    <p class="consent-note">Tap &ldquo;Accept cookies&rdquo; and we&rsquo;ll save that on this device so this won&rsquo;t pop up again. Close it or decline and it&rsquo;ll pop back in 10 seconds — we do need a yes to continue. You can re-open it anytime from the footer.</p>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <div class="top2">
+    <div><a class="logo" href="#top"><i>▣</i>Blockmate</a><p class="muted" style="font-size:.84rem;margin-top:12px;max-width:300px">A companion that joins your world, picks a brain and builds with you. Made for players everywhere.</p><a class="foot-discord js-discord" href="https://discord.gg/SrefyJQHc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>CallMeAspect_ on Discord</a></div>
+    <nav><a href="#brains">Brains</a><a href="#personality">Personality</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#setup">Setup</a><a href="#privacy">Privacy Policy</a><button type="button" class="foot-consent" id="consent-reopen">Cookies &amp; agreements</button><a href="https://billing.stripe.com/p/login/fZueVe2s30v79D0ftmfAc00" target="_blank" rel="noopener">Manage billing</a></nav>
+  </div>
+  <p class="legal">Independent project. Not affiliated with, endorsed by or sponsored by Mojang, Microsoft, OpenAI, Anthropic, Google or Meta. Minecraft is a trademark of Mojang Synergies AB. All product names are used only to describe which model powers your companion.</p>
+  <p class="legal" style="margin-top:8px">© 2026 Blockmate. All rights reserved.</p>
+</div></footer>
+<a class="discord-float" id="discord-float" href="https://discord.gg/SrefyJQHc" target="_blank" rel="noopener" title="Join our Discord" aria-label="Join our Discord — CallMeAspect_ on Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg></a>
+<button type="button" class="mus" id="music-toggle" aria-pressed="true" aria-label="Toggle background music"><span class="mus-dot" aria-hidden="true"></span><span id="music-toggle-label">♪ Music on</span></button>
+<button type="button" class="chat-btn" id="chat-open" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Ask Blockmate</button>
+<div class="chat-win" id="chat-win" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+  <div class="chat-head">
+    <div><h3 id="chat-title">Ask Blockmate</h3><p>Need help? I answer questions about the bot, plans and setup.</p></div>
+    <button type="button" class="chat-close" id="chat-close" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>
+  <div class="chat-chips" id="chat-chips">
+    <button type="button" data-q="How much does it cost?">How much is it?</button>
+    <button type="button" data-q="How do I buy it?">How do I buy?</button>
+    <button type="button" data-q="How does setup work?">How does setup work?</button>
+    <button type="button" data-q="Does it work on Bedrock?">Java or Bedrock?</button>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" type="text" maxlength="300" placeholder="Ask about plans, setup, brains…" autocomplete="off" aria-label="Type your question">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+/* THE FOUR BRAINS (c = dot color, s = Building/Planning/Redstone/Banter/PvP scores out of 5). */
+var BRAINS=[
+ {n:'Gemini',c:'#38bdf8',t:'The fast talker',x:'Replies fast, asks a lot of questions. Half the time he answers before you even finish typing.',y:'what should we do first?',b:'ooh ooh — village past the ridge, cave under it, pick one. actually both. race you',s:[3,4,3,5,3]},
+ {n:'ChatGPT',c:'#4ade80',t:'The confident one',x:'Good at pretty much everything. Acts super confident even when he probably shouldn\u2019t be.',y:'what should we do first?',b:'oak base by the river. trust me, i have done this a thousand times. (i have not)',s:[4,5,3,4,3]},
+ {n:'Claude',c:'#fb923c',t:'The overthinker, in a good way',x:'Thinks it through first. He will plan the whole build in his head before he places one block.',y:'what should we do first?',b:'give me a second. okay — walls here, door facing the water, farm out back. now we dig',s:[5,5,3,3,3]},
+ {n:'Meta AI',c:'#0082fb',t:'The social one',x:'Knows a bit of everything and loves a chat. He will ask about your day mid-cave like it is the most normal thing in the world.',y:'what should we do first?',b:'first we check out that village, say hi to everyone, then we loot it. politely. mostly',s:[3,4,3,5,3]}
+];
+(function(){
+  var tabs=document.getElementById('tabs'),skills=['Building','Planning','Redstone','Banter','PvP'];
+  function show(i){
+    var b=BRAINS[i];
+    document.getElementById('b-name').textContent=b.n;
+    document.getElementById('b-dot').style.background=b.c;
+    document.getElementById('b-tag').textContent=b.t;
+    document.getElementById('b-text').textContent=b.x;
+    document.getElementById('b-you').textContent='you: '+b.y;
+    document.getElementById('b-bot').textContent=b.b;
+    document.getElementById('b-bars').innerHTML=skills.map(function(k,j){
+      var bar='';for(var n=0;n<5;n++)bar+='<i'+(n<b.s[j]?' class="on"':'')+'></i>';
+      return '<div><small>'+k+'</small><div class="bar">'+bar+'</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(tabs.children,function(el,j){el.setAttribute('aria-selected',j===i)});
+  }
+  BRAINS.forEach(function(b,i){
+    var el=document.createElement('button');
+    el.type='button';el.setAttribute('role','tab');
+    el.innerHTML='<i style="background:'+b.c+'"></i>'+b.n;
+    el.addEventListener('click',function(){show(i)});
+    tabs.appendChild(el);
+  });
+  show(0);
+  document.getElementById('copy').addEventListener('click',function(){
+    var btn=this;
+    try{navigator.clipboard.writeText('Blockmate joined the game');btn.textContent='Copied'}catch(e){btn.textContent='Press Ctrl+C'}
+    setTimeout(function(){btn.textContent='Copy'},1500);
+  });
+})();
+</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch=matchMedia('(hover:none)').matches||innerWidth<860;
+  Array.prototype.forEach.call(document.querySelectorAll('.hero .wrap > *:not(.wordmark)'),function(el,i){el.style.setProperty('--n',i)});
+  if(reduce||(navigator.connection&&navigator.connection.saveData))return;
+  function load(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.async=false;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+  var CDN='https://cdnjs.cloudflare.com/ajax/libs/',lenis=null;
+  function begin(){
+    /* Download GSAP, ScrollTrigger, Lenis and Three.js in parallel
+       (async=false keeps execution order safe) instead of a slow
+       one-after-another chain, so motion + the 3D background start sooner. */
+    var coreP=load(CDN+'gsap/3.12.5/gsap.min.js').then(function(){return Promise.all([load(CDN+'gsap/3.12.5/ScrollTrigger.min.js'),load('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js').catch(function(){})])});
+    var threeP=load(CDN+'three.js/r128/three.min.js').catch(function(){return null});
+    coreP.then(function(){motion()}).catch(function(){});
+    Promise.all([coreP,threeP]).then(function(){if(window.THREE)scene()}).catch(function(){});
+  }
+  if('requestIdleCallback' in window)requestIdleCallback(begin,{timeout:500});else setTimeout(begin,120);
+
+  function motion(){
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ignoreMobileResize:true});
+    /* Coalesce high-frequency pointer events to one call per animation frame */
+    function rafThrottle(fn){var queued=false,lastEv=null;return function(e){lastEv=e;if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;if(lastEv)fn(lastEv)})}}
+    if(window.Lenis){
+      lenis=new Lenis({duration:1.05});
+      lenis.on('scroll',ScrollTrigger.update);
+      gsap.ticker.add(function(t){lenis.raf(t*1000)});
+      gsap.ticker.lagSmoothing(0);
+      document.addEventListener('click',function(e){
+        var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+        var h=a.getAttribute('href');if(h.length<2)return;
+        var t=document.querySelector(h);if(!t)return;e.preventDefault();lenis.scrollTo(t,{offset:-64});
+      });
+    }
+    var wash=document.createElement('div');wash.className='wash';document.body.insertBefore(wash,document.body.firstChild);
+    var prog=document.createElement('div');prog.className='prog';document.body.appendChild(prog);
+    gsap.to(prog,{scaleX:1,ease:'none',scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:.3}});
+    gsap.to('.hero .wrap',{yPercent:-10,opacity:.2,scale:.96,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+    document.querySelectorAll('section h2').forEach(function(h){
+      h.setAttribute('aria-label',h.textContent);
+      h.innerHTML=h.textContent.split(' ').map(function(w){return '<span class="w"><span>'+w+'</span></span>'}).join(' ');
+      gsap.from(h.querySelectorAll('.w>span'),{yPercent:115,duration:.9,stagger:.07,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 88%',once:true}});
+    });
+    var sel='section .wrap > .label,section .wrap > .sub,section .wrap > .tabs,section .wrap > .panel,section .wrap > .note,section .wrap > .plans,section .wrap > .fine,.feat > div:first-child,.setup > .term,.mood,.fgrid > div,.step,footer .wrap > *';
+    gsap.set(sel,{opacity:0,y:40});
+    ScrollTrigger.batch(sel,{start:'top 92%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.09,ease:'power3.out',overwrite:true,clearProps:'transform'})}});
+    if(!touch){
+      document.querySelectorAll('.btn').forEach(function(b){
+        b.style.transition='box-shadow .25s ease,border-color .25s ease';
+        b.addEventListener('pointermove',rafThrottle(function(e){var r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,scale:1.05,duration:.3,ease:'power2.out',overwrite:'auto'})}));
+        b.addEventListener('pointerleave',function(){gsap.to(b,{x:0,y:0,scale:1,duration:.8,ease:'elastic.out(1,.4)',overwrite:'auto'})});
+      });
+      document.querySelectorAll('.mood,.panel').forEach(function(c){
+        c.addEventListener('pointermove',rafThrottle(function(e){var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;gsap.to(c,{rotationY:px*10,rotationX:-py*10,transformPerspective:800,duration:.4,overwrite:'auto'})}));
+        c.addEventListener('pointerleave',function(){gsap.to(c,{rotationX:0,rotationY:0,duration:.7,overwrite:'auto'})});
+      });
+      document.querySelectorAll('.plan').forEach(function(c){
+        c.addEventListener('pointermove',rafThrottle(function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+      });
+    }
+  }
+
+  function scene(){
+    var cv=document.getElementById('bg'),R;
+    /* Cost tiers: full scene on capable desktops, lighter scene on
+       mid-range devices, lightest on mobile / low-power hardware.
+       The cubes stay large — only the count and render resolution drop. */
+    var cores=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||4;
+    var lowPower=touch||cores<=4||mem<=2;
+    var midPower=!lowPower&&(cores<=6||mem<=4);
+    try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:!lowPower,powerPreference:lowPower?'low-power':'high-performance'})}catch(e){return}
+    R.setPixelRatio(Math.min(devicePixelRatio||1,lowPower?1:(touch?1.25:1.5)));
+    var S=new THREE.Scene();S.fog=new THREE.Fog(0x07110d,6,22);
+    var C=new THREE.PerspectiveCamera(60,1,.1,60),G=new THREE.Group();S.add(G);
+    var geo=new THREE.BoxGeometry(1,1,1),edge=new THREE.EdgesGeometry(geo);
+    var lm=new THREE.LineBasicMaterial({color:0x2fd374,transparent:true,opacity:.55});
+    var fills=[0x123a25,0x1a5c38,0x4a3524,0x2b3a34].map(function(c){return new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.35})});
+    var N=lowPower?14:(midPower?30:46),cubes=[],i;
+    for(i=0;i<N;i++){
+      var m=new THREE.Mesh(geo,fills[i%4]),sc=.4+Math.random()*1.2;
+      m.add(new THREE.LineSegments(edge,lm));m.scale.set(sc,sc,sc);
+      m.position.set((Math.random()-.5)*22,(Math.random()-.5)*14,3-Math.random()*20);
+      m.userData={p:Math.random()*6.28,s:.5+Math.random()*.9,y:m.position.y,rx:(Math.random()-.5)*.008,ry:(Math.random()-.5)*.01};
+      G.add(m);cubes.push(m);
+    }
+    var PN=lowPower?48:(midPower?140:260),pos=new Float32Array(PN*3);
+    for(i=0;i<PN;i++){pos[i*3]=(Math.random()-.5)*26;pos[i*3+1]=(Math.random()-.5)*16;pos[i*3+2]=3-Math.random()*22}
+    var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    var pm=new THREE.PointsMaterial({color:0x2fd374,size:.07,transparent:true,opacity:.75}),pts=new THREE.Points(pg,pm);S.add(pts);
+    var cam={x:0,y:0,z:9},look={x:0,y:0,z:0};
+    var K=[[-4,2,6,2,0,-2],[4,-2,4,-2,0,-3],[-2,3,1,0,-1,-4],[0,0,-2,0,0,-8],[3,-1,-5,-2,1,-9]];
+    var tl=gsap.timeline({scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:1}});
+    K.forEach(function(k){tl.to(cam,{x:k[0],y:k[1],z:k[2],ease:'power1.inOut',duration:1},'>').to(look,{x:k[3],y:k[4],z:k[5],ease:'power1.inOut',duration:1},'<')});
+    tl.to(G.rotation,{y:1.4,ease:'none',duration:K.length},0);
+    var tint=new THREE.Color(0x2fd374),root=document.documentElement;
+    function setTint(hex){var c=new THREE.Color(hex);gsap.to(tint,{r:c.r,g:c.g,b:c.b,duration:1.2,overwrite:true,onUpdate:function(){lm.color.copy(tint);pm.color.copy(tint);root.style.setProperty('--wash','rgba('+Math.round(tint.r*255)+','+Math.round(tint.g*255)+','+Math.round(tint.b*255)+',.16)')}})}
+    [['.hero',0x2fd374],['#brains',0xf5b942],['#personality',0xfb923c],['#features',0x38a0f5],['#pricing',0x2fd374],['#setup',0xa78bfa]].forEach(function(p){
+      ScrollTrigger.create({trigger:p[0],start:'top 55%',end:'bottom 55%',onToggle:function(s){if(s.isActive)setTint(p[1])}});
+    });
+    var mx=0,my=0,tx=0,ty=0,pmX=0,pmY=0,pmQueued=false;
+    addEventListener('pointermove',function(e){pmX=e.clientX/innerWidth*2-1;pmY=e.clientY/innerHeight*2-1;if(pmQueued)return;pmQueued=true;requestAnimationFrame(function(){pmQueued=false;mx=pmX;my=pmY})},{passive:true});
+    function size(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+    size();
+    var resizeQueued=false;
+    addEventListener('resize',function(){if(resizeQueued)return;resizeQueued=true;requestAnimationFrame(function(){resizeQueued=false;size()})},{passive:true});
+    /* Pause rendering when the tab is hidden or the hero is off-screen;
+       the last rendered frame stays in place, so the look never changes. */
+    var bgRunning=true,tabVisible=!document.hidden,heroVisible=true;
+    function updateRunning(){bgRunning=tabVisible&&heroVisible}
+    document.addEventListener('visibilitychange',function(){tabVisible=!document.hidden;updateRunning()});
+    var heroEl=document.querySelector('.hero');
+    if(heroEl&&'IntersectionObserver' in window){new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;updateRunning()},{threshold:0}).observe(heroEl)}
+    gsap.ticker.add(function(t){
+      if(!bgRunning)return;
+      tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
+      C.position.set(cam.x+tx*.9,cam.y-ty*.6,cam.z);C.lookAt(look.x,look.y,look.z);
+      pts.rotation.y=t*.02;
+      for(var j=0;j<cubes.length;j++){var c=cubes[j],d=c.userData;c.rotation.x+=d.rx;c.rotation.y+=d.ry;c.position.y=d.y+Math.sin(t*d.s+d.p)*.5}
+      R.render(S,C);
+    });
+    cv.style.opacity=1;
+  }
+})();
+</script>
+<script>
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.hotbar i'),function(el,i){el.style.setProperty('--k',i)});
+  var tabs=document.getElementById('tabs'),pn=document.querySelector('.panel.brain');
+  if(tabs&&pn)tabs.addEventListener('click',function(e){if(!e.target.closest('button'))return;pn.classList.remove('flip');void pn.offsetWidth;pn.classList.add('flip')});
+  var TODAY=['Solo worlds are quiet. Nobody answers when you talk.','Grinding eats the hours: mining, farming and fetching.','Playing with an AI usually means mods, config files and setup guides.','Friends log off, and your world waits for you.'];
+  var AFTER=['A companion joins your world and talks back, with moods and opinions of its own.','Hand off the boring work. Blockmate mines, farms and carries while you build.','No mods and no config files. Setup takes about a minute.','It remembers your base and your conversations, and on Best Friend it keeps playing while you\u2019re away.'];
+  var rows=document.getElementById('rv-rows'),ba=document.getElementById('rv-a'),bb=document.getElementById('rv-b'),touched=false;
+  function rv(after){rows.className='rows'+(after?' after':'');rows.innerHTML=(after?AFTER:TODAY).map(function(t){return '<li>'+t+'</li>'}).join('');ba.setAttribute('aria-pressed',!after);bb.setAttribute('aria-pressed',after)}
+  ba.addEventListener('click',function(){touched=true;rv(false)});bb.addEventListener('click',function(){touched=true;rv(true)});rv(false);
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){if(!touched)rv(true)},2600)}},{threshold:.5});io.observe(rows)}
+})();
+</script>
+<script>setTimeout(function(){document.documentElement.classList.add('hero-in')},3400);</script>
+<script>
+(function(){
+  var modal=document.getElementById('checkout-modal');
+  if(!modal)return;
+  var ip=document.getElementById('modal-ip'),port=document.getElementById('modal-port'),ign=document.getElementById('modal-ign'),check=document.getElementById('privacy-check');
+  var links={buddy:document.getElementById('pay-buddy'),honorable:document.getElementById('pay-honorable'),best:document.getElementById('pay-best')};
+  var copyBtn=document.getElementById('copy-order'),copyStatus=document.getElementById('copy-status');
+  var fallbackBox=document.getElementById('order-fallback'),orderError=document.getElementById('order-error'),orderStatus=document.getElementById('order-status');
+  var PLAN_NAMES={buddy:'Buddy',honorable:'Honorable Friend',best:'Best Friend'};
+  var lastFocus=null;
+  function selectedPlan(){var r=modal.querySelector('input[name="modal-plan"]:checked');return r?r.value:'buddy'}
+  function selectedBrain(){return !!modal.querySelector('input[name="modal-brain"]:checked')}
+  function selectedBrainName(){var r=modal.querySelector('input[name="modal-brain"]:checked');return r?r.value:''}
+  function planName(){return PLAN_NAMES[selectedPlan()]||selectedPlan()}
+  function orderSummary(){
+    return 'Plan: '+planName()+'\nBrain: '+selectedBrainName()+'\nMinecraft server IP: '+ip.value.trim()+'\nServer port: '+port.value.trim()+'\nMinecraft username: '+ign.value.trim()+'\nI just paid / am about to pay on Stripe';
+  }
+  function orderFields(){
+    return {plan:planName(),brain:selectedBrainName(),ip:ip.value.trim(),port:port.value.trim(),username:ign.value.trim()};
+  }
+  function buildMailtoUrl(){
+    var subject='Blockmate Order \u2014 '+planName()+' \u2014 '+ign.value.trim();
+    var body=orderSummary();
+    return 'mailto:linkerdontreply@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  }
+  function hideOrderFeedback(){
+    if(orderError){orderError.hidden=true;orderError.textContent=''}
+    if(orderStatus){orderStatus.hidden=true;orderStatus.textContent=''}
+    if(copyStatus)copyStatus.hidden=true;
+  }
+  function validate(){
+    var plan=selectedPlan();
+    var ok=ip.value.trim().length>0 && ign.value.trim().length>0 && port.value.trim().length>0 && Number(port.value)>=1 && Number(port.value)<=65535 && selectedBrain() && check.checked;
+    Object.keys(links).forEach(function(k){
+      var a=links[k]; if(!a)return;
+      a.hidden = (k!==plan);
+      if(ok){a.classList.remove('is-disabled');a.setAttribute('aria-disabled','false');a.removeAttribute('tabindex')}
+      else{a.classList.add('is-disabled');a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1')}
+    });
+    if(copyBtn){copyBtn.disabled=!ok}
+    return ok;
+  }
+  function setPlan(plan){
+    var r=modal.querySelector('input[name="modal-plan"][value="'+plan+'"]');
+    if(r)r.checked=true;
+    validate();
+  }
+  function open(plan){
+    lastFocus=document.activeElement;
+    hideOrderFeedback();
+    setPlan(plan||'buddy');
+    modal.hidden=false;
+    document.body.style.overflow='hidden';
+    validate();
+    setTimeout(function(){ip.focus()},60);
+  }
+  function close(){
+    modal.hidden=true;
+    document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.js-checkout'),function(b){
+    b.addEventListener('click',function(){open(b.getAttribute('data-plan'))});
+  });
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-close-checkout]'),function(el){
+    el.addEventListener('click',function(){close()});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close()});
+  [ip,port,ign].forEach(function(el){el.addEventListener('input',validate);el.addEventListener('change',validate)});
+  check.addEventListener('change',validate);
+  Array.prototype.forEach.call(modal.querySelectorAll('input[name="modal-brain"],input[name="modal-plan"]'),function(el){el.addEventListener('change',validate)});
+  function setOrderStatus(text){
+    if(!orderStatus)return;
+    orderStatus.textContent=text;
+    orderStatus.hidden=!text;
+  }
+  function openMailtoFallback(){
+    var mailto=buildMailtoUrl();
+    var mailLink=document.createElement('a');
+    mailLink.href=mailto;
+    mailLink.style.display='none';
+    document.body.appendChild(mailLink);
+    mailLink.click();
+    document.body.removeChild(mailLink);
+  }
+  // (Netlify auto-submit removed Dec 11 — the order email is the flow now.)
+  // Continue to payment: open the pre-filled order email to
+  // linkerdontreply@gmail.com first (the customer hits Send in their
+  // email app), then open Stripe in a new tab. The email is how the
+  // order reaches us — the Netlify form is not used.
+  Object.keys(links).forEach(function(k){
+    links[k].addEventListener('click',function(e){
+      var a=links[k];
+      e.preventDefault();
+      if(a.classList.contains('is-disabled')){return}
+      if(a.classList.contains('is-busy')){return}
+      if(!validate()){return}
+      var stripeUrl=a.href;
+      a.classList.add('is-busy');
+      a.setAttribute('aria-disabled','true');
+      if(orderError){orderError.hidden=true;orderError.textContent=''}
+      openMailtoFallback();
+      setOrderStatus('Order ready in your email app \u2014 hit Send, then finish payment on Stripe.');
+      a.classList.remove('is-busy');
+      a.setAttribute('aria-disabled','false');
+      window.open(stripeUrl,'_blank','noopener');
+    });
+  });
+  // Copy order details to clipboard (same summary as the email body)
+  if(copyBtn){copyBtn.addEventListener('click',function(){
+    if(copyBtn.disabled)return;
+    var text=orderSummary();
+    function done(){
+      if(copyStatus)copyStatus.hidden=false;
+      var old=copyBtn.textContent;copyBtn.textContent='Copied!';
+      setTimeout(function(){copyBtn.textContent=old;if(copyStatus)copyStatus.hidden=true},2200);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){fallback()});
+    }else{fallback()}
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();
+      }catch(err){if(copyStatus){copyStatus.textContent='Copy failed — select your details and copy them manually.';copyStatus.hidden=false}}
+    }
+  })}
+  /* Exposed for verification */
+  window.__bmCheckout={orderSummary:orderSummary,orderFields:orderFields,validate:validate,buildMailtoUrl:buildMailtoUrl,hideOrderFeedback:hideOrderFeedback,setOrderStatus:setOrderStatus};
+  validate();
+})();
+</script>
+<script>
+/* Click sounds — synthesized with Web Audio, no audio files, no autoplay.
+   Sounds only ever start inside a real click handler below.
+   Purchase buttons (.js-checkout and .pay-link) = firework sound.
+   Every other button / link = grass block breaking sound. */
+(function(){
+  var soundOn=true;
+  var actx=null,master=null,noiseBuf=null,lastPlay=0;
+  function ensureContext(){
+    if(actx){if(actx.state==='suspended'){try{actx.resume()}catch(e){}}return actx}
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return null;
+    try{actx=new AC()}catch(e){return null}
+    master=actx.createGain();master.gain.value=0.9;master.connect(actx.destination);
+    var len=Math.floor(actx.sampleRate*1);
+    noiseBuf=actx.createBuffer(1,len,actx.sampleRate);
+    var data=noiseBuf.getChannelData(0);
+    for(var i=0;i<len;i++)data[i]=Math.random()*2-1;
+    return actx;
+  }
+  function noiseBurst(start,dur,filterType,freq,q,peak){
+    var src=actx.createBufferSource();src.buffer=noiseBuf;src.playbackRate.value=0.85+Math.random()*0.4;
+    try{src.loop=true}catch(e){}
+    var f=actx.createBiquadFilter();f.type=filterType;f.frequency.value=freq;f.Q.value=q;
+    var g=actx.createGain();
+    g.gain.setValueAtTime(0.0001,start);
+    g.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),start+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+    src.connect(f);f.connect(g);g.connect(master);
+    src.start(start,Math.random()*0.5);src.stop(start+dur+0.03);
+  }
+  /* Grass block breaking: short dry crunch / crackle, ~0.3s, quiet. */
+  function playGrassBreakSound(){
+    if(!ensureContext())return;
+    var t=actx.currentTime+0.001;
+    /* main dry crunch body */
+    var src=actx.createBufferSource();src.buffer=noiseBuf;src.loop=true;src.playbackRate.value=0.9;
+    var f=actx.createBiquadFilter();f.type='bandpass';f.frequency.value=720;f.Q.value=0.8;
+    var g=actx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.13,t+0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.28);
+    src.connect(f);f.connect(g);g.connect(master);
+    src.start(t,Math.random()*0.4);src.stop(t+0.32);
+    /* scattered crackle grains over ~0.3s */
+    var times=[0.01,0.06,0.11,0.16,0.21,0.26];
+    for(var i=0;i<times.length;i++){
+      noiseBurst(t+times[i]+Math.random()*0.02,0.045+Math.random()*0.03,'bandpass',450+Math.random()*750,1.4,0.09-(i*0.011));
+    }
+  }
+  /* Firework: rising whoosh, then a soft pop + crackle, ~0.8s, quiet. */
+  function playFireworkSound(){
+    if(!ensureContext())return;
+    var t=actx.currentTime+0.001;
+    /* rising whoosh (0 -> ~0.42s) */
+    var src=actx.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+    var f=actx.createBiquadFilter();f.type='bandpass';f.Q.value=1.1;
+    f.frequency.setValueAtTime(340,t);
+    f.frequency.exponentialRampToValueAtTime(2500,t+0.42);
+    var g=actx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.10,t+0.30);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.44);
+    src.connect(f);f.connect(g);g.connect(master);
+    src.start(t,Math.random()*0.4);src.stop(t+0.48);
+    /* rising whistle under the whoosh */
+    var osc=actx.createOscillator();osc.type='triangle';
+    osc.frequency.setValueAtTime(280,t);
+    osc.frequency.exponentialRampToValueAtTime(880,t+0.40);
+    var og=actx.createGain();
+    og.gain.setValueAtTime(0.0001,t);
+    og.gain.exponentialRampToValueAtTime(0.035,t+0.28);
+    og.gain.exponentialRampToValueAtTime(0.0001,t+0.42);
+    osc.connect(og);og.connect(master);osc.start(t);osc.stop(t+0.45);
+    /* soft pop at ~0.42s */
+    var pt=t+0.42;
+    var pop=actx.createOscillator();pop.type='sine';
+    pop.frequency.setValueAtTime(820,pt);
+    pop.frequency.exponentialRampToValueAtTime(120,pt+0.09);
+    var pg=actx.createGain();
+    pg.gain.setValueAtTime(0.0001,pt);
+    pg.gain.exponentialRampToValueAtTime(0.16,pt+0.01);
+    pg.gain.exponentialRampToValueAtTime(0.0001,pt+0.13);
+    pop.connect(pg);pg.connect(master);pop.start(pt);pop.stop(pt+0.16);
+    noiseBurst(pt,0.09,'highpass',1400,0.7,0.13);
+    /* gentle crackle tail to ~0.8s */
+    for(var i=0;i<10;i++){
+      noiseBurst(pt+0.06+Math.random()*0.30,0.025+Math.random()*0.02,'highpass',1800+Math.random()*1600,0.8,0.018+Math.random()*0.035);
+    }
+  }
+  /* Fire-and-forget on click: never preventDefault, never delays the action. */
+  document.addEventListener('click',function(e){
+    if(!soundOn)return;
+    var clickable=e.target&&e.target.closest?e.target.closest('a,button,label,[role="button"]'):null;
+    if(!clickable)return;
+    var now=(window.performance&&performance.now)?performance.now():Date.now();
+    if(now-lastPlay<80)return; /* avoids double sound from label -> input synthetic clicks */
+    lastPlay=now;
+    try{
+      var purchase=e.target.closest('.js-checkout,.pay-link');
+      if(purchase)playFireworkSound();else playGrassBreakSound();
+    }catch(err){}
+  },false);
+  /* Exposed for verification */
+  window.__bmSounds={playFireworkSound:playFireworkSound,playGrassBreakSound:playGrassBreakSound,isOn:function(){return soundOn}};
+})();
+</script>
+<script>
+/* Background music — calm lo-fi loop, synthesized with Web Audio.
+   Original generated chords, no audio files, no copyrighted music.
+   Very quiet, separate from the click-sounds system above.
+   Defaults to ON: tries to start on load; browsers usually block
+   audio until the first interaction, so it also starts on the
+   visitor's first click / tap / key press anywhere if not running. */
+(function(){
+  var musicOn=true;
+  var ctx=null,master=null,timer=null,started=false;
+  var nextTime=0,chordIdx=0;
+  var CHORD_DUR=4.2;
+  /* Warm lo-fi progression: Fmaj7 -> Em7 -> Dm7 -> Cmaj7 (loop) */
+  var CHORDS=[
+    {notes:[174.61,220.00,261.63,329.63],bass:87.31,mel:[659.25,523.25]},
+    {notes:[164.81,196.00,246.94,293.66],bass:82.41,mel:[587.33,493.88]},
+    {notes:[146.83,174.61,220.00,261.63],bass:73.42,mel:[523.25,440.00]},
+    {notes:[130.81,164.81,196.00,246.94],bass:65.41,mel:[493.88,392.00]}
+  ];
+  var toggle=document.getElementById('music-toggle');
+  var toggleLabel=document.getElementById('music-toggle-label');
+  function setLabel(){
+    if(toggle)toggle.setAttribute('aria-pressed',musicOn?'true':'false');
+    if(toggleLabel)toggleLabel.textContent=musicOn?'\u266A Music on':'\u266A Music off';
+  }
+  function ensureCtx(){
+    if(ctx){return ctx}
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return null;
+    try{ctx=new AC()}catch(e){return null}
+    master=ctx.createGain();
+    master.gain.value=0.0;
+    /* Gentle lowpass so everything stays soft and warm */
+    var warm=ctx.createBiquadFilter();warm.type='lowpass';warm.frequency.value=1800;warm.Q.value=0.3;
+    master.connect(warm);warm.connect(ctx.destination);
+    /* Fade master in very quietly — music should sit under the page */
+    try{master.gain.setValueAtTime(0.0,ctx.currentTime);master.gain.linearRampToValueAtTime(0.13,ctx.currentTime+2.5)}catch(e){master.gain.value=0.13}
+    startVinyl();
+    return ctx;
+  }
+  function startVinyl(){
+    /* Faint vinyl crackle / room tone for the lo-fi feel */
+    try{
+      var len=Math.floor(ctx.sampleRate*2);
+      var buf=ctx.createBuffer(1,len,ctx.sampleRate);
+      var d=buf.getChannelData(0);
+      for(var i=0;i<len;i++){d[i]=(Math.random()*2-1)*0.25;if(Math.random()<0.0006)d[i]=(Math.random()*2-1)*0.9}
+      var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+      var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=3200;
+      var g=ctx.createGain();g.gain.value=0.09;
+      src.connect(f);f.connect(g);g.connect(master);
+      src.start();
+    }catch(e){}
+  }
+  function pianoNote(freq,time,dur,vol){
+    var osc=ctx.createOscillator();osc.type='triangle';osc.frequency.value=freq;
+    var harm=ctx.createOscillator();harm.type='sine';harm.frequency.value=freq*2;
+    var hg=ctx.createGain();hg.gain.value=0.16;
+    var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=1350;f.Q.value=0.4;
+    var g=ctx.createGain();
+    g.gain.setValueAtTime(0.0001,time);
+    g.gain.exponentialRampToValueAtTime(Math.max(vol,0.0002),time+0.04);
+    g.gain.exponentialRampToValueAtTime(Math.max(vol*0.42,0.0002),time+1.1);
+    g.gain.exponentialRampToValueAtTime(0.0001,time+dur);
+    osc.connect(f);harm.connect(hg);hg.connect(f);f.connect(g);g.connect(master);
+    osc.start(time);harm.start(time);osc.stop(time+dur+0.1);harm.stop(time+dur+0.1);
+  }
+  function bassNote(freq,time,dur){
+    var osc=ctx.createOscillator();osc.type='sine';osc.frequency.value=freq;
+    var g=ctx.createGain();
+    g.gain.setValueAtTime(0.0001,time);
+    g.gain.exponentialRampToValueAtTime(0.20,time+0.12);
+    g.gain.exponentialRampToValueAtTime(0.12,time+dur*0.6);
+    g.gain.exponentialRampToValueAtTime(0.0001,time+dur);
+    osc.connect(g);g.connect(master);
+    osc.start(time);osc.stop(time+dur+0.1);
+  }
+  function playChord(time,chord){
+    /* Rolled piano-ish chord: notes staggered slightly, like fingers landing */
+    for(var i=0;i<chord.notes.length;i++){
+      pianoNote(chord.notes[i],time+i*0.09,CHORD_DUR-0.15,0.11);
+    }
+    bassNote(chord.bass,time,CHORD_DUR-0.1);
+    /* Sparse soft melody notes on top, very quiet */
+    if(chord.mel&&chord.mel.length){
+      pianoNote(chord.mel[0],time+1.35,1.9,0.045);
+      if(chord.mel[1])pianoNote(chord.mel[1],time+2.75,1.7,0.038);
+    }
+  }
+  function scheduler(){
+    if(!ctx||!musicOn)return;
+    while(nextTime<ctx.currentTime+1.2){
+      if(nextTime<ctx.currentTime)nextTime=ctx.currentTime+0.06;
+      playChord(nextTime,CHORDS[chordIdx%CHORDS.length]);
+      chordIdx++;
+      nextTime+=CHORD_DUR;
+    }
+  }
+  function startMusic(){
+    if(!musicOn)return;
+    if(!ensureCtx())return;
+    if(ctx.state==='suspended'){try{var p=ctx.resume();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+    if(!started){
+      started=true;
+      nextTime=ctx.currentTime+0.08;
+      chordIdx=0;
+      scheduler();
+      timer=setInterval(scheduler,480);
+    }else if(timer===null){
+      nextTime=Math.max(nextTime,ctx.currentTime+0.08);
+      scheduler();
+      timer=setInterval(scheduler,480);
+    }
+    /* If the context is actually running, keep the fade-in level */
+    if(master&&ctx.state==='running'){
+      try{master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0.13,ctx.currentTime,0.6)}catch(e){}
+    }
+  }
+  function stopMusic(){
+    if(timer){clearInterval(timer);timer=null}
+    if(ctx){
+      if(master){try{master.gain.setTargetAtTime(0.0,ctx.currentTime,0.25)}catch(e){}}
+      var c=ctx;setTimeout(function(){if(!musicOn&&c.state==='running'){try{c.suspend()}catch(e){}}},700);
+    }
+  }
+  if(toggle){
+    toggle.addEventListener('click',function(){
+      musicOn=!musicOn;
+      setLabel();
+      if(musicOn)startMusic();else stopMusic();
+    });
+  }
+  setLabel();
+  /* Attempt to start when the page opens */
+  try{startMusic()}catch(e){}
+  /* Browsers block sound until interaction: start on first gesture if needed */
+  function firstGesture(){
+    if(musicOn&&(!ctx||ctx.state!=='running'||!started))startMusic();
+    else if(musicOn&&ctx&&ctx.state==='suspended')startMusic();
+  }
+  document.addEventListener('pointerdown',firstGesture,false);
+  document.addEventListener('click',firstGesture,false);
+  document.addEventListener('touchstart',firstGesture,{passive:true});
+  document.addEventListener('keydown',firstGesture,false);
+  /* Exposed for verification */
+  window.__bmMusic={start:startMusic,stop:stopMusic,isOn:function(){return musicOn},isStarted:function(){return started},state:function(){return ctx?ctx.state:'none'}};
+})();
+</script>
+<script>
+/* Site assistant — scripted answers, runs fully in the browser.
+   No API calls, nothing the visitor types is sent or stored anywhere. */
+(function(){
+  var win=document.getElementById('chat-win'),openBtn=document.getElementById('chat-open'),closeBtn=document.getElementById('chat-close');
+  var msgs=document.getElementById('chat-msgs'),form=document.getElementById('chat-form'),input=document.getElementById('chat-input'),chips=document.getElementById('chat-chips');
+  if(!win||!openBtn||!form)return;
+  var greeted=false;
+  var BILLING='https://billing.stripe.com/p/login/fZueVe2s30v79D0ftmfAc00';
+  function answer(q){
+    var s=' '+q.toLowerCase().replace(/[^a-z0-9 ]+/g,' ')+' ';
+    function has(){for(var i=0;i<arguments.length;i++){if(s.indexOf(arguments[i])!==-1)return true}return false}
+    if(/^\s*(hi|hey|hello|yo|sup|hiya)\b/.test(q.toLowerCase())&&q.trim().length<16)
+      return 'Hey! Ask me about prices, how setup works, the brains, or anything else about Blockmate.';
+    if(has('privacy','collect','my data','my info','information do you'))
+      return 'Short version: Blockmate only collects your server IP, port, Minecraft username, brain choice and plan choice — just to join your server and run your companion. Nothing gets sold or shared, and card details go to Stripe, not Blockmate. Full policy is in the Privacy Policy section at the bottom of the page.';
+    if(has('cancel','refund','unsubscribe','manage subscription','billing'))
+      return 'You can cancel anytime, no need to message anyone. Use the Stripe billing portal — enter the email you paid with, get a code, and cancel right there: <a href="'+BILLING+'" target="_blank" rel="noopener">Open the billing portal</a>';
+    if(has('black friday','deal','discount','sale'))
+      return 'Yep, Black Friday deal is live on every plan: Buddy was $10 now $5, Honorable Friend was $40 now $25, Best Friend was $70 now $45.';
+    if(has('price','cost','much','plan','messages','message limit','cheap','expensive'))
+      return 'Three plans:\n• Buddy — $5 for 24 hours, 300 messages\n• Honorable Friend — $25 per week, 1,500 messages\n• Best Friend — $45 per month, 5,000 messages\nBlack Friday prices btw, they were $10 / $40 / $70 before. Every plan is 1 world + 1 brain of your choice.';
+    if(has('buy','purchase','pay','checkout','check out','stripe','get it','order'))
+      return 'Easy: hit Get on the plan you want, and a pop-up opens. Fill in your server IP, port, Minecraft username, pick your brain and plan, tick that you agree to the Privacy Policy, then hit Continue to payment — that takes you to Stripe to pay. Done.';
+    if(has('setup','set up','aternos','cracked','host','install','server ip','port','join my server','how does it work','get started'))
+      return 'Setup takes about a minute:\n1. Make a server — Aternos is free, or a paid host like Shockbyte, Apex, Bisect or PebbleHost\n2. Set it to Java 26.1 and turn Cracked ON (online-mode = false)\n3. Start the server\n4. Buy a plan and paste your server IP in the pop-up — Blockmate joins by himself and spawns next to you. The Setup section lower on the page has video guides for each host.';
+    if(has('bedrock','java','version','edition','xbox','playstation','console','phone','pe','pocket'))
+      return 'Java Edition only — not Bedrock, so no Xbox / PlayStation / phone edition. And he runs on Java 26.1 only, so your server needs to be set to 26.1.';
+    if(has('brain','gemini','chatgpt','claude','meta','gpt','ai model','which ai'))
+      return 'You pick 1 of 4 brains when you buy: Gemini (fast talker), ChatGPT (the confident one), Claude (thinks it through first) or Meta AI (the social one, loves a chat). Same Blockmate, different personality. There\u2019s a Brains section on the page where you can preview how each one talks.';
+    if(has('dragon','ender','pvp','fight','beat the game'))
+      return 'Yep — he fights alongside you, PvP included, and he\u2019ll help you gear up and take on the Ender Dragon. Just tell him in chat what you\u2019re going for.';
+    if(has('what does','what can','do','feature','build','mine','help me','abilities'))
+      return 'Blockmate joins your world as a real player — he spawns next to you, follows you, mines, builds, farms, carries stuff and fights with you. He remembers your base and your past sessions, and he talks like a person, moods and all. Tell him what to do in chat and he gets on it.';
+    if(has('safe','grief','steal','trust'))
+      return 'He\u2019s built to be survival-safe: no griefing, no touching your chests, no building over your farm unless you tell him he can.';
+    if(has('friend','multiplayer','realm','with friends','other players'))
+      return 'Works solo or with friends — one bot per player, or one shared companion the whole server can talk to.';
+    if(has('human','real person','contact','support','email','talk to someone'))
+      return 'I\u2019m just the little site helper, so no human here — but most answers are on this page. Check the Setup and Pricing sections, they cover pretty much everything.';
+    if(has('thank','thx','great','cool','nice'))
+      return 'Anytime. Go pick a brain and get him in your world.';
+    if(has('bye','see you'))
+      return 'Later! He\u2019ll be waiting in your world.';
+    if(has('who are you','your name','what are you'))
+      return 'I\u2019m the Blockmate site helper — I answer questions about the bot, the plans and setup. Blockmate himself is the AI companion who joins your Minecraft world.';
+    return 'Not sure about that one, honestly — I only know Blockmate stuff: plans, buying, setup, brains, that kind of thing. Try asking about prices or setup, or scroll to the Setup and Pricing sections on the page, they\u2019ve got the details.';
+  }
+  function addMsg(text,who){
+    var d=document.createElement('div');
+    d.className='chat-msg '+who;
+    if(who==='bot'){d.innerHTML=text}else{d.textContent=text}
+    msgs.appendChild(d);
+    msgs.scrollTop=msgs.scrollHeight;
+    return d;
+  }
+  function ask(text){
+    var q=(text||'').trim();
+    if(!q)return;
+    addMsg(q,'user');
+    input.value='';
+    var typing=addMsg('…','bot typing');
+    setTimeout(function(){
+      typing.remove();
+      addMsg(answer(q),'bot');
+    },420);
+  }
+  function openChat(){
+    win.hidden=false;
+    openBtn.setAttribute('aria-expanded','true');
+    if(!greeted){
+      greeted=true;
+      addMsg('Yo, need help? I can answer stuff about plans, setup, the brains — whatever you\u2019re stuck on.','bot');
+    }
+    setTimeout(function(){input.focus()},60);
+  }
+  function closeChat(){
+    win.hidden=true;
+    openBtn.setAttribute('aria-expanded','false');
+    openBtn.focus();
+  }
+  openBtn.addEventListener('click',function(){win.hidden?openChat():closeChat()});
+  closeBtn.addEventListener('click',closeChat);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!win.hidden)closeChat()});
+  form.addEventListener('submit',function(e){e.preventDefault();ask(input.value)});
+  if(chips)chips.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button[data-q]'):null;
+    if(b)ask(b.getAttribute('data-q'));
+  });
+  /* Exposed for verification */
+  window.__bmChat={answer:answer,open:openChat,close:closeChat};
+})();
+</script>
+<script>
+/* Biome carousel for the Minecraft game preview — 3 slides, arrows + dots, smooth fade. */
+(function(){
+  var game=document.getElementById('mc-game');
+  if(!game)return;
+  var slides=Array.prototype.slice.call(game.querySelectorAll('.mc-slide'));
+  var dots=Array.prototype.slice.call(document.querySelectorAll('.mc-dot'));
+  var nameEl=document.getElementById('mc-biome-name');
+  var prev=document.getElementById('mc-prev'),next=document.getElementById('mc-next');
+  var idx=0;
+  function restartChat(slide){
+    Array.prototype.forEach.call(slide.querySelectorAll('.mc-chat p'),function(p){
+      p.style.animation='none';void p.offsetWidth;p.style.animation='';
+    });
+  }
+  function show(n){
+    idx=((n%slides.length)+slides.length)%slides.length;
+    slides.forEach(function(s,i){s.classList.toggle('active',i===idx)});
+    dots.forEach(function(d,i){d.classList.toggle('active',i===idx)});
+    if(nameEl)nameEl.textContent=slides[idx].getAttribute('data-biome')||'';
+    restartChat(slides[idx]);
+  }
+  if(prev)prev.addEventListener('click',function(){show(idx-1)});
+  if(next)next.addEventListener('click',function(){show(idx+1)});
+  dots.forEach(function(d,i){d.addEventListener('click',function(){show(i)})});
+  game.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft')show(idx-1);
+    if(e.key==='ArrowRight')show(idx+1);
+  });
+  /* Exposed for verification */
+  window.__bmBiomes={show:show,count:function(){return slides.length},index:function(){return idx}};
+})();
+</script>
+<script>
+/* Discord links.
+   Footer link (.js-discord): quick "bloop" pop animation on click; the link
+   itself is never intercepted — it opens in a new tab as normal.
+   Floating button (#discord-float): plays a real synthesized "bloop" sound
+   (Web Audio, no audio files) plus the squash-and-stretch pop FIRST, then
+   opens https://discord.gg/SrefyJQHc in a new tab after ~300ms so the sound
+   and animation finish before leaving. */
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('.js-discord'),function(el){
+    el.addEventListener('click',function(){
+      if(reduce)return;
+      el.classList.remove('blooping');void el.offsetWidth;el.classList.add('blooping');
+      setTimeout(function(){el.classList.remove('blooping')},380);
+    });
+  });
+
+  var floatBtn=document.getElementById('discord-float');
+  if(!floatBtn)return;
+  var bloopCtx=null;
+  function playBloop(){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    try{
+      if(!bloopCtx)bloopCtx=new AC();
+      if(bloopCtx.state==='suspended')bloopCtx.resume();
+      var t=bloopCtx.currentTime+0.001;
+      /* main droplet body: pitch rises then drops, like a cartoon bloop */
+      var osc=bloopCtx.createOscillator();osc.type='sine';
+      osc.frequency.setValueAtTime(420,t);
+      osc.frequency.exponentialRampToValueAtTime(880,t+0.06);
+      osc.frequency.exponentialRampToValueAtTime(170,t+0.20);
+      var g=bloopCtx.createGain();
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.22,t+0.014);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.24);
+      osc.connect(g);g.connect(bloopCtx.destination);
+      osc.start(t);osc.stop(t+0.26);
+      /* soft harmonic for a rounder, bubblier tone */
+      var harm=bloopCtx.createOscillator();harm.type='triangle';
+      harm.frequency.setValueAtTime(840,t);
+      harm.frequency.exponentialRampToValueAtTime(340,t+0.18);
+      var hg=bloopCtx.createGain();
+      hg.gain.setValueAtTime(0.0001,t);
+      hg.gain.exponentialRampToValueAtTime(0.06,t+0.012);
+      hg.gain.exponentialRampToValueAtTime(0.0001,t+0.20);
+      harm.connect(hg);hg.connect(bloopCtx.destination);
+      harm.start(t);harm.stop(t+0.22);
+    }catch(e){}
+  }
+  var leaving=false;
+  floatBtn.addEventListener('click',function(e){
+    /* modified / middle clicks keep the browser's normal open-in-tab behaviour */
+    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    e.stopPropagation(); /* keeps the generic click-sound system from layering its own sound under the bloop */
+    if(leaving)return;
+    leaving=true;
+    playBloop();
+    if(!reduce){
+      floatBtn.classList.remove('blooping');void floatBtn.offsetWidth;floatBtn.classList.add('blooping');
+    }
+    setTimeout(function(){
+      floatBtn.classList.remove('blooping');
+      var win=null;
+      try{win=window.open(floatBtn.href,'_blank','noopener')}catch(err){}
+      if(!win)window.location.assign(floatBtn.getAttribute('href')); /* popup blocked: go there in this tab instead */
+      leaving=false;
+    },300);
+  });
+  /* Exposed for verification */
+  window.__bmDiscord={playBloop:playBloop};
+})();
+</script>
+<script>
+/* First-visit cookies & agreements popup.
+   Shows on the first visit until the visitor clicks "Accept cookies";
+   accepting is remembered in localStorage on this device so it does
+   not pop up again on later visits. Closing it with the X, pressing
+   Escape, clicking Decline, or clicking the Privacy Policy link does
+   NOT count as accepting: the popup hides (the Privacy Policy link
+   still scrolls to the Privacy Policy section), then re-shows after
+   10 seconds, again and again, until
+   "Accept cookies" is clicked. The footer "Cookies & agreements"
+   link re-opens it anytime (if already accepted, closing it again
+   just closes it — no re-show loop). */
+(function(){
+  var KEY='blockmate-consent-v1';
+  var RESHOW_MS=10000;
+  var popup=document.getElementById('consent-popup');
+  if(!popup)return;
+  var acceptBtn=document.getElementById('consent-accept');
+  var declineBtn=document.getElementById('consent-decline');
+  var closeBtn=document.getElementById('consent-close');
+  var reopenBtn=document.getElementById('consent-reopen');
+  var privacyLink=document.getElementById('consent-privacy-link');
+  var lastFocus=null;
+  var nagTimer=null;
+  function getChoice(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function isAccepted(){return getChoice()==='accepted'}
+  function saveAccepted(){try{localStorage.setItem(KEY,'accepted')}catch(e){}}
+  function clearNag(){if(nagTimer){clearTimeout(nagTimer);nagTimer=null}}
+  function scheduleReshow(){
+    clearNag();
+    if(isAccepted())return;
+    nagTimer=setTimeout(function(){
+      nagTimer=null;
+      if(!isAccepted()&&popup.hidden)open();
+    },RESHOW_MS);
+  }
+  function open(){
+    clearNag();
+    lastFocus=document.activeElement;
+    popup.hidden=false;
+    /* No body scroll-lock here: locking body overflow made the page's
+       fixed bottom-right controls measure as clipped on phones. The
+       popup itself uses overscroll-behavior:contain instead. */
+    setTimeout(function(){if(acceptBtn)acceptBtn.focus()},60);
+  }
+  function close(){
+    popup.hidden=true;
+    if(lastFocus&&lastFocus.focus&&lastFocus!==document.body){try{lastFocus.focus()}catch(e){}}
+  }
+  /* X / Decline / Escape / Privacy Policy link: hide for now, but keep asking every 10s until accepted */
+  function dismissWithoutAccepting(){
+    close();
+    scheduleReshow();
+  }
+  function accept(){
+    saveAccepted();
+    clearNag();
+    close();
+  }
+  if(acceptBtn)acceptBtn.addEventListener('click',accept);
+  if(declineBtn)declineBtn.addEventListener('click',dismissWithoutAccepting);
+  if(closeBtn)closeBtn.addEventListener('click',dismissWithoutAccepting);
+  if(reopenBtn)reopenBtn.addEventListener('click',function(){open()});
+  if(privacyLink)privacyLink.addEventListener('click',dismissWithoutAccepting);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!popup.hidden)dismissWithoutAccepting()});
+  if(!isAccepted()){
+    /* Small delay so the hero lands first, then the popup appears */
+    setTimeout(open,600);
+  }
+  /* Exposed for verification */
+  window.__bmConsent={open:open,close:close,dismiss:dismissWithoutAccepting,accept:accept,getChoice:getChoice,isAccepted:isAccepted,hasPendingReshow:function(){return nagTimer!==null},reshowMs:RESHOW_MS,key:KEY};
+})();
+</script>
+</body>
+</html>
