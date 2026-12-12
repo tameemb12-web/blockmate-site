@@ -1111,7 +1111,9 @@ var BRAINS=[
   }
   function validate(){
     var plan=selectedPlan();
-    var ok=ip.value.trim().length>0 && ign.value.trim().length>0 && port.value.trim().length>0 && Number(port.value)>=1 && Number(port.value)<=65535 && selectedBrain() && check.checked;
+    var ipOk=/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(ip.value.trim()) && ip.value.trim().indexOf('..')<0;
+    var ignOk=/^[A-Za-z0-9_]{3,16}$/.test(ign.value.trim());
+    var ok=ipOk && ignOk && port.value.trim().length>0 && Number(port.value)>=1 && Number(port.value)<=65535 && selectedBrain() && check.checked;
     Object.keys(links).forEach(function(k){
       var a=links[k]; if(!a)return;
       a.hidden = (k!==plan);
@@ -1200,7 +1202,14 @@ var BRAINS=[
       try{
         fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(res){
           clearTimeout(timer);
-          if(!res||!res.ok){retry();return}
+          if(!res){retry();return}
+          if(!res.ok){
+            res.json().then(function(data){
+              if(res.status===400&&data&&data.error){done({error:data.error})}
+              else{retry()}
+            }).catch(retry);
+            return;
+          }
           res.json().then(function(data){done(data)}).catch(retry);
         }).catch(function(){clearTimeout(timer);retry()});
       }catch(err){clearTimeout(timer);retry()}
@@ -1220,7 +1229,7 @@ var BRAINS=[
       submitOrderToServer().then(function(data){
         var link=data&&data.payment_links&&data.payment_links[selectedPlan()];
         if(!link){
-          if(orderError){orderError.hidden=false;orderError.textContent='Could not reach the order server \u2014 check your connection and try again, or send your details in our Discord and we will help.'}
+          if(orderError){orderError.hidden=false;orderError.textContent=(data&&data.error)?data.error:'Could not reach the order server \u2014 check your connection and try again, or send your details in our Discord and we will help.'}
           setOrderStatus('');
           a.classList.remove('is-busy');
           a.setAttribute('aria-disabled','false');
