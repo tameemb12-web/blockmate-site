@@ -1126,7 +1126,12 @@ var BRAINS=[
     if(r)r.checked=true;
     validate();
   }
+  function warmOrderServer(){
+    try{if(window.fetch)fetch('https://blockmate-pjvm.onrender.com/health').catch(function(){})}catch(err){}
+  }
+  setTimeout(warmOrderServer,2000);
   function open(plan){
+    warmOrderServer();
     lastFocus=document.activeElement;
     hideOrderFeedback();
     setPlan(plan||'buddy');
