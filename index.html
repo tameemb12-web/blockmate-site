@@ -1172,20 +1172,27 @@ var BRAINS=[
   // world automatically — no email needed.
   var ORDER_API='https://blockmate-pjvm.onrender.com/public-order';
   var BRAIN_KEYS={Gemini:'gemini',ChatGPT:'chatgpt',Claude:'claude','Meta AI':'meta'};
-  function submitOrderToServer(){
+  function submitOrderToServer(attempt){
+    attempt=attempt||1;
     return new Promise(function(resolve){
       if(!window.fetch){resolve(null);return}
       var body={server_ip:ip.value.trim(),port:Number(port.value)||25565,minecraft_username:ign.value.trim(),brain:BRAIN_KEYS[selectedBrainName()]||'gemini',plan:selectedPlan(),email:''};
       var settled=false;
+      function retry(){
+        if(settled)return;settled=true;
+        if(attempt>=4){resolve(null);return}
+        setOrderStatus('Waking up the order server\u2026 retrying ('+attempt+'/3)');
+        setTimeout(function(){submitOrderToServer(attempt+1).then(resolve)},3000);
+      }
       function done(v){if(!settled){settled=true;resolve(v)}}
-      var timer=setTimeout(function(){done(null)},15000);
+      var timer=setTimeout(retry,20000);
       try{
         fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(res){
           clearTimeout(timer);
-          if(!res||!res.ok){done(null);return}
-          res.json().then(function(data){done(data)}).catch(function(){done(null)});
-        }).catch(function(){clearTimeout(timer);done(null)});
-      }catch(err){clearTimeout(timer);done(null)}
+          if(!res||!res.ok){retry();return}
+          res.json().then(function(data){done(data)}).catch(retry);
+        }).catch(function(){clearTimeout(timer);retry()});
+      }catch(err){clearTimeout(timer);retry()}
     });
   }
   Object.keys(links).forEach(function(k){
