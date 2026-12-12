@@ -1130,6 +1130,12 @@ var BRAINS=[
     try{if(window.fetch)fetch('https://blockmate-pjvm.onrender.com/health').catch(function(){})}catch(err){}
   }
   setTimeout(warmOrderServer,2000);
+  try{
+    if(window.fetch&&!sessionStorage.getItem('bm-visit')){
+      sessionStorage.setItem('bm-visit','1');
+      fetch('https://blockmate-pjvm.onrender.com/visit',{method:'POST'}).catch(function(){});
+    }
+  }catch(err){}
   function open(plan){
     warmOrderServer();
     lastFocus=document.activeElement;
