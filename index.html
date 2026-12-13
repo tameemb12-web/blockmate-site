@@ -769,7 +769,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
     <p class="modal-sub">Add your details, pick your brain and plan, accept the Privacy Policy, then continue to secure payment on Stripe.</p>
     <div class="m-fields">
       <div><label for="modal-ip">Minecraft server IP *</label><input id="modal-ip" type="text" maxlength="100" placeholder="play.yourserver.net" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-      <div><label for="modal-port">Server port *</label><input id="modal-port" type="number" min="1" max="65535" placeholder="e.g. 56571"></div>
+      <div><label for="modal-port">Server port</label><input id="modal-port" type="number" min="1" max="65535" placeholder="Leave blank for default"></div>
       <div class="full"><label for="modal-ign">Your Minecraft username / IGN *</label><input id="modal-ign" type="text" maxlength="16" placeholder="Steve" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
     </div>
     <div class="m-group"><span>AI brain *</span><div class="pills" id="modal-brains">
@@ -1114,7 +1114,7 @@ var BRAINS=[
     var plan=selectedPlan();
     var ipOk=/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(ip.value.trim()) && ip.value.trim().indexOf('..')<0;
     var ignOk=/^[A-Za-z0-9_]{3,16}$/.test(ign.value.trim());
-    var ok=ipOk && ignOk && port.value.trim().length>0 && Number(port.value)>=1 && Number(port.value)<=65535 && selectedBrain() && check.checked;
+    var ok=ipOk && ignOk && (port.value.trim().length===0 || (Number(port.value)>=1 && Number(port.value)<=65535)) && selectedBrain() && check.checked;
     Object.keys(links).forEach(function(k){
       var a=links[k]; if(!a)return;
       a.hidden = (k!==plan);
@@ -1190,7 +1190,7 @@ var BRAINS=[
     attempt=attempt||1;
     return new Promise(function(resolve){
       if(!window.fetch){resolve(null);return}
-      var body={server_ip:ip.value.trim(),port:Number(port.value),minecraft_username:ign.value.trim(),brain:BRAIN_KEYS[selectedBrainName()]||'gemini',plan:selectedPlan(),email:''};
+      var body={server_ip:ip.value.trim(),port:Number(port.value)||25565,minecraft_username:ign.value.trim(),brain:BRAIN_KEYS[selectedBrainName()]||'gemini',plan:selectedPlan(),email:''};
       var settled=false;
       function retry(){
         if(settled)return;settled=true;
