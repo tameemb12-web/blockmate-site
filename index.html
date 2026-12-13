@@ -1848,5 +1848,7 @@ var BRAINS=[
   window.__bmConsent={open:open,close:close,dismiss:dismissWithoutAccepting,accept:accept,getChoice:getChoice,isAccepted:isAccepted,key:KEY};
 })();
 </script>
+<div id="beta-pop" style="position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,520px);background:rgba(10,20,14,.96);border:1px solid rgba(47,211,116,.6);border-radius:14px;padding:14px 18px;text-align:center;font-size:.95rem;box-shadow:0 12px 40px rgba(0,0,0,.5);transition:opacity .8s ease">🚧 <strong>Blockmate is in beta</strong> and may have problems. Join our <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener" style="color:#2fd374;font-weight:700">Discord</a> for a free discount on your next order — issues fixed, guaranteed.</div>
+<script>setTimeout(function(){var p=document.getElementById('beta-pop');if(p){p.style.opacity='0';setTimeout(function(){p.remove()},850)}},3000);</script>
 </body>
 </html>
