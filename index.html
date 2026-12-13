@@ -1206,7 +1206,7 @@ var BRAINS=[
           if(!res){retry();return}
           if(!res.ok){
             res.json().then(function(data){
-              if(res.status===400&&data&&data.error){done({error:data.error})}
+              if((res.status===400||res.status===409)&&data&&data.error){done({error:data.error})}
               else{retry()}
             }).catch(retry);
             return;
