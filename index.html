@@ -632,7 +632,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   <p class="ny-countdown" id="ny-countdown"></p>
   <div class="plans">
     <div class="plan"><span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 40 34" shape-rendering="crispEdges"><path d="M6 28 L20 6 L34 28 Z" fill="#d92626"/><rect x="4" y="26" width="32" height="6" fill="#f4f4f4"/><circle cx="20" cy="6" r="4" fill="#f4f4f4"/></svg></span><span class="off-badge">50% off</span><h3>Buddy</h3><p>One full day together. More than enough to see what he can do.</p><div class="price"><span class="was-price">$14</span>$7 <small>for 24 hours</small></div>
-      <ul><li>24 hours of Blockmate</li><li>1 world</li><li>1 brain of your choice</li><li>300 messages</li><li>Does nearly all tasks you ask</li></ul><button type="button" class="btn ghost block js-checkout" data-plan="buddy">Get Buddy</button></div>
+      <ul><li>24 hours of Blockmate — add up to 5 days at checkout</li><li>🎁 Buy 3+ days, get 1 day FREE</li><li>1 world</li><li>1 brain of your choice</li><li>300 messages</li><li>Does nearly all tasks you ask</li></ul><button type="button" class="btn ghost block js-checkout" data-plan="buddy">Get Buddy</button></div>
     <div class="plan pick"><span class="mp">Most Popular</span><span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 40 34" shape-rendering="crispEdges"><path d="M6 28 L20 6 L34 28 Z" fill="#d92626"/><rect x="4" y="26" width="32" height="6" fill="#f4f4f4"/><circle cx="20" cy="6" r="4" fill="#f4f4f4"/></svg></span><span class="off-badge">50% off</span><h3>Honorable Friend</h3><p>The fan favourite — the one most players stick with.</p><div class="price"><span class="was-price">$50</span>$25 <small>per week, 24/7</small></div>
       <ul><li>1 world</li><li>1 brain of your choice</li><li>1,500 messages per week</li><li>Does nearly all tasks you ask</li><li>Has its own memory</li><li>Remembers nearly everything you say</li><li>Grows into a genuine friend</li><li>Online 24/7</li></ul><button type="button" class="btn block js-checkout" data-plan="honorable">Get Honorable Friend</button></div>
     <div class="plan"><span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 40 34" shape-rendering="crispEdges"><path d="M6 28 L20 6 L34 28 Z" fill="#d92626"/><rect x="4" y="26" width="32" height="6" fill="#f4f4f4"/><circle cx="20" cy="6" r="4" fill="#f4f4f4"/></svg></span><span class="off-badge">50% off</span><h3>Best Friend</h3><p>Your everyday duo partner. Online 24/7, always down to play.</p><div class="price"><span class="was-price">$90</span>$45 <small>per month, 24/7</small></div>
@@ -802,6 +802,13 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
       <label><input type="radio" name="modal-plan" value="honorable"><span>Honorable Friend <b>$25 / week</b></span></label>
       <label><input type="radio" name="modal-plan" value="best"><span>Best Friend <b>$45 / month</b></span></label>
     </div></div>
+    <div class="m-group" id="buddy-days-group"><span>Buddy days <b style="color:var(--green)">🎁 buy 3+ get 1 day FREE</b></span><div class="pills" id="modal-days">
+      <label><input type="radio" name="modal-days" value="1" checked><span>1 day <b>$7</b></span></label>
+      <label><input type="radio" name="modal-days" value="2"><span>2 days <b>$14</b></span></label>
+      <label><input type="radio" name="modal-days" value="3"><span>3 days +1 FREE <b>$21</b></span></label>
+      <label><input type="radio" name="modal-days" value="4"><span>4 days +1 FREE <b>$28</b></span></label>
+      <label><input type="radio" name="modal-days" value="5"><span>5 days +1 FREE <b>$35</b></span></label>
+    </div><p class="note" id="buddy-days-note" style="margin-top:8px">1 day = 24 hours, 300 messages.</p></div>
     <div class="privacy-box" id="modal-privacy">
       <p><b>Privacy Policy — summary.</b> Blockmate collects your server IP, port, Minecraft username, brain choice and plan choice. Payment is handled by Stripe.</p>
       <p>Blockmate only uses that information to join your server and run your companion. It does not sell or share your info. Your payment details go to Stripe, not Blockmate — Blockmate does not receive or store your full card details.</p>
@@ -1107,9 +1114,12 @@ var BRAINS=[
   var links={buddy:document.getElementById('pay-buddy'),honorable:document.getElementById('pay-honorable'),best:document.getElementById('pay-best')};
   var copyBtn=document.getElementById('copy-order'),copyStatus=document.getElementById('copy-status');
   var fallbackBox=document.getElementById('order-fallback'),orderError=document.getElementById('order-error'),orderStatus=document.getElementById('order-status');
-  var PLAN_NAMES={buddy:'Buddy',honorable:'Honorable Friend',best:'Best Friend'};
+  var PLAN_NAMES={buddy:'Buddy 1 day',buddy2:'Buddy 2 days',buddy3:'Buddy 3 days +1 free',buddy4:'Buddy 4 days +1 free',buddy5:'Buddy 5 days +1 free',honorable:'Honorable Friend',best:'Best Friend'};
+  var BUDDY_DAYS={'1':{plan:'buddy',price:7,total:1,msgs:300},'2':{plan:'buddy2',price:14,total:2,msgs:600},'3':{plan:'buddy3',price:21,total:4,msgs:1200},'4':{plan:'buddy4',price:28,total:5,msgs:1500},'5':{plan:'buddy5',price:35,total:6,msgs:1800}};
   var lastFocus=null;
-  function selectedPlan(){var r=modal.querySelector('input[name="modal-plan"]:checked');return r?r.value:'buddy'}
+  function selectedBasePlan(){var r=modal.querySelector('input[name="modal-plan"]:checked');return r?r.value:'buddy'}
+  function selectedDays(){var r=modal.querySelector('input[name="modal-days"]:checked');return r?r.value:'1'}
+  function selectedPlan(){var b=selectedBasePlan();if(b!=='buddy')return b;return (BUDDY_DAYS[selectedDays()]||BUDDY_DAYS['1']).plan}
   function selectedBrain(){return !!modal.querySelector('input[name="modal-brain"]:checked')}
   function selectedBrainName(){var r=modal.querySelector('input[name="modal-brain"]:checked');return r?r.value:''}
   function planName(){return PLAN_NAMES[selectedPlan()]||selectedPlan()}
@@ -1134,9 +1144,15 @@ var BRAINS=[
     var ipOk=/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(ip.value.trim()) && ip.value.trim().indexOf('..')<0;
     var ignOk=/^[A-Za-z0-9_]{3,16}$/.test(ign.value.trim());
     var ok=ipOk && ignOk && (port.value.trim().length===0 || (Number(port.value)>=1 && Number(port.value)<=65535)) && selectedBrain() && check.checked;
+    var daysGroup=document.getElementById('buddy-days-group');
+    if(daysGroup)daysGroup.hidden=(selectedBasePlan()!=='buddy');
+    var bd=BUDDY_DAYS[selectedDays()]||BUDDY_DAYS['1'];
+    var dNote=document.getElementById('buddy-days-note');
+    if(dNote)dNote.textContent=bd.total+' day'+(bd.total>1?'s':'')+' total ('+(bd.total*24)+' hours), '+bd.msgs.toLocaleString()+' messages — $'+bd.price+(bd.total>Number(selectedDays())?' with your FREE day 🎁':'')+'.';
+    if(links.buddy)links.buddy.textContent='Continue to payment on Stripe — Buddy $'+bd.price+' / '+bd.total+' day'+(bd.total>1?'s':'');
     Object.keys(links).forEach(function(k){
       var a=links[k]; if(!a)return;
-      a.hidden = (k!==plan);
+      a.hidden = (k!==selectedBasePlan());
       if(ok){a.classList.remove('is-disabled');a.setAttribute('aria-disabled','false');a.removeAttribute('tabindex')}
       else{a.classList.add('is-disabled');a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1')}
     });
@@ -1182,7 +1198,7 @@ var BRAINS=[
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close()});
   [ip,port,ign].forEach(function(el){el.addEventListener('input',validate);el.addEventListener('change',validate)});
   check.addEventListener('change',validate);
-  Array.prototype.forEach.call(modal.querySelectorAll('input[name="modal-brain"],input[name="modal-plan"]'),function(el){el.addEventListener('change',validate)});
+  Array.prototype.forEach.call(modal.querySelectorAll('input[name="modal-brain"],input[name="modal-plan"],input[name="modal-days"]'),function(el){el.addEventListener('change',validate)});
   function setOrderStatus(text){
     if(!orderStatus)return;
     orderStatus.textContent=text;
