@@ -606,6 +606,24 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   </div>
 </div></section>
 
+<section id="trust"><div class="wrap">
+<div class="label">Is this safe?</div><h2 class="sub">No download. Nothing installs on your PC.</h2>
+<div class="fgrid">
+<div><h3>🛡️ Not a virus</h3><p>Blockmate joins from our server like a normal player. You download nothing, install nothing, and give us no password.</p></div>
+<div><h3>💳 Stripe checkout</h3><p>Payment goes through Stripe. We never see your card details.</p></div>
+<div><h3>🎫 Real support</h3><p>Problems? Open a ticket in our Discord — free coupon + a fresh bot.</p></div>
+</div></div></section>
+<section id="reviews"><div class="wrap">
+<div class="label">Reviews</div><h2 class="sub">What players say</h2>
+<div id="review-list"></div><p class="note">No reviews yet — be the first. Reviews are checked against real orders before they go up, so every review here is from an actual buyer.</p>
+<form action="https://formsubmit.co/b587450a7ead60e110afaee21316ccbf" method="POST">
+<input type="hidden" name="_subject" value="Blockmate review">
+<input name="ign" placeholder="Your Minecraft username" required style="display:block;width:100%;margin:8px 0;padding:12px;border-radius:10px">
+<select name="stars" style="display:block;width:100%;margin:8px 0;padding:12px;border-radius:10px"><option>⭐⭐⭐⭐⭐</option><option>⭐⭐⭐⭐</option><option>⭐⭐⭐</option><option>⭐⭐</option><option>⭐</option></select>
+<textarea name="review" placeholder="How was Blockmate? (1-4 sentences)" maxlength="400" required style="display:block;width:100%;margin:8px 0;padding:12px;border-radius:10px"></textarea>
+<input name="email" type="email" placeholder="Email you bought with (to verify, not shown)" required style="display:block;width:100%;margin:8px 0;padding:12px;border-radius:10px">
+<button type="submit" style="padding:12px 24px;border-radius:10px;cursor:pointer">Leave a review</button>
+</form></div></section>
 <section id="pricing"><div class="wrap center">
   <div class="label">❄ New Year's Sale — 50% off</div>
   <h2>Choose how long he stays</h2>
@@ -747,24 +765,6 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   <p>If you have any questions about this policy, about what information we hold, or about how to ask for your information to be deleted, contact us through this website using the contact details or links provided here. Please include your Minecraft username and the server IP you used, so we can find your order.</p>
 </div>
 </div></section>
-<section id="trust"><div class="wrap">
-<div class="label">Is this safe?</div><h2 class="sub">No download. Nothing installs on your PC.</h2>
-<div class="fgrid">
-<div><h3>🛡️ Not a virus</h3><p>Blockmate joins from our server like a normal player. You download nothing, install nothing, and give us no password.</p></div>
-<div><h3>💳 Stripe checkout</h3><p>Payment goes through Stripe. We never see your card details.</p></div>
-<div><h3>🎫 Real support</h3><p>Problems? Open a ticket in our Discord — free coupon + a fresh bot.</p></div>
-</div></div></section>
-<section id="reviews"><div class="wrap">
-<div class="label">Reviews</div><h2 class="sub">What players say</h2>
-<p class="note">No reviews yet — be the first. Reviews are checked against real orders before they go up, so every review here is from an actual buyer.</p>
-<form action="https://formsubmit.co/b587450a7ead60e110afaee21316ccbf" method="POST">
-<input type="hidden" name="_subject" value="Blockmate review">
-<input name="ign" placeholder="Your Minecraft username" required style="display:block;width:100%;margin:8px 0;padding:12px;border-radius:10px">
-<select name="stars" style="display:block;width:100%;margin:8px 0;padding:12px;border-radius:10px"><option>⭐⭐⭐⭐⭐</option><option>⭐⭐⭐⭐</option><option>⭐⭐⭐</option><option>⭐⭐</option><option>⭐</option></select>
-<textarea name="review" placeholder="How was Blockmate?" required style="display:block;width:100%;margin:8px 0;padding:12px;border-radius:10px"></textarea>
-<input name="email" type="email" placeholder="Email you bought with (to verify, not shown)" required style="display:block;width:100%;margin:8px 0;padding:12px;border-radius:10px">
-<button type="submit" style="padding:12px 24px;border-radius:10px;cursor:pointer">Leave a review</button>
-</form></div></section>
 </main>
 
 <!-- Orders go to the Blockmate server (POST /public-order) when the customer clicks Continue; the server returns the Stripe link, and the Stripe webhook starts the bot after payment. The hidden Netlify form below is kept for later and is not submitted. -->
