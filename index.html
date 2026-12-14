@@ -136,7 +136,7 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .fgrid .ic{width:34px;height:34px;border-radius:9px;background:#16231d;border:1px solid var(--line);display:grid;place-items:center;color:var(--green);margin-bottom:12px}
 .fgrid p{color:var(--muted);font-size:.84rem;margin-top:6px}
 .center{text-align:center}.center .sub{margin-inline:auto}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;text-align:left}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;text-align:left}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;position:relative;display:flex;flex-direction:column}
 .plan.pick{border-color:var(--green)}
 .plan .mp{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--on-green);font:600 .55rem var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:2px 10px;border-radius:99px}
@@ -631,6 +631,8 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   <p class="sub winter-sub">Launch weekend — live Sunday, Dec 13. He joins your world automatically right after you pay.</p>
   <p class="ny-countdown" id="ny-countdown"></p>
   <div class="plans">
+    <div class="plan"><h3>Buddy Trial</h3><p>Just try him out first. Half a day, no commitment.</p><div class="price">$4 <small>for 12 hours</small></div>
+      <ul><li>12 hours of Blockmate</li><li>1 world</li><li>1 brain of your choice</li><li>150 messages</li><li>Does nearly all tasks you ask</li></ul><button type="button" class="btn ghost block js-checkout" data-plan="trial">Get Trial</button></div>
     <div class="plan"><span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 40 34" shape-rendering="crispEdges"><path d="M6 28 L20 6 L34 28 Z" fill="#d92626"/><rect x="4" y="26" width="32" height="6" fill="#f4f4f4"/><circle cx="20" cy="6" r="4" fill="#f4f4f4"/></svg></span><span class="off-badge">50% off</span><h3>Buddy</h3><p>One full day together. More than enough to see what he can do.</p><div class="price"><span class="was-price">$14</span>$7 <small>for 24 hours</small></div>
       <ul><li>24 hours of Blockmate — add up to 5 days at checkout</li><li>🎁 Buy 3+ days, get 1 day FREE</li><li>1 world</li><li>1 brain of your choice</li><li>300 messages</li><li>Does nearly all tasks you ask</li></ul><button type="button" class="btn ghost block js-checkout" data-plan="buddy">Get Buddy</button></div>
     <div class="plan pick"><span class="mp">Most Popular</span><span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 40 34" shape-rendering="crispEdges"><path d="M6 28 L20 6 L34 28 Z" fill="#d92626"/><rect x="4" y="26" width="32" height="6" fill="#f4f4f4"/><circle cx="20" cy="6" r="4" fill="#f4f4f4"/></svg></span><span class="off-badge">50% off</span><h3>Honorable Friend</h3><p>The fan favourite — the one most players stick with.</p><div class="price"><span class="was-price">$50</span>$25 <small>per week, 24/7</small></div>
@@ -670,6 +672,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
       </div>
     </div>
     <div class="getpay">
+      <button type="button" class="btn ghost js-checkout" data-plan="trial">Get Trial &mdash; $4</button>
       <button type="button" class="btn ghost js-checkout" data-plan="buddy">Get Buddy &mdash; $7</button>
       <button type="button" class="btn js-checkout" data-plan="honorable">Get Honorable Friend &mdash; $25</button>
       <button type="button" class="btn ghost js-checkout" data-plan="best">Get Best Friend &mdash; $45</button>
@@ -798,6 +801,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
       <label style="opacity:.45"><input type="radio" name="modal-brain" value="Meta AI" disabled><span>🔒 Meta AI — coming soon</span></label>
     </div></div>
     <div class="m-group"><span>Plan *</span><div class="pills" id="modal-plans">
+      <label><input type="radio" name="modal-plan" value="trial"><span>Buddy Trial <b>$4 / 12h</b></span></label>
       <label><input type="radio" name="modal-plan" value="buddy"><span>Buddy <b>$7 / 24h</b></span></label>
       <label><input type="radio" name="modal-plan" value="honorable"><span>Honorable Friend <b>$25 / week</b></span></label>
       <label><input type="radio" name="modal-plan" value="best"><span>Best Friend <b>$45 / month</b></span></label>
@@ -825,6 +829,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
       <p class="order-alt">Send your details in our <a href="https://discord.gg/BRxkJWea7" target="_blank" rel="noopener">Discord</a> and we&rsquo;ll help you finish your order.</p>
       <p class="copy-status" id="copy-status" aria-live="polite" hidden>Copied — now paste it in Discord.</p>
     </div>
+    <a class="btn block pay-link is-disabled" id="pay-trial" href="https://buy.stripe.com/7sY3cw8Qr3HjcPc2GAfAc0b" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" hidden>Continue to payment on Stripe — Buddy Trial $4 / 12 hours</a>
     <a class="btn block pay-link is-disabled" id="pay-buddy" href="https://buy.stripe.com/dRm4gAc2D4LneXkgxqfAc06" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Continue to payment on Stripe — Buddy $7 / 24 hours</a>
     <a class="btn block pay-link is-disabled" id="pay-honorable" href="https://buy.stripe.com/6oUcN6c2D0v73eCbd6fAc04" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" hidden>Continue to payment on Stripe — Honorable Friend $25 / week</a>
     <a class="btn block pay-link is-disabled" id="pay-best" href="https://buy.stripe.com/4gM00k4Ab91DdTg0ysfAc05" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" hidden>Continue to payment on Stripe — Best Friend $45 / month</a>
@@ -1111,10 +1116,10 @@ var BRAINS=[
   var modal=document.getElementById('checkout-modal');
   if(!modal)return;
   var ip=document.getElementById('modal-ip'),port=document.getElementById('modal-port'),ign=document.getElementById('modal-ign'),check=document.getElementById('privacy-check');
-  var links={buddy:document.getElementById('pay-buddy'),honorable:document.getElementById('pay-honorable'),best:document.getElementById('pay-best')};
+  var links={trial:document.getElementById('pay-trial'),buddy:document.getElementById('pay-buddy'),honorable:document.getElementById('pay-honorable'),best:document.getElementById('pay-best')};
   var copyBtn=document.getElementById('copy-order'),copyStatus=document.getElementById('copy-status');
   var fallbackBox=document.getElementById('order-fallback'),orderError=document.getElementById('order-error'),orderStatus=document.getElementById('order-status');
-  var PLAN_NAMES={buddy:'Buddy 1 day',buddy2:'Buddy 2 days',buddy3:'Buddy 3 days +1 free',buddy4:'Buddy 4 days +1 free',buddy5:'Buddy 5 days +1 free',honorable:'Honorable Friend',best:'Best Friend'};
+  var PLAN_NAMES={trial:'Buddy Trial 12 hours',buddy:'Buddy 1 day',buddy2:'Buddy 2 days',buddy3:'Buddy 3 days +1 free',buddy4:'Buddy 4 days +1 free',buddy5:'Buddy 5 days +1 free',honorable:'Honorable Friend',best:'Best Friend'};
   var BUDDY_DAYS={'1':{plan:'buddy',price:7,total:1,msgs:300},'2':{plan:'buddy2',price:14,total:2,msgs:600},'3':{plan:'buddy3',price:21,total:4,msgs:1200},'4':{plan:'buddy4',price:28,total:5,msgs:1500},'5':{plan:'buddy5',price:35,total:6,msgs:1800}};
   var lastFocus=null;
   function selectedBasePlan(){var r=modal.querySelector('input[name="modal-plan"]:checked');return r?r.value:'buddy'}
