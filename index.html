@@ -456,10 +456,11 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 
 <style>
 /* Cart (Dec 16) — matches existing theme */
-#cart-open{position:relative;background:rgba(47,211,116,.12);border:1px solid rgba(47,211,116,.55);color:var(--ink);border-radius:99px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;margin-right:10px}
+#cart-open{position:relative;background:rgba(47,211,116,.12);border:1px solid rgba(47,211,116,.55);color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;margin-right:8px}
 #cart-open:hover{background:rgba(47,211,116,.22)}
 #cart-count{background:var(--green);color:var(--on-green,#062b16);border-radius:99px;padding:0 7px;margin-left:5px;font-size:.8rem}
-.js-add-cart{margin-top:10px;width:100%}
+.js-add-cart{margin:8px auto 0;width:auto;padding:7px 16px;font-size:.82rem;display:flex;justify-content:center}
+#modal-add-cart{width:auto;margin:0 auto 10px;padding:7px 16px;font-size:.82rem;display:flex;justify-content:center}
 .cart-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:90}
 .cart-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:#0b1710;border-left:1px solid rgba(47,211,116,.45);z-index:91;padding:22px;overflow:auto;box-shadow:-24px 0 60px rgba(0,0,0,.55)}
 .cart-drawer h3{margin:0 40px 6px 0;font-size:1.35rem}.cart-sub{color:var(--muted);font-size:.88rem;margin:0 0 16px}
@@ -475,10 +476,10 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 .cart-totals{border-top:1px solid var(--line);padding-top:14px;margin-top:6px;display:grid;gap:7px}
 .cart-totals div{display:flex;justify-content:space-between}.cart-save{color:var(--green);font-weight:700}
 .cart-note{color:var(--muted);font-size:.84rem;line-height:1.5}
-#cart-checkout{width:100%;margin-top:14px}#cart-checkout:disabled{opacity:.45;cursor:not-allowed}
+#cart-checkout{width:100%;margin-top:12px;padding:9px 18px;font-size:.9rem}#cart-checkout:disabled{opacity:.45;cursor:not-allowed}
 .cart-empty{color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:20px;text-align:center}
 .cart-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#102018;border:1px solid rgba(47,211,116,.65);color:var(--ink);padding:11px 18px;border-radius:99px;z-index:95;box-shadow:0 14px 40px rgba(0,0,0,.5)}
-@media(max-width:640px){#cart-open{padding:8px 11px;margin-right:6px}header .btn{padding-left:12px;padding-right:12px}}
+@media(max-width:640px){#cart-open{padding:5px 10px;margin-right:6px;font-size:.8rem}header .btn{padding-left:12px;padding-right:12px}.js-add-cart,#modal-add-cart{padding:6px 14px;font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -1525,7 +1526,7 @@ var BRAINS=[
 })();
 </script>
 <script>
-/* Background music — "Winter Lanterns", an original melody composed
+/* Background music — "Cozy Hearth", an original cozy piano-and-bells melody composed
    for Blockmate and synthesized with Web Audio. Royalty-free: no
    audio files, no copyrighted track. Very quiet, defaults ON,
    starts on first interaction if the browser blocks autoplay. */
@@ -1533,16 +1534,18 @@ var BRAINS=[
   var musicOn=true;
   var ctx=null,master=null,timer=null,started=false;
   var nextTime=0,noteIdx=0,barIdx=0,barBeats=0;
-  var BEAT=0.46;
+  var BEAT=0.58;
   /* Original pentatonic melody: [frequency, beats] */
   var C=261.63,D=293.66,E=329.63,G=392.00,A=440.00,C5=523.25,D5=587.33,E5=659.25;
+  var F=174.61,G3=196.00,A3=220.00,Bb=233.08,C4=261.63,D4=293.66,E4=329.63,F4=349.23,G4=392.00,A4=440.00,C5b=523.25;
   var MELODY=[
-    [E,1],[G,1],[A,2],[G,1],[E,1],[D,2],[E,1],[G,1],[C5,2],[A,1],[G,1],[E,2],[D,2],
-    [E,1],[G,1],[A,1],[C5,1],[D5,2],[C5,1],[A,1],[G,2],[E,1],[D,1],[C,4],
-    [G,1],[A,1],[C5,2],[D5,1],[E5,1],[D5,2],[C5,1],[A,1],[G,1],[E,1],[D,2],[E,2],
-    [C,1],[D,1],[E,1],[G,1],[A,2],[G,1],[E,1],[D,1],[C,1],[D,2],[C,4]
+    [A3,1],[C4,1],[F4,2],[E4,1],[D4,1],[C4,2],[Bb,1],[D4,1],[F4,2],[E4,1],[C4,1],[A3,2],[G3,2],
+    [A3,1],[C4,1],[D4,1],[F4,1],[G4,2],[F4,1],[D4,1],[Bb,2],[C4,1],[A3,1],[F,4],
+    [C4,1],[D4,1],[F4,2],[G4,1],[A4,1],[G4,2],[F4,1],[E4,1],[D4,1],[Bb,1],[C4,2],[D4,2],
+    [F4,1],[E4,1],[D4,1],[C4,1],[Bb,2],[A3,1],[G3,1],[A3,1],[C4,1],[D4,2],[F,4]
   ];
-  var BASS=[130.81,98.00,110.00,87.31];
+  var CHORDS=[[174.61,220.00,261.63],[146.83,174.61,220.00],[116.54,146.83,174.61],[130.81,164.81,196.00]];
+  var BASS=[87.31,73.42,58.27,65.41];
   var toggle=document.getElementById('music-toggle');
   var toggleLabel=document.getElementById('music-toggle-label');
   function setLabel(){
@@ -1558,7 +1561,7 @@ var BRAINS=[
     master.gain.value=0.0;
     /* Gentle lowpass so everything stays soft and warm */
     var warm=ctx.createBiquadFilter();warm.type='lowpass';warm.frequency.value=1800;warm.Q.value=0.3;
-    master.connect(warm);warm.connect(ctx.destination);
+    master.connect(warm);warm.connect(ctx.destination);var echo=ctx.createDelay(1);echo.delayTime.value=0.34;var echoGain=ctx.createGain();echoGain.gain.value=0.16;var echoFilter=ctx.createBiquadFilter();echoFilter.type='lowpass';echoFilter.frequency.value=1200;master.connect(echo);echo.connect(echoFilter);echoFilter.connect(echoGain);echoGain.connect(echo);echoGain.connect(warm);
     /* Fade master in very quietly — music should sit under the page */
     try{master.gain.setValueAtTime(0.0,ctx.currentTime);master.gain.linearRampToValueAtTime(0.28,ctx.currentTime+2.5)}catch(e){master.gain.value=0.28}
     return ctx;
@@ -1576,6 +1579,15 @@ var BRAINS=[
     osc.connect(f);harm.connect(hg);hg.connect(f);f.connect(g);g.connect(master);
     osc.start(time);harm.start(time);osc.stop(time+dur+0.1);harm.stop(time+dur+0.1);
   }
+  function bellNote(freq,time){
+    [1,2.76,5.4].forEach(function(mult,i){
+      var osc=ctx.createOscillator();osc.type='sine';osc.frequency.value=freq*mult;
+      var g=ctx.createGain();var vol=[0.055,0.018,0.006][i];
+      g.gain.setValueAtTime(0.0001,time);g.gain.exponentialRampToValueAtTime(vol,time+0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001,time+2.4);
+      osc.connect(g);g.connect(master);osc.start(time);osc.stop(time+2.5);
+    });
+  }
   function bassNote(freq,time,dur){
     var osc=ctx.createOscillator();osc.type='sine';osc.frequency.value=freq;
     var g=ctx.createGain();
@@ -1591,11 +1603,13 @@ var BRAINS=[
     while(nextTime<ctx.currentTime+1.2){
       if(nextTime<ctx.currentTime)nextTime=ctx.currentTime+0.06;
       if(barBeats<=0){
-        bassNote(BASS[barIdx%BASS.length],nextTime,BEAT*3.6);
+        bassNote(BASS[barIdx%BASS.length],nextTime,BEAT*3.8);
+        var chord=CHORDS[barIdx%CHORDS.length];
+        chord.forEach(function(f,i){pianoNote(f,nextTime+i*BEAT*0.5,BEAT*3.2,0.055)});
         barIdx++;
       }
       var n=MELODY[noteIdx%MELODY.length];
-      pianoNote(n[0],nextTime,n[1]*BEAT*0.92,0.18);
+      pianoNote(n[0]*2,nextTime,n[1]*BEAT*1.35,0.13);if(n[1]>=2)bellNote(n[0]*4,nextTime);
       nextTime+=n[1]*BEAT;
       barBeats+=n[1];
       if(barBeats>=4)barBeats-=4;
