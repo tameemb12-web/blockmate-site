@@ -1526,9 +1526,10 @@ var BRAINS=[
 })();
 </script>
 <script>
-/* Background music — rotates 4 tracks, one per refresh:
-   Original Ambient, Jingle Bells (public domain), Winter Lanterns,
-   Cozy Hearth. All synthesized with Web Audio, no audio files.
+/* Background music — weighted random track each load:
+   Jingle Bells (public domain) 50%; Original Ambient, Winter Lanterns
+   and Cozy Hearth split the other 50% (~16.7% each).
+   All synthesized with Web Audio, no audio files.
    Very quiet, defaults ON, starts on first interaction if blocked. */
 (function(){
   var musicOn=true;
@@ -1562,8 +1563,10 @@ var BRAINS=[
     chords:[[130.81,164.81,196.00],[110.00,130.81,164.81],[87.31,110.00,130.81],[98.00,123.47,146.83]],
     bass:[65.41,55.00,43.65,49.00]};
   var TRACKS=[AMBIENT,JINGLE,LANTERNS,COZY];
-  var trackIdx=0;
-  try{var saved=parseInt(localStorage.getItem('bmMusicTrack')||'0',10);if(isNaN(saved))saved=0;trackIdx=((saved%4)+4)%4;localStorage.setItem('bmMusicTrack',String(saved+1));}catch(e){}
+  /* Weighted pick each load: Jingle Bells 50%, the other three
+     split the remaining 50% evenly (~16.7% each). */
+  var roll=Math.random();
+  var trackIdx=roll<0.5?1:[0,2,3][Math.floor((roll-0.5)*6)];
   var TRACK=TRACKS[trackIdx];
   var toggle=document.getElementById('music-toggle');
   var toggleLabel=document.getElementById('music-toggle-label');
