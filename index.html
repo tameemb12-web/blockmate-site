@@ -1526,10 +1526,10 @@ var BRAINS=[
 })();
 </script>
 <script>
-/* Background music — "Cozy Hearth", an original cozy piano-and-bells melody composed
-   for Blockmate and synthesized with Web Audio. Royalty-free: no
-   audio files, no copyrighted track. Very quiet, defaults ON,
-   starts on first interaction if the browser blocks autoplay. */
+/* Background music — rotates 4 tracks, one per refresh:
+   Original Ambient, Jingle Bells (public domain), Winter Lanterns,
+   Cozy Hearth. All synthesized with Web Audio, no audio files.
+   Very quiet, defaults ON, starts on first interaction if blocked. */
 (function(){
   var musicOn=true;
   var ctx=null,master=null,timer=null,started=false;
@@ -1546,11 +1546,30 @@ var BRAINS=[
   ];
   var CHORDS=[[174.61,220.00,261.63],[146.83,174.61,220.00],[116.54,146.83,174.61],[130.81,164.81,196.00]];
   var BASS=[87.31,73.42,58.27,65.41];
+  var COZY={name:'Cozy Hearth',beat:0.58,melody:MELODY,chords:CHORDS,bass:BASS,bells:true};
+  var AMBIENT={name:'Original Ambient',beat:0.9,bells:false,
+    melody:[[C4,2],[E4,2],[G4,2],[E4,2],[A3,2],[C4,2],[E4,4],[F4,2],[E4,2],[D4,2],[C4,2],[D4,4],[C4,2],[G3,2],[A3,2],[C4,2],[E4,4],[D4,4]],
+    chords:[[130.81,164.81,196.00],[110.00,130.81,164.81],[87.31,110.00,130.81],[98.00,123.47,146.83]],
+    bass:[65.41,55.00,43.65,49.00]};
+  var E4n=329.63,G4n=392.00,C4n=261.63,D4n=293.66,F4n=349.23;
+  var JINGLE={name:'Jingle Bells',beat:0.42,bells:true,
+    melody:[[E4n,1],[E4n,1],[E4n,2],[E4n,1],[E4n,1],[E4n,2],[E4n,1],[G4n,1],[C4n,1.5],[D4n,.5],[E4n,4],[F4n,1],[F4n,1],[F4n,1.5],[F4n,.5],[F4n,1],[E4n,1],[E4n,1],[E4n,.5],[E4n,.5],[E4n,1],[D4n,1],[D4n,1],[E4n,1],[D4n,2],[G4n,2],
+            [E4n,1],[E4n,1],[E4n,2],[E4n,1],[E4n,1],[E4n,2],[E4n,1],[G4n,1],[C4n,1.5],[D4n,.5],[E4n,4],[F4n,1],[F4n,1],[F4n,1.5],[F4n,.5],[F4n,1],[E4n,1],[E4n,1],[E4n,.5],[E4n,.5],[G4n,1],[G4n,1],[F4n,1],[D4n,1],[C4n,4]],
+    chords:[[130.81,164.81,196.00],[87.31,110.00,130.81],[98.00,123.47,146.83],[130.81,164.81,196.00]],
+    bass:[65.41,43.65,49.00,65.41]};
+  var LANTERNS={name:'Winter Lanterns',beat:0.66,bells:true,
+    melody:[[G4,1],[E4,1],[C4,2],[D4,1],[E4,1],[G4,2],[A4,1],[G4,1],[E4,2],[D4,2],[C4,1],[D4,1],[E4,2],[G4,2],[E4,1],[D4,1],[C4,2],[A3,2],[G3,1],[A3,1],[C4,2],[D4,2],[E4,4]],
+    chords:[[130.81,164.81,196.00],[110.00,130.81,164.81],[87.31,110.00,130.81],[98.00,123.47,146.83]],
+    bass:[65.41,55.00,43.65,49.00]};
+  var TRACKS=[AMBIENT,JINGLE,LANTERNS,COZY];
+  var trackIdx=0;
+  try{var saved=parseInt(localStorage.getItem('bmMusicTrack')||'0',10);if(isNaN(saved))saved=0;trackIdx=((saved%4)+4)%4;localStorage.setItem('bmMusicTrack',String(saved+1));}catch(e){}
+  var TRACK=TRACKS[trackIdx];
   var toggle=document.getElementById('music-toggle');
   var toggleLabel=document.getElementById('music-toggle-label');
   function setLabel(){
     if(toggle)toggle.setAttribute('aria-pressed',musicOn?'true':'false');
-    if(toggleLabel)toggleLabel.textContent=musicOn?'\u266A Winter music on':'\u266A Winter music off';
+    if(toggleLabel)toggleLabel.textContent='\u266A '+TRACK.name+(musicOn?' on':' off');
   }
   function ensureCtx(){
     if(ctx){return ctx}
@@ -1603,18 +1622,18 @@ var BRAINS=[
     while(nextTime<ctx.currentTime+1.2){
       if(nextTime<ctx.currentTime)nextTime=ctx.currentTime+0.06;
       if(barBeats<=0){
-        bassNote(BASS[barIdx%BASS.length],nextTime,BEAT*3.8);
-        var chord=CHORDS[barIdx%CHORDS.length];
-        chord.forEach(function(f,i){pianoNote(f,nextTime+i*BEAT*0.5,BEAT*3.2,0.055)});
+        bassNote(TRACK.bass[barIdx%TRACK.bass.length],nextTime,TRACK.beat*3.8);
+        var chord=TRACK.chords[barIdx%TRACK.chords.length];
+        chord.forEach(function(f,i){pianoNote(f,nextTime+i*TRACK.beat*0.5,TRACK.beat*3.2,0.055)});
         barIdx++;
       }
-      var n=MELODY[noteIdx%MELODY.length];
-      pianoNote(n[0]*2,nextTime,n[1]*BEAT*1.35,0.13);if(n[1]>=2)bellNote(n[0]*4,nextTime);
-      nextTime+=n[1]*BEAT;
+      var n=TRACK.melody[noteIdx%TRACK.melody.length];
+      pianoNote(n[0]*2,nextTime,n[1]*TRACK.beat*1.35,0.13);if(TRACK.bells&&n[1]>=2)bellNote(n[0]*4,nextTime);
+      nextTime+=n[1]*TRACK.beat;
       barBeats+=n[1];
       if(barBeats>=4)barBeats-=4;
       noteIdx++;
-      if(noteIdx%MELODY.length===0){nextTime+=BEAT*2;barBeats=0}
+      if(noteIdx%TRACK.melody.length===0){nextTime+=TRACK.beat*2;barBeats=0}
     }
   }
   function startMusic(){
@@ -1664,7 +1683,7 @@ var BRAINS=[
   document.addEventListener('touchstart',firstGesture,{passive:true});
   document.addEventListener('keydown',firstGesture,false);
   /* Exposed for verification */
-  window.__bmMusic={start:startMusic,stop:stopMusic,isOn:function(){return musicOn},isStarted:function(){return started},state:function(){return ctx?ctx.state:'none'}};
+  window.__bmMusic={start:startMusic,stop:stopMusic,isOn:function(){return musicOn},isStarted:function(){return started},state:function(){return ctx?ctx.state:'none'},track:function(){return TRACK.name},trackIndex:function(){return trackIdx}};
 })();
 </script>
 <script>
