@@ -453,6 +453,33 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
 @media (max-width:560px){.consent{padding:12px;place-items:end center}.consent-card{padding:24px 18px 20px}.cookie-field .ck.hide-sm{display:none}.consent-hero .hero-cookie{width:62px;height:62px;flex-basis:62px}.consent-hero .hero-crumbs{left:70px}}
 @media (prefers-reduced-motion:reduce){.consent-card,.consent-backdrop,.cookie-field .ck,.cookie-field .crumb,.consent-hero .hero-cookie{animation:none!important}}
 </style>
+
+<style>
+/* Cart (Dec 16) — matches existing theme */
+#cart-open{position:relative;background:rgba(47,211,116,.12);border:1px solid rgba(47,211,116,.55);color:var(--ink);border-radius:99px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;margin-right:10px}
+#cart-open:hover{background:rgba(47,211,116,.22)}
+#cart-count{background:var(--green);color:var(--on-green,#062b16);border-radius:99px;padding:0 7px;margin-left:5px;font-size:.8rem}
+.js-add-cart{margin-top:10px;width:100%}
+.cart-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:90}
+.cart-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:#0b1710;border-left:1px solid rgba(47,211,116,.45);z-index:91;padding:22px;overflow:auto;box-shadow:-24px 0 60px rgba(0,0,0,.55)}
+.cart-drawer h3{margin:0 40px 6px 0;font-size:1.35rem}.cart-sub{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+.cart-close{position:absolute;top:14px;right:14px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+.cart-item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:rgba(255,255,255,.03)}
+.cart-item-head{display:flex;justify-content:space-between;gap:10px}.cart-item-head b{font-size:1rem}
+.cart-price{text-align:right}.cart-price s{color:var(--muted);margin-right:6px}.cart-price b{color:var(--green)}
+.cart-item label{display:block;font-size:.78rem;color:var(--muted);margin-top:10px}
+.cart-item select{width:100%;margin-top:4px;padding:9px;border-radius:8px;background:#102018;color:var(--ink);border:1px solid var(--line);font:inherit}
+.cart-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(47,211,116,.6);background:rgba(47,211,116,.12);color:var(--ink);font-size:18px;cursor:pointer}
+.cart-remove{background:none;border:0;color:#ff9a9a;cursor:pointer;font:inherit;text-decoration:underline}
+.cart-totals{border-top:1px solid var(--line);padding-top:14px;margin-top:6px;display:grid;gap:7px}
+.cart-totals div{display:flex;justify-content:space-between}.cart-save{color:var(--green);font-weight:700}
+.cart-note{color:var(--muted);font-size:.84rem;line-height:1.5}
+#cart-checkout{width:100%;margin-top:14px}#cart-checkout:disabled{opacity:.45;cursor:not-allowed}
+.cart-empty{color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:20px;text-align:center}
+.cart-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#102018;border:1px solid rgba(47,211,116,.65);color:var(--ink);padding:11px 18px;border-radius:99px;z-index:95;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+@media(max-width:640px){#cart-open{padding:8px 11px;margin-right:6px}header .btn{padding-left:12px;padding-right:12px}}
+</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -463,7 +490,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   <a class="logo" href="#top"><i>▣</i>Blockmate</a>
   <nav><a href="#pricing">Pricing</a><a href="#brains">Brains</a><a href="#features">Features</a><a href="#reviews">Reviews</a><a href="#setup">Setup</a></nav>
   <!-- EDIT: replace # with your real download / sign-up link -->
-  <a class="btn" href="#pricing">Get the bot</a>
+  <button type="button" id="cart-open" aria-haspopup="dialog">Cart<span id="cart-count">0</span></button><a class="btn" href="#pricing">Get the bot</a>
 </div></header>
 <div style="background:rgba(47,211,116,.12);border-bottom:1px solid rgba(47,211,116,.35);text-align:center;padding:10px 16px;font-size:.92rem">🚧 Blockmate is in <strong>v1 beta</strong> and may have problems — join our <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener" style="color:#2fd374;font-weight:700">Discord</a> and open a support ticket: free discount on your next order, and your issue fixed — guaranteed.</div>
 
@@ -858,6 +885,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
       <p class="order-alt">Send your details in our <a href="https://discord.gg/BRxkJWea7" target="_blank" rel="noopener">Discord</a> and we&rsquo;ll help you finish your order.</p>
       <p class="copy-status" id="copy-status" aria-live="polite" hidden>Copied — now paste it in Discord.</p>
     </div>
+    <button type="button" class="btn ghost block" id="modal-add-cart" style="margin-bottom:10px">Add this setup to cart</button>
     <a class="btn block pay-link is-disabled" id="pay-trial" href="https://buy.stripe.com/7sY3cw8Qr3HjcPc2GAfAc0b" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" hidden>Continue to payment on Stripe — Buddy Trial $4 / 12 hours</a>
     <a class="btn block pay-link is-disabled" id="pay-buddy" href="https://buy.stripe.com/dRm4gAc2D4LneXkgxqfAc06" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Continue to payment on Stripe — Buddy $7 / 24 hours</a>
     <a class="btn block pay-link is-disabled" id="pay-honorable" href="https://buy.stripe.com/6oUcN6c2D0v73eCbd6fAc04" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" hidden>Continue to payment on Stripe — Honorable Friend $25 / week</a>
@@ -865,6 +893,19 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
     <p class="modal-note">Payment is handled securely by Stripe in a new tab.</p>
   </div>
 </div>
+
+
+<div class="cart-backdrop" id="cart-backdrop" hidden></div>
+<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+  <button type="button" class="cart-close" id="cart-close" aria-label="Close cart">&times;</button>
+  <h3 id="cart-title">Your cart</h3>
+  <p class="cart-sub">Pick a brain and effort for each Blockmate. Payment is handled securely by Stripe.</p>
+  <div id="cart-items"></div>
+  <div class="cart-totals" id="cart-totals"></div>
+  <button type="button" class="btn block" id="cart-checkout">Checkout</button>
+  <p class="cart-note" id="cart-note"></p>
+</aside>
+<div class="cart-toast" id="cart-toast" hidden role="status"></div>
 
 <div class="consent" id="consent-popup" hidden>
   <div class="consent-backdrop"></div>
@@ -940,7 +981,7 @@ html.hero-in .hero .wrap>*:not(.wordmark){opacity:1!important}
   <p class="legal" style="margin-top:8px">© 2026 Blockmate. All rights reserved.</p>
 </div></footer>
 <a class="discord-float" id="discord-float" href="https://discord.gg/SrefyJQHc" target="_blank" rel="noopener" title="Join our Discord" aria-label="Join our Discord — CallMeAspect_ on Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg></a>
-<button type="button" class="mus" id="music-toggle" aria-pressed="true" aria-label="Toggle background music"><span class="mus-dot" aria-hidden="true"></span><span id="music-toggle-label">♪ Christmas music on</span></button>
+<button type="button" class="mus" id="music-toggle" aria-pressed="true" aria-label="Toggle background music"><span class="mus-dot" aria-hidden="true"></span><span id="music-toggle-label">♪ Winter music on</span></button>
 <button type="button" class="chat-btn" id="chat-open" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Ask Blockmate</button>
 <div class="chat-win" id="chat-win" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
   <div class="chat-head">
@@ -1484,33 +1525,29 @@ var BRAINS=[
 })();
 </script>
 <script>
-/* Background music — Jingle Bells, music-box style, synthesized with
-   Web Audio. The melody is public domain (1857), the performance is
-   generated in code — no audio files, no copyrighted music.
-   Very quiet, separate from the click-sounds system above.
-   Defaults to ON: tries to start on load; browsers usually block
-   audio until the first interaction, so it also starts on the
-   visitor's first click / tap / key press anywhere if not running.
-   Temporary for the Winter Sale; swap back with the winter theme. */
+/* Background music — "Winter Lanterns", an original melody composed
+   for Blockmate and synthesized with Web Audio. Royalty-free: no
+   audio files, no copyrighted track. Very quiet, defaults ON,
+   starts on first interaction if the browser blocks autoplay. */
 (function(){
   var musicOn=true;
   var ctx=null,master=null,timer=null,started=false;
   var nextTime=0,noteIdx=0,barIdx=0,barBeats=0;
-  var BEAT=0.42;
-  /* Jingle Bells (public domain): [frequency, beats] */
-  var E=329.63,F=349.23,G=392.00,C=261.63,D=293.66;
+  var BEAT=0.46;
+  /* Original pentatonic melody: [frequency, beats] */
+  var C=261.63,D=293.66,E=329.63,G=392.00,A=440.00,C5=523.25,D5=587.33,E5=659.25;
   var MELODY=[
-    [E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1],[D,1],[E,4],
-    [F,1],[F,1],[F,1],[F,1],[F,1],[E,1],[E,1],[E,1],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2],
-    [E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1],[D,1],[E,4],
-    [F,1],[F,1],[F,1],[F,1],[F,1],[E,1],[E,1],[E,1],[G,1],[G,1],[F,1],[D,1],[C,4]
+    [E,1],[G,1],[A,2],[G,1],[E,1],[D,2],[E,1],[G,1],[C5,2],[A,1],[G,1],[E,2],[D,2],
+    [E,1],[G,1],[A,1],[C5,1],[D5,2],[C5,1],[A,1],[G,2],[E,1],[D,1],[C,4],
+    [G,1],[A,1],[C5,2],[D5,1],[E5,1],[D5,2],[C5,1],[A,1],[G,1],[E,1],[D,2],[E,2],
+    [C,1],[D,1],[E,1],[G,1],[A,2],[G,1],[E,1],[D,1],[C,1],[D,2],[C,4]
   ];
-  var BASS=[130.81,87.31,130.81,98.00];
+  var BASS=[130.81,98.00,110.00,87.31];
   var toggle=document.getElementById('music-toggle');
   var toggleLabel=document.getElementById('music-toggle-label');
   function setLabel(){
     if(toggle)toggle.setAttribute('aria-pressed',musicOn?'true':'false');
-    if(toggleLabel)toggleLabel.textContent=musicOn?'\u266A Christmas music on':'\u266A Christmas music off';
+    if(toggleLabel)toggleLabel.textContent=musicOn?'\u266A Winter music on':'\u266A Winter music off';
   }
   function ensureCtx(){
     if(ctx){return ctx}
@@ -1926,5 +1963,120 @@ var BRAINS=[
 </script>
 <div id="v1 beta-pop" style="position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,520px);background:rgba(10,20,14,.96);border:1px solid rgba(47,211,116,.6);border-radius:14px;padding:14px 18px;text-align:center;font-size:.95rem;box-shadow:0 12px 40px rgba(0,0,0,.5);transition:opacity .8s ease">🚧 <strong>Blockmate is in v1 beta</strong> and may have problems. Join our <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener" style="color:#2fd374;font-weight:700">Discord</a> for a free discount on your next order — issues fixed, guaranteed.</div>
 <script>setTimeout(function(){var p=document.getElementById('v1 beta-pop');if(p){p.style.opacity='0';setTimeout(function(){p.remove()},850)}},3000);</script>
+
+<script>
+/* Cart — stored only in this browser. Checkout reuses the existing
+   checkout modal -> POST /public-order -> Stripe flow, one item at a
+   time (each Blockmate needs its own server details + Stripe payment). */
+(function(){
+  var PLANS={
+    trial:{name:'Buddy Trial',detail:'12 hours',price:4,was:4},
+    buddy:{name:'Buddy',detail:'24 hours per day',price:7,was:14},
+    honorable:{name:'Honorable Friend',detail:'1 week',price:25,was:50},
+    best:{name:'Best Friend',detail:'1 month',price:45,was:90}
+  };
+  var BUDDY_PRICE={'1':7,'2':14,'3':21,'4':28,'5':35};
+  var cart=[];
+  try{cart=JSON.parse(localStorage.getItem('bm-cart-v1')||'[]');if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
+  cart=cart.filter(function(i){return i&&PLANS[i.plan]});
+  var drawer=document.getElementById('cart-drawer'),backdrop=document.getElementById('cart-backdrop'),
+      itemsEl=document.getElementById('cart-items'),totalsEl=document.getElementById('cart-totals'),
+      countEl=document.getElementById('cart-count'),checkoutBtn=document.getElementById('cart-checkout'),
+      noteEl=document.getElementById('cart-note'),toast=document.getElementById('cart-toast');
+  function money(n){return '$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'')}
+  function unitPrice(i){var base=i.plan==='buddy'?(BUDDY_PRICE[i.days]||7):PLANS[i.plan].price;return base+(i.effort==='high'?1.5:0)}
+  function unitWas(i){return i.plan==='buddy'?14*Number(i.days||1):PLANS[i.plan].was}
+  function save(){try{localStorage.setItem('bm-cart-v1',JSON.stringify(cart))}catch(e){}}
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function render(){
+    var count=cart.reduce(function(a,i){return a+i.qty},0);
+    countEl.textContent=count;
+    if(!cart.length){
+      itemsEl.innerHTML='<div class="cart-empty">Your cart is empty.<br>Add a plan to get started.</div>';
+      totalsEl.innerHTML='';checkoutBtn.disabled=true;checkoutBtn.textContent='Checkout';
+      noteEl.textContent='';save();return;
+    }
+    checkoutBtn.disabled=false;
+    itemsEl.innerHTML=cart.map(function(i,idx){
+      var p=PLANS[i.plan],days='';
+      if(i.plan==='buddy'){
+        days='<label>Buddy days<select data-cart-field="days" data-idx="'+idx+'">'+[1,2,3,4,5].map(function(d){
+          return '<option value="'+d+'"'+(Number(i.days)===d?' selected':'')+'>'+d+' day'+(d>1?'s':'')+(d>=3?' +1 FREE':'')+' — '+money(BUDDY_PRICE[d])+'</option>'}).join('')+'</select></label>';
+      }
+      return '<div class="cart-item"><div class="cart-item-head"><div><b>'+esc(p.name)+'</b><div class="cart-sub" style="margin:2px 0 0">'+esc(p.detail)+'</div></div>'+
+      '<div class="cart-price">'+(unitWas(i)>unitPrice(i)?'<s>'+money(unitWas(i)*i.qty)+'</s>':'')+'<b>'+money(unitPrice(i)*i.qty)+'</b></div></div>'+
+      '<label>AI brain<select data-cart-field="brain" data-idx="'+idx+'">'+['Gemini','ChatGPT','Claude'].map(function(b){
+        return '<option'+(i.brain===b?' selected':'')+'>'+b+'</option>'}).join('')+'</select></label>'+days+
+      '<label>Effort<select data-cart-field="effort" data-idx="'+idx+'"><option value="normal"'+(i.effort!=='high'?' selected':'')+'>Normal — included</option><option value="high"'+(i.effort==='high'?' selected':'')+'>High effort — +$1.50</option></select></label>'+
+      '<div class="cart-row"><div class="qty"><button type="button" data-cart-qty="-1" data-idx="'+idx+'" aria-label="Decrease quantity">−</button><b>'+i.qty+'</b><button type="button" data-cart-qty="1" data-idx="'+idx+'" aria-label="Increase quantity">+</button></div>'+
+      '<button type="button" class="cart-remove" data-cart-remove="'+idx+'">Remove</button></div></div>';
+    }).join('');
+    var total=cart.reduce(function(a,i){return a+unitPrice(i)*i.qty},0);
+    var was=cart.reduce(function(a,i){return a+unitWas(i)*i.qty},0);
+    totalsEl.innerHTML='<div><span>Subtotal</span><b>'+money(total)+'</b></div>'+
+      (was>total?'<div class="cart-save"><span>Sale savings</span><span>−'+money(was-total)+'</span></div>':'')+
+      '<div><span>Total due at Stripe</span><b>'+money(total)+'</b></div>';
+    checkoutBtn.textContent=cart.length>1||cart[0].qty>1?'Checkout first item — '+money(unitPrice(cart[0])):'Checkout — '+money(total);
+    noteEl.textContent=(cart.length>1||cart[0].qty>1)
+      ?'Each Blockmate checks out separately on Stripe (one server + one payment each). Pay for the first, remove it from your cart, then checkout the next — your cart stays saved if you leave.'
+      :'Next: add your server details, then pay securely on Stripe. Card details never touch this site.';
+    save();
+  }
+  function openCart(){drawer.hidden=false;backdrop.hidden=false;document.body.style.overflow='hidden';render()}
+  function closeCart(){drawer.hidden=true;backdrop.hidden=true;document.body.style.overflow=''}
+  function showToast(msg){toast.textContent=msg;toast.hidden=false;setTimeout(function(){toast.hidden=true},2200)}
+  function addItem(item){
+    var found=null;
+    cart.forEach(function(i){if(i.plan===item.plan&&i.brain===item.brain&&i.effort===item.effort&&String(i.days)===String(item.days))found=i});
+    if(found)found.qty=Math.min(9,found.qty+1);else cart.push(item);
+    render();showToast(PLANS[item.plan].name+' added to cart');openCart();
+  }
+  document.getElementById('cart-open').addEventListener('click',openCart);
+  document.getElementById('cart-close').addEventListener('click',closeCart);
+  backdrop.addEventListener('click',closeCart);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!drawer.hidden)closeCart()});
+  itemsEl.addEventListener('change',function(e){
+    var f=e.target.getAttribute('data-cart-field');if(!f)return;
+    var i=cart[Number(e.target.getAttribute('data-idx'))];if(!i)return;
+    i[f]=f==='days'?Number(e.target.value):e.target.value;render();
+  });
+  itemsEl.addEventListener('click',function(e){
+    var q=e.target.getAttribute('data-cart-qty'),r=e.target.getAttribute('data-cart-remove');
+    if(q!==null){var i=cart[Number(e.target.getAttribute('data-idx'))];if(i){i.qty+=Number(q);if(i.qty<1)cart.splice(cart.indexOf(i),1);if(i.qty>9)i.qty=9;render()}}
+    if(r!==null){cart.splice(Number(r),1);render()}
+  });
+  /* Add-to-cart buttons under each pricing card */
+  Array.prototype.forEach.call(document.querySelectorAll('.plans .js-checkout'),function(b){
+    var add=document.createElement('button');
+    add.type='button';add.className='btn ghost block js-add-cart';add.textContent='Add to cart';
+    add.setAttribute('data-plan',b.getAttribute('data-plan'));
+    b.parentNode.insertBefore(add,b.nextSibling);
+    add.addEventListener('click',function(){
+      addItem({plan:add.getAttribute('data-plan'),brain:'Gemini',effort:'normal',days:1,qty:1});
+    });
+  });
+  /* Add current checkout-modal setup to cart */
+  var modalAdd=document.getElementById('modal-add-cart');
+  if(modalAdd)modalAdd.addEventListener('click',function(){
+    function val(name,fallback){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:fallback}
+    addItem({plan:val('modal-plan','buddy'),brain:val('modal-brain','Gemini'),effort:val('modal-effort','normal'),days:Number(val('modal-days','1')),qty:1});
+    document.getElementById('checkout-modal').hidden=true;
+  });
+  checkoutBtn.addEventListener('click',function(){
+    if(!cart.length)return;
+    var i=cart[0];
+    closeCart();
+    var btn=document.querySelector('.js-checkout[data-plan="'+i.plan+'"]');
+    if(btn)btn.click();
+    function setRadio(name,value){var r=document.querySelector('input[name="'+name+'"][value="'+value+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}
+    setRadio('modal-brain',i.brain);setRadio('modal-effort',i.effort);setRadio('modal-days',String(i.days||1));
+    /* Keep the cart intact until payment is done — if they abandon
+       Stripe, nothing is lost. They remove paid items themselves. */
+    showToast('Checking out the first item — remove it from your cart after paying');
+  });
+  render();
+  window.__bmCart={get:function(){return JSON.parse(JSON.stringify(cart))},add:addItem,open:openCart,render:render};
+})();
+</script>
 </body>
 </html>
